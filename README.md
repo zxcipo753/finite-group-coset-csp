@@ -1,5 +1,7 @@
 # Cohomological consistency on cosets of arbitrary finite groups
 
+**Cite this preprint:** Peiwei Wu and Qian Peng (2026), *Cohomological consistency on cosets of arbitrary finite groups*, v1.0.0. [Zenodo version DOI: 10.5281/zenodo.24773877](https://doi.org/10.5281/zenodo.24773877).
+
 **Theorem.** For every group-order bound `n` and every arity bound `r ≥ 1`, there is a width `k ≥ r` such that a finite coset instance with variable groups of order at most `n` is accepted by cohomological `k`-consistency exactly when it has a solution. The bound is independent of the number of variables and constraints.
 
 [Manuscript (PDF)](proof/finite-group-cosets.pdf) · [LaTeX source](proof/finite-group-cosets.tex) · [Lean theorem](formal/CosetAll/Completeness.lean) · [Kernel transcript](verification/replay.log)
