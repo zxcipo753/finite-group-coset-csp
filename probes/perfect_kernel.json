@@ -1,0 +1,11 @@
+{
+  "field": 7,
+  "perfect_factor_order": 336,
+  "subgroup_generated_by_commutators": 336,
+  "nonzero_vector_orbit": 48,
+  "translation_module_order": 49,
+  "perfect_group_order": 5531904,
+  "coordinate_kernel_index": 336,
+  "kernel_intersection_order": 49,
+  "commutator_discrepancy_image_order": 49
+}

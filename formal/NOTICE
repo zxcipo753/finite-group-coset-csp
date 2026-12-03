@@ -1,0 +1,4 @@
+KernelPeeling.lean adapts parts of CosetCSP/Proofs/NonCentral.lean.
+Copyright (C) Dave Goel 2026--now. Apache License, Version 2.0.
+The new argument intersects the coordinate action kernels successively.
+The upstream license is included in ../sources/upstream-v2.00/LICENSE.

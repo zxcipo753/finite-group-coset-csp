@@ -1,0 +1,29 @@
+{
+  "title": "Cohomological consistency on cosets of arbitrary finite groups",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliation": "The University of Melbourne"
+    }
+  ],
+  "description": "<p>For every fixed relation arity and bound on the orders of the variable groups, a constant width of Ó Conghaile's cohomological consistency algorithm decides all finite-group coset CSP instances with these bounds. The width is independent of the number of variables and constraints. The new lifting argument intersects equal-index action kernels after pinning one coordinate. It completes a group-order induction using Dave Goel's lifting results. The fixed-arity decision theorem is verified in Lean 4. The independent checker nanoda accepts 32,607 declarations. The accompanying material includes the manuscript, Lean sources, pinned upstream library, and an offline proof certificate.</p><p><b>Author contributions and use of AI.</b> Peiwei Wu and Qian Peng selected the finite-group case of Ó Conghaile's question, directed the investigation of possible obstructions to lifting, and reviewed parts of the argument and manuscript. They used Codex to develop the kernel-intersection argument, adapt Goel's Lean formalization, run the finite-field tests and proof checkers, and draft the manuscript. Google Gemini assisted with revision and the induction diagram.</p>",
+  "publication_date": "2026-12-03",
+  "version": "v1.0.0",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "constraint satisfaction",
+    "cohomological consistency",
+    "finite groups",
+    "coset CSP",
+    "crossed homomorphisms",
+    "Lean 4"
+  ],
+  "language": "eng"
+}

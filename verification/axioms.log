@@ -1,0 +1,16 @@
+def CosetCSP.Instance.Accepts : CosetCSP.Instance → ℕ → Prop :=
+fun J k => (J.cohFixpoint k ∅).Nonempty
+def CosetCSP.CohSolves : CosetCSP.GroupClass → ℕ → ℕ → Prop :=
+fun 𝒦 r k => r ≤ k ∧ ∀ (J : CosetCSP.Instance), J.IsCoset → J.Over 𝒦 → J.Arity r → J.Accepts k → J.Sol.Nonempty
+CosetCSP.Instance.IsCohFamily (J : CosetCSP.Instance) (k : ℕ) (S : J.Family) : Prop
+'CosetCSP.AllGroups.image_all_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetCSP.AllGroups.noncentralInstance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetCSP.AllGroups.closedFamilies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetCSP.AllGroups.completenessOfOrderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetCSP.AllGroups.allFiniteGroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetCSP.AllGroups.decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CosetCSP.AllGroups.decides (n r : ℕ) (hr : 1 ≤ r) :
+  ∃ k,
+    r ≤ k ∧
+      ∀ (J : CosetCSP.Instance),
+        J.IsCoset → (∀ (x : J.X), Nat.card (J.K x) ≤ n) → J.Arity r → (J.Accepts k ↔ J.Sol.Nonempty)

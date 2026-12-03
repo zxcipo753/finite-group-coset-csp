@@ -1,0 +1,27 @@
+{
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "upstream_modules_in_build": 62,
+  "new_modules_elaborated": [
+    "CosetAll.KernelImages",
+    "CosetAll.KernelPeeling",
+    "CosetAll.Completeness",
+    "CosetAll"
+  ],
+  "audit_elaboration_exit_code": 0,
+  "source_sha256": {
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/lakefile.toml": "520c9bf3e33e805976ef010d034e09826a5c1b86cb261286bbabca1a390687b7",
+    "formal/lake-manifest.json": "432cd415d1e27ceb294c9b293f67e8a9488e39a32db1c3fa8e1e19e5bfdb28e1",
+    "formal/Audit.lean": "c22d5dfe568274e65ca276c9b417649dafef76e1fa26b035f699e01429e39c5e",
+    "formal/CosetAll.lean": "9a009ad0d617baba926b48a3a6f3e70c49fe00aed8a0f3ce12407245582a65a3",
+    "formal/CosetAll/Completeness.lean": "48289d56e299e71de770e6b628f07ee1778bce42360c8ff8a8a8caa06a5ae126",
+    "formal/CosetAll/KernelImages.lean": "41ad3a05e9373aa10607ba14823e1779dd4ee116858081a090ef050e21dda0f0",
+    "formal/CosetAll/KernelPeeling.lean": "ac7e6d62e2bbfb12c9af6ab80807a2c9817aef001837161d08c44523d794e194"
+  },
+  "leanchecker_export_result": "Lean default kernel accepts the solution",
+  "nanoda_export_result": "Checked 32607 declarations with no errors",
+  "checked_export_uncompressed_sha256": "617ec4abb7202e0fd7df097fa13f0b76563a7c23e8b3754d38984e4d0946087f",
+  "checked_export_gzip_sha256": "e6dcf2561ffe18d58497619fda8f0469e393ec431a52ca54f4fd09f2248e6547"
+}

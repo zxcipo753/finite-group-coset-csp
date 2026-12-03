@@ -1,0 +1,46 @@
+{
+  "order": 18,
+  "intersection_size": 1,
+  "slices": [
+    {
+      "line": [
+        1,
+        0
+      ],
+      "cocycles": 4,
+      "size_ker": 3,
+      "isolated_image_size": 1,
+      "split_translation_image_size": 4
+    },
+    {
+      "line": [
+        0,
+        1
+      ],
+      "cocycles": 4,
+      "size_ker": 3,
+      "isolated_image_size": 1,
+      "split_translation_image_size": 4
+    },
+    {
+      "line": [
+        1,
+        1
+      ],
+      "cocycles": 4,
+      "size_ker": 3,
+      "isolated_image_size": 1,
+      "split_translation_image_size": 4
+    },
+    {
+      "line": [
+        1,
+        2
+      ],
+      "cocycles": 4,
+      "size_ker": 3,
+      "isolated_image_size": 1,
+      "split_translation_image_size": 4
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+Certificate digest, theorem names and three axiom names match.
+Lean default kernel accepts the solution
+def CosetCSP.Instance.localSol (J : CosetCSP.Instance) (U : Finset (CosetCSP.Instance.X J)) :
+  Set (CosetCSP.Instance.Local J U) :=
+  Set.ofPred
+    (fun (t : CosetCSP.Instance.Local J U) =>
+    forall (c : CosetCSP.Instance.C J) (h : LE.le (CosetCSP.Instance.scope J c) U),
+    Membership.mem (CosetCSP.Instance.rel J c) (CosetCSP.Instance.restrict J _ t))
+
+def CosetCSP.Instance.restrict (J : CosetCSP.Instance) :
+  forall {U W : Finset (CosetCSP.Instance.X J)},
+  LE.le W U → CosetCSP.Instance.Local J U → CosetCSP.Instance.Local J W :=
+  fun {U W : Finset (CosetCSP.Instance.X J)} (h : LE.le W U) (t : CosetCSP.Instance.Local J U)
+    (x : Subtype (fun (x : CosetCSP.Instance.X J) => Membership.mem W x)) =>
+  t (Subtype.mk (Subtype.val x) _)
+
+def CosetCSP.Instance.Assignment (self : CosetCSP.Instance) : Type 0 :=
+  forall (x : CosetCSP.Instance.X self), CosetCSP.Instance.K self x
+
+def CosetCSP.Instance.proj (J : CosetCSP.Instance) (U : Finset (CosetCSP.Instance.X J))
+  (y : CosetCSP.Instance.Assignment J) :
+  CosetCSP.Instance.Local J U :=
+  fun (x : Subtype (fun (x : CosetCSP.Instance.X J) => Membership.mem U x)) => y (Subtype.val x)
+
+def CosetCSP.Instance.Sol (J : CosetCSP.Instance) : Set (CosetCSP.Instance.Assignment J) :=
+  Set.ofPred
+    (fun (y : CosetCSP.Instance.Assignment J) =>
+    forall (c : CosetCSP.Instance.C J),
+    Membership.mem (CosetCSP.Instance.rel J c) (CosetCSP.Instance.proj J (CosetCSP.Instance.scope J c) y))
+
+def CosetCSP.Instance.IsCoset (J : CosetCSP.Instance) : Sort 0 :=
+  forall (c : CosetCSP.Instance.C J),
+  Exists
+    (fun (H : Subgroup (CosetCSP.Instance.Local J (CosetCSP.Instance.scope J c))) =>
+    Exists
+      (fun (g : CosetCSP.Instance.Local J (CosetCSP.Instance.scope J c)) =>
+      Eq (CosetCSP.Instance.rel J c) (HSMul.hSMul g (SetLike.coe H))))
+
+def CosetCSP.Instance.Arity (J : CosetCSP.Instance) (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (c : CosetCSP.Instance.C J), LE.le (Finset.card (CosetCSP.Instance.scope J c)) a._@._internal._hyg.0
+
+def CosetCSP.Instance.Weights (self : CosetCSP.Instance) : Type 0 :=
+  forall (U : Finset (CosetCSP.Instance.X self)), CosetCSP.Instance.Local self U → Int
+
+constructor CosetCSP.Instance.IsConsistentFamily.mk {J : CosetCSP.Instance} {k : Nat}
+  {S : CosetCSP.Instance.Family J} :
+  (forall (U : Finset (CosetCSP.Instance.X J)),
+    LE.le (Finset.card U) k → LE.le (S U) (CosetCSP.Instance.localSol J U)) →
+  (forall (U W : Finset (CosetCSP.Instance.X J)) (h : LE.le W U),
+    LE.le (Finset.card U) k → (forall (t : CosetCSP.Instance.Local J U),
+    Membership.mem (S U) t → Membership.mem (S W) (CosetCSP.Instance.restrict J _ t))) →
+  (forall (U W : Finset (CosetCSP.Instance.X J)) (h : LE.le W U),
+    LE.le (Finset.card U) k → (forall (s : CosetCSP.Instance.Local J W),
+    Membership.mem (S W) s → Exists
+      (fun (t : CosetCSP.Instance.Local J U) =>
+      And (Membership.mem (S U) t) (Eq (CosetCSP.Instance.restrict J _ t) s)))) →
+  CosetCSP.Instance.IsConsistentFamily J k S
+
+constructor CosetCSP.Instance.IsAffineSol.mk {J : CosetCSP.Instance} {k : Nat} {S : CosetCSP.Instance.Family J}
+  {w : CosetCSP.Instance.Weights J} :
+  (forall (U : Finset (CosetCSP.Instance.X J)),
+    LE.le (Finset.card U) k → (forall (t : CosetCSP.Instance.Local J U),
+    Not (Membership.mem (S U) t) → Eq (w U t) (OfNat.ofNat 0))) →
+  (forall (U : Finset (CosetCSP.Instance.X J)),
+    LE.le (Finset.card U) k → Eq (Finset.sum Finset.univ (fun (t : CosetCSP.Instance.Local J U) => w U t))
+      (OfNat.ofNat 1)) →
+  (forall (U W : Finset (CosetCSP.Instance.X J)) (h : LE.le W U),
+    LE.le (Finset.card U) k → (forall (s : CosetCSP.Instance.Local J W),
+    Membership.mem (S W) s → Eq
+      (Finset.sum Finset.univ
+        (fun (t : CosetCSP.Instance.Local J U) =>
+        ite (Eq (CosetCSP.Instance.restrict J _ t) s) (w U t) (OfNat.ofNat 0))) (w W s))) →
+  CosetCSP.Instance.IsAffineSol J k S w
+
+def CosetCSP.Instance.IsPinned (J : CosetCSP.Instance) (w : CosetCSP.Instance.Weights J)
+  (U₀ : Finset (CosetCSP.Instance.X J)) (s₀ : CosetCSP.Instance.Local J U₀) :
+  Sort 0 :=
+  forall (t : CosetCSP.Instance.Local J U₀), Eq (w U₀ t) (ite (Eq t s₀) (OfNat.ofNat 1) (OfNat.ofNat 0))
+
+constructor CosetCSP.Instance.IsCohFamily.mk {J : CosetCSP.Instance} {k : Nat} {S : CosetCSP.Instance.Family J} :
+  CosetCSP.Instance.IsConsistentFamily J k S → (forall (U₀ : Finset (CosetCSP.Instance.X J)),
+    LE.le (Finset.card U₀) k → (forall (s₀ : CosetCSP.Instance.Local J U₀),
+    Membership.mem (S U₀) s₀ → Exists
+      (fun (w : CosetCSP.Instance.Weights J) =>
+      And (CosetCSP.Instance.IsAffineSol J k S w) (CosetCSP.Instance.IsPinned J w U₀ s₀)))) →
+  CosetCSP.Instance.IsCohFamily J k S
+
+def CosetCSP.Instance.cohFixpoint (J : CosetCSP.Instance) (k : Nat) : CosetCSP.Instance.Family J :=
+  fun (U : Finset (CosetCSP.Instance.X J)) =>
+  Set.ofPred
+    (fun (t : CosetCSP.Instance.Local J U) =>
+    And (LE.le (Finset.card U) k)
+      (Exists
+        (fun (S : CosetCSP.Instance.Family J) =>
+        And (CosetCSP.Instance.IsCohFamily J k S) (Membership.mem (S U) t))))
+
+def CosetCSP.Instance.Accepts (J : CosetCSP.Instance) (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Set.Nonempty (CosetCSP.Instance.cohFixpoint J a._@._internal._hyg.0 EmptyCollection.emptyCollection)
+
+theorem CosetCSP.AllGroups.decides (n r : Nat) (hr : LE.le (OfNat.ofNat 1) r) :
+  Exists
+    (fun (k : Nat) =>
+    And (LE.le r k)
+      (forall (J : CosetCSP.Instance),
+      CosetCSP.Instance.IsCoset J → (forall (x : CosetCSP.Instance.X J),
+        LE.le (Nat.card (CosetCSP.Instance.K J x)) n) →
+      CosetCSP.Instance.Arity J r → Iff (CosetCSP.Instance.Accepts J k)
+        (Set.Nonempty (CosetCSP.Instance.Sol J)))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 32607 declarations with no errors

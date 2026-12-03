@@ -1,0 +1,64 @@
+{
+  "odd_characteristic": {
+    "sl2_4": 60,
+    "left_rank": 8,
+    "right_rank": 8,
+    "cross_difference_rank": 8,
+    "signed_permutations_in_extraspecial_group": 512
+  },
+  "characteristic_two": {
+    "factor_order": 60,
+    "ranks_basis_left_right_mixed": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "example_permutation_degree": 75,
+    "example_permutation_parity": 0,
+    "order_L25": 154968195600,
+    "binary_dimension_bound_from_elementary_3_rank": 32
+  },
+  "twisted_fiber": [
+    {
+      "graph": "Heawood",
+      "vertices": 14,
+      "edges": 21,
+      "width": 3,
+      "girth": 6,
+      "prime": 2,
+      "incidence_rank": 13,
+      "augmented_rank": 14
+    },
+    {
+      "graph": "Heawood",
+      "vertices": 14,
+      "edges": 21,
+      "width": 3,
+      "girth": 6,
+      "prime": 3,
+      "incidence_rank": 13,
+      "augmented_rank": 14
+    },
+    {
+      "graph": "Tutte-Coxeter",
+      "vertices": 30,
+      "edges": 45,
+      "width": 3,
+      "girth": 8,
+      "prime": 2,
+      "incidence_rank": 29,
+      "augmented_rank": 30
+    },
+    {
+      "graph": "Tutte-Coxeter",
+      "vertices": 30,
+      "edges": 45,
+      "width": 3,
+      "girth": 8,
+      "prime": 3,
+      "incidence_rank": 29,
+      "augmented_rank": 30
+    }
+  ]
+}

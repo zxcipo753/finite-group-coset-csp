@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\definecolor{inkblue}{RGB}{24,68,104}
+\definecolor{tintblue}{RGB}{238,244,250}
+\definecolor{slateborder}{RGB}{120,130,142}
+\definecolor{slatefill}{RGB}{247,248,250}
+\definecolor{mutedtext}{RGB}{72,80,90}
+
+\hypersetup{
+  pdftitle={Cohomological consistency on cosets of arbitrary finite groups},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Coh}{\mathsf{Coh}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\doiref}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{\textbf{Cohomological consistency on cosets of\\ arbitrary finite groups}}
+\author{Peiwei Wu \qquad Qian Peng\thanks{The University of Melbourne. Corresponding author: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every bound $n$ on the orders of the variable groups and every fixed relation arity $r\ge 1$, there exists a width $k(n,r)$ at which Ó Conghaile's cohomological consistency algorithm decides all finite-group coset constraint satisfaction instances with these bounds. The width is independent of the number of variables and constraints. Building on Goel's lifting theorems, we handle a noncentral elementary abelian minimal normal subgroup. The coordinate action kernels of the quotient solution group have equal index. On each simple quotient of the obstruction module, intersecting these kernels preserves the image of the relevant crossed homomorphism. Thus one pinned coordinate suffices for the lift. The proof applies to all finite groups and uses no classification of finite simple groups. We also show that a width uniform over all primitive arities exists only for the trivial group. The fixed-arity decision theorem is formalized in Lean~4.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} Constraint satisfaction problems, cohomological $k$-consistency, coset CSP, finite groups, crossed homomorphisms, Lean~4 verification.
+
+\noindent\textbf{MSC 2020:} Primary 68Q25, 20D99; Secondary 03C13, 20J06.
+
+\section{Introduction}\label{sec:intro}
+
+The dichotomy theorem of Bulatov \cite{bulatov} and Zhuk \cite{zhuk} settles Feder and Vardi's conjecture \cite{fv} for fixed finite templates. A further question asks how much of the tractable side a single hierarchy of consistency tests can recognize. Finite-group coset constraints admit the polynomial-time Mal'tsev algorithm of Bulatov and Dalmau \cite{bd}. They also supply examples on which local consistency and certain affine integer relaxations fail \cite{fv,lp}.
+
+To capture global obstructions missed by local consistency, Ó Conghaile \cite{oc} introduced the cohomological $k$-consistency algorithm $\Coh_k$, which iteratively tests whether every surviving local assignment extends to a compatible family of integer-weighted linear combinations of surviving assignments on all small variable sets, and asked whether bounded width suffices for every tractable finite template \cite[Question~13]{oc}. Lichter and Pago \cite{lp} proved that local reductions to affine integer programming fail on certain finite-group coset templates while $\Coh_k$ detects the resulting obstructions.
+
+Goel \cite{focused,expanded} established completeness of constant-width $\Coh_k$ for all finite solvable groups (without the classification of finite simple groups) and developed a general lifting architecture covering all sporadic simple groups, all exceptional groups of Lie type, classical simple groups through dimension~$16$, and alternating groups through degree~$74$. His noncentral abelian lifting step, however, relies on a \emph{factor-commutativity} hypothesis requiring commutators of perfect lifts of distinct simple factors to act trivially on the chosen abelian layer. As shown in \cite[Sections~5 and~8]{expanded}, the linear-group sufficient condition for factor-commutativity used there first fails in odd characteristic at dimension~$16$ (and in characteristic~$2$ at dimension~$25$), while the alternating-group wreath-product induction first stalls at $A_{75}$, leaving high-rank classical groups and arbitrary alternating groups open.
+
+We remove the factor-commutativity hypothesis from the noncentral abelian lifting step. This answers the finite-group coset case of Question~13. The question for general tractable templates remains open.
+
+\begin{theorem}\label{thm:main}
+For every $n \ge 1$ and $r \ge 1$, there exists a constant $k = k(n,r) \ge r$ such that $\Coh_k$ decides all finite coset CSP instances of arity at most $r$ whose variable groups have orders at most $n$. In particular, for any single finite group $G$ and fixed arity bound $r \ge 1$, $\Coh_k$ decides all $r$-ary coset instances over $G$ at a width $k$ depending only on $|G|$ and $r$.
+\end{theorem}
+
+The key observation is elementary and requires no classification of finite simple groups. When adjoining a new group $G$ with a noncentral abelian minimal normal subgroup $M$ to a subgroup-closed solved class, restricting unary domains forces the group $H$ of quotient solutions to project onto $G/M$ at every remaining $G$-coordinate. Consequently, the coordinate action kernels $N_x = \ker(H \to \GL(M_x))$ all have the \emph{same finite index} in $H$. For each irreducible quotient $L$ of the obstruction cokernel, one local pin selects a coordinate $u$ with $M_u \cong L$ and produces a quotient solution in $N_u$; taking commutators with the remaining equal-index kernels then preserves the image of the crossed homomorphism $d : H \to L$ throughout the descending chain $N_u \supseteq N_u \cap N_{x_1} \supseteq \cdots \supseteq \bigcap_x N_x$ (Lemma~\ref{lem:peel}), without consuming any additional CSP pins. As summarized in Figure~\ref{fig:induction}, pairing this noncentral lift (Proposition~\ref{prop:lift}) with Goel's subdirect splitting, nonabelian-monolith, centralizer, and solvable lifting theorems closes the induction on $|G|$ at every alternating degree and Lie rank.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  root/.style={draw=inkblue!70, fill=slatefill, rounded corners=3.5pt, line width=0.7pt,
+               inner xsep=9pt, inner ysep=5pt, font=\small\bfseries, anchor=west},
+  casebox/.style={draw=slateborder!75, fill=slatefill, rounded corners=3pt, line width=0.6pt,
+                  inner xsep=7pt, inner ysep=4pt, font=\small, anchor=west, minimum height=0.62cm},
+  actbox/.style={draw=slateborder!60, fill=white, rounded corners=3pt, line width=0.55pt,
+                 inner xsep=7pt, inner ysep=4pt, font=\small, anchor=west, minimum height=0.62cm},
+  newcase/.style={draw=inkblue, fill=tintblue, rounded corners=3pt, line width=0.8pt,
+                  inner xsep=7pt, inner ysep=4pt, font=\small\bfseries, text=inkblue,
+                  anchor=west, minimum height=0.62cm},
+  newact/.style={draw=inkblue, fill=tintblue, rounded corners=3pt, line width=0.8pt,
+                 inner xsep=7pt, inner ysep=4.5pt, font=\small, text=inkblue, anchor=west},
+  conn/.style={draw=slateborder, line width=0.65pt, line cap=round, line join=round},
+  arr/.style={->, >=stealth, draw=slateborder, line width=0.65pt},
+  newarr/.style={->, >=stealth, draw=inkblue, line width=0.8pt}
+]
+  % Root
+  \node[root] (root) at (0, 0) {Adjoin a nonsolvable group $G$ (induction on $|G|$ from the solvable base)};
+
+  % Left column boxes all end cleanly at x = 7.65
+  \node[casebox, text width=6.65cm] (b1) at (0.50, -0.92) {Two distinct minimal normal subgroups};
+  \node[actbox,  text width=7.80cm] (a1) at (8.55, -0.92) {Subdirect split into two proper quotients \cite{expanded}};
+
+  \node[casebox, text width=6.65cm] (b2) at (0.50, -1.76) {Unique minimal normal subgroup $M \triangleleft G$};
+
+  % Sub-branches of M (all start at x = 1.15, end cleanly at x = 7.65)
+  \node[casebox, text width=6.00cm] (m1) at (1.15, -2.60) {$M$ nonabelian};
+  \node[actbox,  text width=7.80cm] (am1) at (8.55, -2.60) {Monolithic semisimple lift \cite[Theorem~4.2]{expanded}};
+
+  \node[casebox, text width=6.00cm] (m2) at (1.15, -3.44) {$M$ central};
+  \node[actbox,  text width=7.80cm] (am2) at (8.55, -3.44) {Class-form centralizer lift (Lemma~\ref{lem:centralizer})};
+
+  \node[newcase, text width=6.00cm] (m3) at (1.15, -4.52) {$M$ abelian and noncentral (new)};
+  \node[newact,  text width=7.80cm] (am3) at (8.55, -4.52) {%
+    \textbf{Single pin at $u$ + kernel peeling} (Prop.~\ref{prop:lift})\\[1.5pt]
+    {\footnotesize $N_u \supseteq N_u \cap N_{x_1} \supseteq \cdots \supseteq \bigcap_x N_x$,\ image under $d$ fixed (Lem.~\ref{lem:peel})}};
+
+  % Tree connectors
+  \draw[conn] (0.20, -0.34) |- (b1.west);
+  \draw[conn] (0.20, -0.34) |- (b2.west);
+  \draw[conn] (0.82, -2.07) |- (m1.west);
+  \draw[conn] (0.82, -2.07) |- (m2.west);
+  \draw[conn, draw=inkblue, line width=0.8pt] (0.82, -2.07) |- (m3.west);
+
+  % Uniform horizontal arrows (all from x = 7.65 to x = 8.55)
+  \draw[arr]    (b1.east) -- (a1.west);
+  \draw[arr]    (m1.east) -- (am1.west);
+  \draw[arr]    (m2.east) -- (am2.west);
+  \draw[newarr] (m3.east) -- (am3.west);
+\end{tikzpicture}
+\caption{Structure of the induction on $|G|$ from the solvable base case \cite{focused}. Each $N_x = \ker(H \to \GL(M_x))$ is a coordinate action kernel of the quotient solution group $H$. For each irreducible quotient tested by pinning a single coordinate $u$, equal kernel indices ensure that the crossed homomorphism $d$ has the same image throughout the descending intersection chain (Lemma~\ref{lem:peel}), as the other kernels are intersected.}
+\label{fig:induction}
+\end{figure}
+
+For the same local test applied to primitive relations of unbounded arity, Proposition~\ref{prop:unbounded} shows that this holds if and only if $|G| = 1$.
+
+Theorem~\ref{thm:main} has been formally verified in Lean~4 using Goel's \texttt{CosetCSP} v2.00 library \cite{library} and independently type-checked by \texttt{nanoda} across $32{,}607$ declarations using exclusively Lean's three standard axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
+
+The paper is organized as follows. Section~\ref{sec:setup} recalls the cohomological consistency fixpoint, verifies its exact equivalence with Ó Conghaile's free abelian presheaf formulation, and sets up the shifted lifting problem. Section~\ref{sec:peel} proves the equal-index kernel-intersection lemma (Lemma~\ref{lem:peel}), exhibits an explicit $S_4$ counterexample over $\F_3$ demonstrating the sharpness of the kernel-index hypothesis, and establishes the noncentral abelian lifting step (Proposition~\ref{prop:lift}). Section~\ref{sec:completion} states the class form of Goel's centralizer lift, completes the induction proving Theorem~\ref{thm:main}, establishes the unbounded-arity characterization (Proposition~\ref{prop:unbounded}), and summarizes the transfer to primitive positive constructions and the Lean~4 verification.
+
+\section{Cohomological consistency and the lifting setup}\label{sec:setup}
+
+In a multi-sorted finite-group coset CSP instance $I$, each variable $x \in X$ (for a finite set $X$) carries a finite domain group $G_x$, and each constraint on a scope $C \subseteq X$ with $|C| \le r$ is a left coset of a subgroup of $\prod_{x \in C} G_x$. If a relational atom repeats a variable, diagonal substitution pulls the coset back either to a coset on its distinct variables or to the empty relation, which is immediately detected on that scope whenever $k \ge r$.
+
+Fix a width $k \ge r$. For every subset $U \subseteq X$ of size at most $k$, initialize $S(U)$ to the set of all partial assignments $u \in \prod_{x \in U} G_x$ satisfying every constraint whose scope lies in $U$. The algorithm alternates two pruning operations until reaching its greatest fixpoint:
+\begin{enumerate}
+  \item \emph{Local $k$-consistency pruning:} enforce $S(W) = \pi_W S(U)$ for all $W \subseteq U$ with $|U| \le k$ by removing unextendable or inconsistent tuples.
+  \item \emph{Cohomological (affine) pruning:} retain a tuple $s \in S(T)$ (with $|T| \le k$) if and only if there exists a family of integer weight functions $w_U : S(U) \to \Z$ (for all $|U| \le k$) satisfying
+  \begin{equation}\label{eq:coh-weights}
+    \sum_{u \in S(U)} w_U(u) = 1, \qquad
+    w_W(v) = \sum_{\substack{u \in S(U) \\ u|_W = v}} w_U(u) \quad (W \subseteq U,\; v \in S(W)), \qquad
+    w_T = \mathbf{e}_s,
+  \end{equation}
+  where $\mathbf{e}_s$ is the indicator vector of $s$ on $S(T)$.
+\end{enumerate}
+The test $\Coh_k$ accepts $I$ precisely when the empty assignment survives in $S(\varnothing)$ at stability.
+
+\paragraph{Equivalence with Ó Conghaile's presheaf formulation.}
+To compare \eqref{eq:coh-weights} with the free abelian presheaf of \cite[Definition~4 and Section~4.2]{oc}, identify each weight function $w_U$ with the formal integer combination $\sum_{t \in S(U)} w_U(t)\,[t] \in \Z^{S(U)}$. Compatibility on arbitrary intersections $U \cap V$ is equivalent to the marginal equations in \eqref{eq:coh-weights}: restrict along inclusions $W \subseteq U$ for one direction, and restrict both $U$ and $V$ to $U \cap V$ for the converse. Because the pinned section $\mathbf{e}_s$ on $T$ has coefficient sum~$1$, restricting it to the empty context $\varnothing$ (which carries a single assignment) forces the marginal at $\varnothing$, and hence the coefficient sum on every context $U$, to equal~$1$. Likewise, iterating the one-variable forth condition adds variables one at a time and yields surjectivity along every inclusion $W \subseteq U$. The stable families, and hence their greatest fixpoints, therefore coincide identically. Note that the weights live on local assignment tuples rather than on elements of an abelianization, so they retain full group-level information even when the domain groups are perfect.
+
+\paragraph{Structural ingredients from Goel.}
+Our lifting step relies on three general properties of $\Coh_k$ established in \cite[Theorem~2.3]{expanded}:
+\begin{enumerate}
+  \item For any coset instance, every nonempty set $S(U)$ in the $\Coh_k$-fixpoint is a coset of a subgroup of $\prod_{x \in U} G_x$.
+  \item Pushing forward a $\Coh_k$-stable family along coordinatewise group quotients yields a $\Coh_k$-stable family on the projected instance.
+  \item If a pinning-closed class of finite groups is decided at width $k_0$, then every tuple on at most $m$ coordinates in a $\Coh_{k_0+m}$-stable family extends to a global solution in that class (the width overhead $m$ comes from adjoining the $m$ pinned coordinates to every local scope).
+\end{enumerate}
+
+\paragraph{The shifted obstruction problem.}
+Consider a solved, subgroup- and isomorphism-closed finite class $\mathcal{K}$ of previous group types, together with a new finite group $G$ whose proper subgroups and proper quotients all belong to $\mathcal{K}$. Suppose $A \triangleleft G$ is a noncentral abelian minimal normal subgroup. Minimality forces $A$ to be elementary abelian of some prime characteristic $p$; put $Q = G/A$, so that $Q \in \mathcal{K}$ acts irreducibly and nontrivially on $A$ by conjugation.
+
+Given a $\Coh_k$-accepted coset instance $I$ over $\mathcal{K} \cup \{G\}$ of arity at most $r$, we follow the exact normalization of \cite[Proposition~2.5]{expanded}. Set $R = \max(2, r)$ and $k = k_0(R) + R + 1$, where $k_0(R)$ decides $R$-ary coset instances over $\mathcal{K}$. Tag those coordinates $x$ of type $G$ whose surviving unary domain $S(\{x\})$ equals all of $G$; at every other $G$-coordinate, translate the proper unary coset into a proper subgroup of $G$ (which lies in $\mathcal{K}$). Set $A_x = A$ at each tagged coordinate and $A_x = 0$ elsewhere, and write $q_x : G_x \to Q_x = G_x / A_x$ for the quotient map.
+
+Imposing all surviving fixpoint sets of size at most $R$ as explicit constraints, projecting to the quotient domains $Q_x \in \mathcal{K}$, and applying exact pinning (using $k \ge k_0(R) + R$) yields a global quotient solution, which we translate to the identity $1$. The set $H \le \prod_x Q_x$ of all solutions to this refined quotient instance is then a subgroup whose projections agree exactly with the projected surviving sets on every imposed scope of size at most $R$. In particular, $H \to Q$ is surjective at every tagged coordinate.
+
+Write each tightened constraint on scope $C$ as $z_C H_C$, where $z_C \in A_C := \prod_{x \in C} A_x$ and $q_C(H_C) = \pi_C(H)$, and put $B_C = H_C \cap A_C$. Define the obstruction space and target class by
+\begin{equation}\label{eq:obstruction}
+  E = \coker\!\left(\prod_{x \in X} A_x \longrightarrow \bigoplus_C A_C / B_C\right), \qquad
+  c = \bigl[(-z_C + B_C)_C\bigr] \in E,
+\end{equation}
+where the map sends a global vector $v \in \prod_x A_x$ to its scope restrictions $(v|_C + B_C)_C$. Both the image of this map and each subgroup $B_C$ are $H$-invariant. Choose set-theoretic sections $\sigma_x : Q_x \to G_x$ with $\sigma_x(1) = 1$, and for each $h \in H$ and scope $C$ pick a lift $a_C(h)\,\sigma_C(h|_C) \in H_C$ with $a_C(h) \in A_C$. Setting $b(h) = [(a_C(h) + B_C)_C] \in E$ is independent of the choice of lift (any two differ in $B_C$), and the factor-set defects of the coordinate sections come from restrictions of a single global vector in $\prod_x A_x$, so they vanish in $E$. Thus $b : H \to E$ is a crossed homomorphism ($1$-cocycle) characterizing global solvability:
+\begin{equation}\label{eq:cocycle}
+  b(gh) = b(g) + g \cdot b(h) \quad (g, h \in H), \qquad
+  I \text{ has a solution} \iff c \in b(H).
+\end{equation}
+Finally, because $H$ projects onto $Q$ at every tagged coordinate $x$ and $Q$ acts irreducibly on $A$, each tagged module $A_x$ is simple over $\F_p[H]$. Since $E$ is a quotient of a finite direct sum of copies of these simple modules (one per scope incidence), $E$ is semisimple as an $\F_p[H]$-module in every characteristic $p$.
+
+\section{Intersecting equal-index action kernels}\label{sec:peel}
+
+Two surjections of $H$ onto the same finite acting group can have distinct kernels. Pinning a single coordinate constrains the quotient solution to lie in one action kernel $N_u$. To pass from $N_u$ to the joint kernel $N = \bigcap_x N_x$ without spending further pins, we exploit the fact that on an irreducible observation, evaluating a crossed homomorphism on a commutator $[a,h]$ applies the difference operator $a - 1$.
+
+\begin{lemma}\label{lem:peel}
+Let $H$ be a finite group and let $M_1, \ldots, M_t$ be nonzero simple $\F_p[H]$-modules whose action kernels $N_i = \ker(H \to \GL(M_i))$ all have the same index in $H$. Put $N = \bigcap_{i=1}^t N_i$. If $L$ is a simple $\F_p[H]$-module isomorphic to $M_j$ and $d : H \to L$ is a crossed homomorphism, then $d(N_j) = d(N)$.
+\end{lemma}
+
+\begin{proof}
+Let $P \trianglelefteq H$ be any normal subgroup contained in $N_j$. Since $P$ acts trivially on $L$, the restriction $d|_P : P \to L$ is an additive homomorphism. Moreover, for $h \in P$ and $g \in H$, the cocycle identity and $d(g) + g \cdot d(g^{-1}) = d(1) = 0$ give
+\[
+  d(ghg^{-1}) = d(g) + g \cdot d(h) + (gh) \cdot d(g^{-1}) = d(g) + g \cdot d(h) + g \cdot d(g^{-1}) = g \cdot d(h),
+\]
+because $h$ acts trivially on $L$. Hence $d(P)$ is an $\F_p[H]$-submodule of the simple module $L$, so either $d(P) = 0$ or $d(P) = L$. If $d(P) = 0$, the conclusion persists under arbitrary further intersections.
+
+Assume instead that $d(P) = L$, and consider any $i$ with $N_i \ne N_j$. Because $N_i$ and $N_j$ have equal finite index in $H$, we cannot have $N_i \le N_j$; hence $N_i$ acts nontrivially on $L$. The subspace
+\[
+  [N_i, L] = \Span_{\F_p}\{a \cdot v - v : a \in N_i,\; v \in L\}
+\]
+is nonzero and $H$-invariant (since $N_i \trianglelefteq H$), so $[N_i, L] = L$ by simplicity. For every $a \in N_i$ and $h \in P$, normality of $P$ and $N_i$ places the commutator $[a,h] = aha^{-1}h^{-1}$ inside $P \cap N_i$. Writing $aha^{-1} = [a,h]h$ and noting that $[a,h] \in P$ acts trivially on $L$, we obtain
+\[
+  a \cdot d(h) = d(aha^{-1}) = d([a,h]) + d(h),
+  \qquad\text{whence}\qquad
+  d([a,h]) = (a - 1) \cdot d(h).
+\]
+As $a$ ranges over $N_i$ and $h$ ranges over $P$, these elements span $[N_i, d(P)] = [N_i, L] = L$. Since $d(P \cap N_i)$ is an additive subgroup (hence $\F_p$-subspace) of $L$, it follows that $d(P \cap N_i) = L = d(P)$. Starting from $P = N_j$ and intersecting successively with $N_1, \ldots, N_t$ yields $d(N) = d(N_j)$.
+\end{proof}
+
+\begin{remark}[Sharpness of the kernel-index hypothesis]\label{rem:sharp}
+The proof of Lemma~\ref{lem:peel} uses only that no $N_i$ is properly contained in the selected kernel $N_j$. Without this hypothesis, the conclusion fails even for two simple modules over $\F_3$. Let $H = S_4$ act on the three partitions of $\{1,2,3,4\}$ into two pairs, identified with $\F_3$. This action maps $S_4$ onto $\AGL_1(\F_3)$ via $t \mapsto \epsilon(g)t + d(g)$, where $\epsilon$ is the sign character. The translation part $d$ is a crossed homomorphism into the one-dimensional sign module $M_1$ (whose action kernel is $N_1 = A_4$, of index~$2$), and $d(A_4) = \F_3$. Take $M_2$ to be the $3$-dimensional augmentation subspace of $\F_3^4$. It is simple and faithful: any nonzero vector of coordinate sum zero has two distinct entries, subtracting its transposed image yields a nonzero scalar multiple of $e_i - e_j$, and $S_4$-conjugates of $e_i - e_j$ span $M_2$ while distinguishing every ordered pair of letters. Thus $N_2 = 1$ (index~$24$) and $d(N_1 \cap N_2) = d(1) = 0 \ne d(N_1)$. In the lifting step below, every tagged coordinate carries the same group type $G$ and surjects onto $Q = G/A$, so unequal kernel indices cannot occur.
+\end{remark}
+
+\begin{proposition}\label{prop:lift}
+For every finite group $G$ with a noncentral abelian minimal normal subgroup $A$, the lifting step of Section~\ref{sec:setup} succeeds at width $k = k_0(R) + R + 1$.
+\end{proposition}
+
+\begin{proof}
+Index the tagged coordinates by $x$, let $N_x = \ker(H \to \GL(A_x))$, and put $N = \bigcap_x N_x$. If no coordinate is tagged, the instance already lies in the previous class $\mathcal{K}$. Otherwise, because $H \to Q$ is surjective at every tagged coordinate $x$, each $N_x$ has the same index $|\im(Q \to \GL(A))|$ in $H$. Since $N$ acts trivially on every $A_x$ and hence on $E$, the same conjugation calculation as in Lemma~\ref{lem:peel} shows that $U := b(N)$ is an $\F_p[H]$-submodule of $E$.
+
+Suppose for contradiction that $c \notin U$. By semisimplicity of $E$, there exists an $\F_p[H]$-equivariant surjection $\lambda : E \twoheadrightarrow L$ onto a simple module $L$ with $\lambda(U) = 0$ and $\lambda(c) \ne 0$. Because the scope-incidence images of the modules $A_x$ generate $E$, at least one composite $A_u \to E \xrightarrow{\lambda} L$ is nonzero and therefore an isomorphism $A_u \cong L$. (The coordinate $u$ may depend on $\lambda$.) Whenever a tagged coordinate $x$ satisfies $N_x \ne N_u$, we have $A_x \not\cong L$, so every $\F_p[H]$-homomorphism $A_x \to L$ vanishes; thus only incidences with $N_x = N_u$ can contribute nontrivially to $\lambda$. Applying Lemma~\ref{lem:peel} to the crossed homomorphism $d = \lambda \circ b : H \to L$ yields
+\[
+  d(N_u) = d(N) = \lambda(b(N)) = \lambda(U) = 0.
+\]
+
+Now form an intermediate mixed instance as follows. Set $B = \{x : N_x = N_u\}$, retain the full domains $G_x$ on $B$, and replace every other tagged domain $G_x$ ($x \notin B$) by its quotient $Q_x = Q \in \mathcal{K}$. Using exactness on singletons, pin a surviving value at $u$ whose quotient in $Q$ equals~$1$. The pinned slice is a nonempty $\Coh_{k-1}$-stable family, where $k - 1 = k_0(R) + R \ge k_0(R)$. For every $x \in B$, any surviving unary value of this slice at $x$ has quotient in $C_Q(A)$: indeed, since $R \ge 2$, exactness on pairs extends its quotient together with $1$ at $u$ to a global quotient solution $h \in H$ satisfying $h_u = 1$, whence $h \in N_u = N_x$ and $h_x \in \ker(Q \to \GL(A)) = C_Q(A)$. Because $A$ is noncentral in $G$, the preimage $q_x^{-1}(C_Q(A)) = C_G(A)$ is a proper subgroup of $G$ and therefore lies in $\mathcal{K}$. Consequently, every variable domain of the restricted mixed instance belongs to $\mathcal{K}$.
+
+Projecting the tightened coset constraints to these domains (incorporating the pin at $u$) yields a coset instance of arity at most $R$ over $\mathcal{K}$ to which the pinned slice pushes forward as a nonempty $\Coh_{k-1}$-stable family. By the inductive width bound $k_0(R)$, this mixed instance admits a global solution. Since the mixed constraints include all projections on the defining scopes of the refined quotient, its quotient is an element $h \in H$ with $h_u = 1$; in particular, $h \in N_u$.
+
+Lift this mixed solution arbitrarily on the discarded kernel coordinates outside $B$ to obtain a global assignment $v\,\sigma(h)$ with $v \in \prod_x A_x$. On each scope $C$, choose a representative in $z_C H_C$ agreeing with the mixed solution on kept coordinates $C \cap B$ and modulo the discarded kernels outside $B$. Removing $z_C$ from this representative gives a permissible homogeneous lift $a_C(h)\,\sigma_C(h|_C) \in H_C$ whose kernel part satisfies $(v|_C - z_C - a_C(h))_x = 0$ for every $x \in C \cap B$. Thus the defect vector $w_C := v|_C - z_C - a_C(h) \in A_C$ is supported entirely outside $B$ on every scope $C$. Passing to the cokernel $E$ annihilates the global restriction of $v$ and gives $[(w_C + B_C)_C] = c - b(h)$. Since $\lambda$ kills every incidence outside $B$, we conclude that
+\[
+  \lambda(c) - \lambda(b(h)) = \lambda\bigl([(w_C + B_C)_C]\bigr) = 0,
+\]
+so $\lambda(c) = d(h) \in d(N_u) = 0$, contradicting $\lambda(c) \ne 0$. Hence $c \in U = b(N) \subseteq b(H)$, and \eqref{eq:cocycle} yields a global solution to $I$.
+\end{proof}
+
+\filbreak
+\section{Completion of the classification}\label{sec:completion}
+
+For the central branch of Figure~\ref{fig:induction}, we invoke the subgroup-closed class form of Goel's centralizer lifting theorem. Write $G^{(\infty)} = \bigcap_{i \ge 0} G^{(i)}$ for the terminal term of the derived series of a finite group $G$.
+
+\begin{lemma}[Goel's centralizer lift \cite{expanded,library}]\label{lem:centralizer}
+Let $r \ge 1$ and let $\mathcal{C}$ be a class of finite groups of order at most $m$, closed under subgroups and isomorphisms. Suppose $\Coh_{k_0}$ decides all $r$-ary coset instances over $\mathcal{C}$, and let $k_s$ be a deciding width for $r$-ary coset instances over all finite solvable groups of order at most $\max\{m, |G|\}$. If $G$ is a finite group with a solvable normal subgroup $Z$ such that
+\[
+  G/Z \in \mathcal{C} \qquad\text{and}\qquad [G^{(\infty)}, Z] = 1,
+\]
+then $\Coh_{\max\{k_0 + r,\, k_s\}}$ decides all $r$-ary coset instances whose variable groups lie in $\mathcal{C}$ or are isomorphic to $G$.
+\end{lemma}
+
+Theorem~4.4 of \cite{expanded} uses a Phase-A hypothesis on subgroups. For the class form above, the width estimate is proved by \href{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/blob/4421af5c27cd992cf85ad3bc7535fc46b301b4c7/lean/CosetCSP/Proofs/CentralizerLift.lean#L297}{\texttt{solves\_centralizer\_lift\_of}} in \cite{library}, with its two hypotheses discharged by \texttt{perfectLift\_holds} and \texttt{properSupplement\_holds}. Apply this estimate at the order bound $\max\{m,|G|\}$. For an old group use the trivial normal subgroup, and for a group isomorphic to $G$ transport $Z$ along the isomorphism. This gives the asserted width for the enlarged class.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $n \ge 1$ and consider the finite set of isomorphism types of groups of order at most $n$, which is closed under subgroups and quotients. Every finite solvable group of order at most $n$ is decided at constant width for every arity $r \ge 1$ by \cite[Theorem~1.1]{focused}. We adjoin the remaining nonsolvable group types one by one in nondecreasing order of cardinality. At each step, the previously solved class $\mathcal{K}$ is finite, closed under subgroups and isomorphisms, and contains every proper subgroup and every proper quotient of the new group $G$.
+
+We distinguish four exhaustive cases for the minimal normal subgroups of $G$ (Figure~\ref{fig:induction}):
+\begin{enumerate}
+  \item \emph{$G$ has two distinct minimal normal subgroups $M_1, M_2$.} Since $M_1 \cap M_2 = 1$, $G$ embeds subdirectly into $G/M_1 \times G/M_2$ with both factors in $\mathcal{K}$. Splitting each $G$-variable into a pair of quotient variables linked by a binary image constraint at most doubles the arity and preserves $\Coh$-acceptance \cite[Proposition~2.5(1)]{expanded}.
+  \item \emph{$G$ has a unique minimal normal subgroup $M$, and $M$ is nonabelian.} Then $M$ is a direct product of isomorphic nonabelian simple groups, and Goel's monolithic semisimple lift \cite[Theorem~4.2]{expanded} adjoins $G$ to $\mathcal{K}$ using pairwise projections and perfectness of $M$.
+  \item \emph{$G$ has a unique minimal normal subgroup $M$, and $M$ is central.} Then $M$ is abelian and satisfies $[G^{(\infty)}, M] = 1$ with $G/M \in \mathcal{K}$, so Lemma~\ref{lem:centralizer} adjoins $G$ to $\mathcal{K}$.
+  \item \emph{$G$ has a unique minimal normal subgroup $M$, and $M$ is abelian and noncentral.} Proposition~\ref{prop:lift} adjoins $G$ to $\mathcal{K}$.
+\end{enumerate}
+Because each step increases the deciding width by a function depending only on the previous widths, the arity, and the group types, the finite induction produces a constant width $k(n,r) \ge r$ independent of the instance size. Soundness is immediate: restricting any global solution to local point masses yields a nonempty $\Coh_k$-stable family.
+\end{proof}
+
+We now show that fixing the arity bound $r$ prior to choosing the width $k$ is unavoidable for every nontrivial group.
+
+\begin{proposition}[Width independent of primitive arity]\label{prop:unbounded}
+Let $G$ be a finite group. There exists a single width $k = k(G)$ such that $\Coh_k$ decides all finite coset CSP instances over $G$ of arbitrary primitive arity if and only if $|G| = 1$.
+\end{proposition}
+
+\begin{proof}
+When $|G| = 1$, the unique global assignment satisfies every nonempty coset constraint, and its local point masses witness acceptance already at width $k = 1$.
+
+Conversely, suppose $G$ contains a nonidentity element $a \ne 1$, and set $C = \langle a \rangle$. For any candidate width $k \ge 1$, form an instance on $m = k + 1$ distinct variables imposing two constraints on the full scope of size $k + 1$:
+\[
+  R_1 = \Bigl\{x \in C^m : \prod_{i=1}^m x_i = 1\Bigr\}, \qquad
+  R_a = \Bigl\{x \in C^m : \prod_{i=1}^m x_i = a\Bigr\}.
+\]
+Because $C$ is cyclic, the product map $C^m \to C$ is a surjective homomorphism, so $R_1$ is a subgroup of $G^m$ and $R_a = (a, 1, \ldots, 1)R_1$ is a disjoint left coset. Hence the instance is unsatisfiable. Yet every proper coordinate projection of either relation equals the full Cartesian power of $C$ (the unused coordinate absorbs the required product). Taking $S(U) = C^U$ for every $U$ of size at most $k$ therefore yields a consistent family of locally admissible assignments. For any pinned tuple $s \in S(U)$, extending $s$ to a global vector $\tilde{s} \in C^m$ by setting all coordinates outside $U$ to~$1$ and placing unit point masses at the restrictions $\tilde{s}|_V$ satisfies \eqref{eq:coh-weights} with $w_U = \mathbf{e}_s$. Thus $\Coh_k$ accepts this unsatisfiable instance.
+\end{proof}
+
+\paragraph{Consequence for primitive positive constructions.}
+Theorem~\ref{thm:main} transfers immediately to a broader family of finite templates via an external transfer result. Let $\Gamma$ be a finite-signature coset template over a fixed finite group. Suppose $\Gamma'$ is homomorphically equivalent to a structure on a finite Cartesian power of its domain whose basic relations are primitively positively definable over $\Gamma$ in the corresponding tuple variables. By \cite[Theorem~C]{transfer}, a constant deciding width $k$ for $\Gamma$ yields a deciding width $ak + b$ for $\Gamma'$, where $a, b$ depend only on the construction. Theorem~\ref{thm:main} supplies $k$ for every finite group and fixed arity; we note that this transfer theorem is an external input and is not part of our Lean~4 certificate.
+
+\paragraph{Verification records and relation to the Lean~4 formalization.}
+The Lean~4 development formalizes Theorem~\ref{thm:main} as \texttt{CosetCSP.AllGroups.decides}, built atop Goel's \texttt{CosetCSP} v2.00 library \cite{library}, and passes both Lean's default kernel and the independent verifier \texttt{nanoda} across $32{,}607$ declarations with zero errors and exclusively the three standard axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}). Internally, \texttt{KernelPeeling.lean} works directly in the incidence-discrepancy space of \cite{library}: it groups isomorphic coordinate modules, realizes the discrepancy on one isomorphism class with a single pin, and peels off the remaining action kernels by taking commutators and reconstructing the chosen projection via an element of the augmentation ideal of each peeled kernel (all peeling steps occur after the single pinned mixed solution is found, even though the number of kernels may grow with the instance). Lemma~\ref{lem:peel} is also formally verified directly as \texttt{CosetCSP.AllGroups.image\_all\_kernels} in \texttt{KernelImages.lean}, and \texttt{Audit.lean} instantiates the main theorem for arbitrary alternating groups $A_m$ and arbitrary normal quotients of subgroups of $\GL_d(\F_q)$. The \href{https://github.com/zxcipo753/finite-group-coset-csp}{companion repository} provides the sources, certificate and replay instructions. Proposition~\ref{prop:unbounded} and the $S_4$ sharpness example in Remark~\ref{rem:sharp} are proved on paper (the latter additionally cross-checked exhaustively across all $576$ group pairs over $\F_3$).
+
+\filbreak
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng selected the finite-group case of Ó Conghaile's question, directed the investigation of possible obstructions to lifting, and reviewed parts of the argument and manuscript. They used Codex to develop the kernel-intersection argument, adapt Goel's Lean formalization, run the finite-field tests and proof checkers, and draft the manuscript. Google Gemini assisted with revision and the induction diagram.
+
+{\raggedright
+\begin{thebibliography}{10}
+\small\urlstyle{same}\setlength{\itemsep}{2.2pt plus 0.5pt}\setlength{\parsep}{0pt}
+
+\bibitem{bulatov}
+A.~A.~Bulatov,
+\emph{A dichotomy theorem for nonuniform CSPs},
+in Proc. 58th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2017), IEEE, 2017, pp.~319--330.
+\doiref{10.1109/FOCS.2017.37}.
+
+\bibitem{bd}
+A.~A.~Bulatov and V.~Dalmau,
+\emph{A simple algorithm for Mal'tsev constraints},
+SIAM J. Comput. \textbf{36} (2006), no.~1, 16--27.
+\doiref{10.1137/050628957}.
+
+\bibitem{fv}
+T.~Feder and M.~Y.~Vardi,
+\emph{The computational structure of monotone monadic SNP and constraint satisfaction: A study through Datalog and group theory},
+SIAM J. Comput. \textbf{28} (1998), no.~1, 57--104.
+\doiref{10.1137/S0097539794266766}.
+
+\bibitem{transfer}
+G.~Galvez Cortez (\href{https://github.com/Duvet05}{Duvet05}), repository maintainer,
+\emph{Cohomological $k$-consistency on group coset-CSPs},
+research draft, 23 November 2026.
+\href{https://github.com/Duvet05/cohomological-consistency/blob/e7ec34ad812482956418959e51abcf6c5929ff40/paper.pdf}{Manuscript at revision \texttt{e7ec34a}}.
+
+\bibitem{focused}
+D.~Goel,
+\emph{Cohomological $k$-Consistency Decides Coset CSPs over All Finite Solvable Groups},
+Version 2.00, 2 December 2026.
+\href{https://hexagonmath.org/2612.00186v2}{Hexagon:2612.00186v2}.
+\doiref{10.5281/zenodo.24761289}.
+
+\bibitem{expanded}
+D.~Goel,
+\emph{Expanded Version of ``Cohomological $k$-Consistency Decides Coset CSPs over All Finite Solvable Groups''},
+Version 2.00, 2 December 2026.
+\href{https://hexagonmath.org/2611.01494v3}{Hexagon:2611.01494v3}.
+\doiref{10.5281/zenodo.24761279}.
+
+\bibitem{library}
+D.~Goel,
+\emph{CosetCSP}, Lean~4 library, version 2.00, 2026.
+\href{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/4421af5c27cd992cf85ad3bc7535fc46b301b4c7/lean}{Source at commit \texttt{4421af5c27cd}}.
+
+\bibitem{lp}
+M.~Lichter and B.~Pago,
+\emph{Limitations of affine integer relaxations for solving constraint satisfaction problems},
+in Proc. 52nd International Colloquium on Automata, Languages, and Programming (ICALP 2025), LIPIcs, vol.~334, Schloss Dagstuhl, 2025, pp.~166:1--166:17.
+\doiref{10.4230/LIPIcs.ICALP.2025.166}. \arxivref{2407.09097}.
+
+\bibitem{oc}
+A.~Ó~Conghaile,
+\emph{Cohomology in constraint satisfaction and structure isomorphism},
+in Proc. 47th International Symposium on Mathematical Foundations of Computer Science (MFCS 2022), LIPIcs, vol.~241, Schloss Dagstuhl, 2022, pp.~75:1--75:16.
+\doiref{10.4230/LIPIcs.MFCS.2022.75}. \arxivref{2206.15253}.
+
+\bibitem{zhuk}
+D.~Zhuk,
+\emph{A proof of the CSP dichotomy conjecture},
+J. ACM \textbf{67} (2020), no.~5, Art.~30, 1--78.
+\doiref{10.1145/3402029}.
+
+\end{thebibliography}
+}
+
+\end{document}

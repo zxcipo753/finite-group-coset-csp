@@ -1,0 +1,10 @@
+name = "CosetAll"
+version = "0.1.0"
+defaultTargets = ["CosetAll"]
+
+[[require]]
+name = "CosetCSP"
+path = "../sources/upstream-v2.00/lean"
+
+[[lean_lib]]
+name = "CosetAll"

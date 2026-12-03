@@ -1,0 +1,19 @@
+{
+  "group_order": 24,
+  "field": 3,
+  "checked_cocycle_pairs": 576,
+  "augmentation_nonzero_vectors": 26,
+  "augmentation_orbit_span_size": 27,
+  "kernel_indices": [
+    2,
+    24
+  ],
+  "selected_kernel_image": [
+    0,
+    1,
+    2
+  ],
+  "joint_kernel_image": [
+    0
+  ]
+}
