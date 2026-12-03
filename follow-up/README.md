@@ -1,8 +1,8 @@
 # Cohomological consistency via absorption and rectangularity
 
-Peiwei Wu and Qian Peng. *Cohomological consistency via absorption and rectangularity*. Version 1.0, 3 December 2026. [Read the paper (PDF)](conservative-coh.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24777755).
+Peiwei Wu and Qian Peng. *Cohomological consistency via absorption and rectangularity*. Version 1.1, 3 December 2026. [Read the paper (PDF)](conservative-coh.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24780079) · [First public version](https://doi.org/10.5281/zenodo.24777755).
 
-Theorem 1 gives a constant cohomological width for every finite template with a conservative weak near-unanimity polymorphism. Arbitrary unary lists are permitted. The terminal lemma proves completeness directly for conservative Mal'tsev templates using pinned witnesses and the primitive positive construction of Bodirsky and Moorhead. Theorems 3 and 5 cover a quotient-separation criterion and additive extensions of a cyclic three-colour tournament. Ó Conghaile's Question 13 remains open for general finite tractable templates. [Original question](https://arxiv.org/abs/2206.15253) · [Sapling construction, Theorem 87](https://arxiv.org/abs/2505.11395v2)
+The main theorem gives a constant cohomological width for every finite template with a conservative weak near-unanimity polymorphism. Arbitrary unary lists are permitted. The terminal lemma proves completeness directly for conservative Mal'tsev templates using pinned witnesses and the primitive positive construction of Bodirsky and Moorhead. Two further theorems establish a quotient-separation criterion and additive extensions of a cyclic three-colour tournament. Ó Conghaile's Question 13 remains open for general finite tractable templates. [Original question](https://arxiv.org/abs/2206.15253) · [Sapling construction, Theorem 87](https://arxiv.org/abs/2505.11395v2)
 
 ## Manuscript and supporting files
 
@@ -14,4 +14,4 @@ The terminal lemma and the general theorems have proofs in the manuscript. Corre
 
 ## Author contributions and use of AI
 
-Peiwei Wu and Qian Peng posed the follow-up problem of extending the group-coset result to Ó Conghaile's fixed-template question and requested a direct justification of the conservative Mal'tsev terminal step. Codex developed the argument for conservative polymorphisms, quotient coordinates and affine extensions, checked the stated literature inputs, developed the Lean and finite checks, and drafted this note.
+Peiwei Wu and Qian Peng posed the follow-up problem of extending the group-coset result to Ó Conghaile's fixed-template question and requested a direct justification of the conservative Mal'tsev terminal step. Codex developed the argument for conservative polymorphisms, quotient coordinates and affine extensions, checked the stated literature inputs, developed the Lean and finite checks, and drafted the manuscript. The authors reviewed parts of the mathematical arguments and manuscript. Google Gemini assisted with verification review and editing.

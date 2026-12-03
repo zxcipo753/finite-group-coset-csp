@@ -1,710 +1,312 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,top=19mm,bottom=20mm,left=23mm,right=23mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
-\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
-\hypersetup{pdftitle={Cohomological consistency via absorption and rectangularity},pdfauthor={Peiwei Wu and Qian Peng}}
-\newtheorem{theorem}{Theorem}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\hypersetup{
+  pdftitle={Cohomological consistency via absorption and rectangularity},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfkeywords={Constraint satisfaction problems, cohomological k-consistency, conservative polymorphisms, weak near-unanimity, absorption, rectangularity, Taylor algebras}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem*{terminallemma}{Lemma (conservative Mal'tsev terminal case)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
 \newcommand{\Coh}{\mathsf{Coh}}
-\newcommand{\alg}{\mathbf A}
-\newcommand{\Fp}{\mathbb F_2}
-\setlength{\emergencystretch}{2em}
-\setlength{\parskip}{1.8pt plus 1pt}
-\linespread{0.98}
+\newcommand{\alg}{\mathbf{A}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\pr}{\operatorname{pr}}
+
+\title{\textbf{Cohomological consistency via absorption and rectangularity}}
+\author{Peiwei Wu \qquad Qian Peng\thanks{The University of Melbourne. Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{Version 1.1 $\cdot$ 3 December 2026 $\cdot$ \href{https://doi.org/10.5281/zenodo.24780079}{doi:10.5281/zenodo.24780079}}
+
 \begin{document}
-\begin{center}
-{\LARGE Cohomological consistency via\\[2pt] absorption and rectangularity\par}
-\vspace{5pt}{\large Peiwei Wu \qquad Qian Peng\par}
-{\small The University of Melbourne \(\,\cdot\,\)
-\href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}} (correspondence)\par}
-\vspace{3pt}{\small Version 1.0 \(\,\cdot\,\) 3 December 2026 \(\,\cdot\,\)
-\href{https://doi.org/10.5281/zenodo.24777755}{doi:10.5281/zenodo.24777755}\par}
-\end{center}
+\maketitle
+
 \begin{abstract}
-We prove that bounded cohomological consistency decides every finite template with a
-conservative weak near-unanimity polymorphism. The variables may have arbitrary
-lists. In Barto's reduction, we solve a smaller problem on a component of variable
-domains and use its solution to replace values throughout that component.
-Rectangularity makes the replacement a coordinate map on surviving local assignments,
-so it transports every pinned integer witness at the original width. In the
-terminal case those same witnesses distinguish choices in the trees of
-Bodirsky and Moorhead and yield a satisfying assignment.
-We also prove a criterion for general Taylor algebras. It suffices that each
-absorption-free subalgebra embed subdirectly into its abelian and simple
-nonabelian quotients. Integer averages select the abelian coordinates and
-pinned witnesses select consistent values on the remaining isomorphism graphs.
-A separate lifting argument treats prime-field vector-space extensions of the
-cyclic three-colour tournament in which the vector operation is addition
-with a colour-dependent translation satisfying the weak near-unanimity identities.
+We prove that bounded cohomological consistency decides every finite constraint satisfaction template admitting a conservative weak near-unanimity polymorphism, even when variables carry arbitrary unary lists. Building on Barto's absorption-based proof of the conservative dichotomy, we solve a smaller subinstance on a maximal component of variable domains and propagate its solution across that component; rectangularity turns this replacement into a coordinatewise map on surviving local assignments, transporting all pinned integer witnesses without increasing the cohomological width. In the absorption-free terminal case, those same pinned witnesses separate odd-mass branches directly inside the conservative Mal'tsev saplings of Bodirsky and Moorhead, yielding completeness at width equal to the maximum relation arity. We further establish a general criterion for finite idempotent Taylor algebras: bounded cohomological consistency is complete whenever every absorption-free subalgebra embeds subdirectly into its abelian and simple nonabelian quotients, where integer averages resolve abelian coordinates and pinned witnesses reconcile the remaining isomorphism graphs. Consequently, any counterexample to \'O~Conghaile's Question~13 reduces to a fixed multisorted template containing an absorption-free, subdirectly irreducible, nonabelian, nonsimple sort. Finally, a separate lifting argument handles arbitrary prime-field vector-space extensions of the cyclic three-colour tournament twisted by a weak near-unanimity translation, yielding an explicit six-element template with neither a conservative weak near-unanimity nor a Mal'tsev polymorphism that is nonetheless decided at constant cohomological width.
 \end{abstract}
 
-Ó Conghaile's Question 13 asks whether every fixed finite template with a weak
-near-unanimity polymorphism is decided at bounded cohomological width~\cite{oc}.
-A polymorphism is \emph{conservative} if its output is always one of its arguments.
-This condition permits arbitrary unary restrictions. Bulatov proved the dichotomy for
-conservative templates~\cite{bulatov}. Barto's proof reduces their tractable cases
-to conservative Mal'tsev instances~\cite{barto}. A single instance may require
-arbitrarily many domain restrictions in that reduction. Charging one unit of
-cohomological width for each restriction would leave a bound depending on the input.
+\medskip
+\noindent\textbf{Keywords:} Constraint satisfaction problems, cohomological $k$-consistency, conservative templates, weak near-unanimity polymorphisms, absorption, rectangularity, Taylor algebras.
 
-\begin{theorem}\label{main}
-Let \(A\) be finite and let \(w\) be a conservative weak near-unanimity operation on \(A\).
-For every \(r\ge1\) there is a width \(K\) at which \(\Coh_K\) decides all instances
-with primitive relations of arity at most \(r\) preserved by \(w\).
-In particular this holds for every finite conservative template admitting a weak
-near-unanimity polymorphism.
+\noindent\textbf{MSC 2020:} Primary 68Q25, 08A70; Secondary 03C13, 08A40.
+
+\section{Introduction}\label{sec:intro}
+
+Question~13 of \'O~Conghaile~\cite{oc} asks whether bounded cohomological consistency ($\Coh_k$) serves as a universal polynomial-time algorithm for all tractable finite-domain constraint satisfaction problems---specifically, whether for every fixed finite relational structure admitting a weak near-unanimity (WNU) polymorphism there exists a constant width $k$ at which $\Coh_k$ decides all instances. An operation on a finite set $A$ is \emph{conservative} if its output always belongs to the set of its arguments, which corresponds on the relational side to allowing arbitrary unary domain restrictions (list homomorphisms). Bulatov~\cite{bulatov} established the complexity dichotomy for conservative templates, and Barto~\cite{barto} gave an algebraic proof reducing every tractable conservative instance, through a sequence of component domain reductions, to a conservative Mal'tsev instance.
+
+Adapting Barto's reduction directly to $\Coh_k$ faces an immediate obstacle: a single instance may undergo arbitrarily many component reductions, so spending even one unit of cohomological width per reduction would yield a width depending on the instance size. Our first main result overcomes this obstacle by keeping every component replacement at the original width.
+
+\begin{theorem}\label{thm:main}
+Let $A$ be a finite set and let $w$ be a conservative weak near-unanimity operation on $A$. For every integer $r \ge 1$, there exists a width $K = K(A, w, r)$ such that $\Coh_K$ decides all instances whose primitive relations have arity at most $r$ and are preserved by $w$. In particular, every finite conservative template admitting a weak near-unanimity polymorphism is decided at bounded cohomological width.
 \end{theorem}
 
-Write \(\alg=(A;w)\). Here \(w\) is idempotent, has arity at least three, and takes
-the same value in each placement of a single exceptional argument. All subsets of
-\(A\) are closed under its terms. We write \(E\mathrel{\lhd}D\) if \(E\) is a nonempty
-subalgebra of \(D\) and a term sends every tuple in \(D\) with at most one entry outside
-\(E\) into \(E\). Write \(E\mathrel{\lhd\!\lhd}D\) if it is inclusion-minimal among
-the absorbing subalgebras of \(D\), allowing \(E=D\). Call \(D\) absorption-free
-when it has no proper absorbing subalgebra.
+Write $\alg = (A; w)$, where $w$ is idempotent, has arity at least three, and takes a common value on all tuples obtained by placing a single exceptional argument among identical entries; because $w$ is conservative, every subset of $A$ is a subalgebra of $\alg$. For subalgebras $E \subseteq D$ of an idempotent algebra, we write $E \mathrel{\lhd} D$ ($E$ \emph{absorbs} $D$) if $E \neq \varnothing$ and there is a term operation sending every tuple in $D$ with at most one entry outside $E$ into $E$. We write $E \mathrel{\lhd\!\lhd} D$ when $E$ is inclusion-minimal among absorbing subalgebras of $D$ (permitting $E = D$), and call $D$ \emph{absorption-free} if $D$ has no proper absorbing subalgebra.
 
-One term of arity \(h\ge2\) witnesses simultaneously all absorbing pairs of
-subalgebras of \(\alg\). There are finitely many pairs. To combine two witnessing
-terms \(s,t\), apply \(t\) to each row of a rectangular array of arguments and \(s\)
-to the row outputs. For the first absorption at most one row can be bad. For the
-second every row has at most one exceptional entry. Closure under both terms gives
-the assertion, also for repeated compositions~\cite[Lemma VI.1]{barto}.
-Fix such an \(h\). We will prove the bound
+Since a finite algebra $\alg$ has only finitely many pairs of subalgebras, a single term of some fixed arity $h \ge 2$ witnesses all absorbing pairs $E \mathrel{\lhd} D$ simultaneously~\cite[Lemma~VI.1]{barto}: given witnessing terms $s$ and $t$, applying $t$ to each row of a rectangular array of arguments and $s$ to the resulting column of outputs witnesses both absorptions (for $s$-absorption at most one row contains an exceptional entry, whereas for $t$-absorption every row has at most one exceptional entry), and the same composition iterates across all pairs. Fixing such a common absorbing arity $h$, we establish Theorem~\ref{thm:main} for instances whose unary lists have size at most $d$ at width
 \[
- K_d=\max\{2r,3,h\}+(d-1)h
- \qquad(1\le d\le |A|)
+  K_d = \max\{2r, 3, h\} + (d - 1)h \qquad (1 \le d \le |A|).
 \]
-for lists of size at most \(d\). No optimality of this bound is required.
 
-\section{Transporting a stable family}
+After establishing witness-transport tools and a simultaneous minimal-absorption restriction lemma in Section~\ref{sec:transport}, we prove the inductive component-replacement step in Section~\ref{sec:component} and give a direct proof of the conservative Mal'tsev terminal case at width $r$ in Section~\ref{sec:terminal}, using the sapling decomposition of Bodirsky and Moorhead~\cite{bm}. Section~\ref{sec:quotients} extends the method to arbitrary finite idempotent Taylor algebras whose absorption-free subalgebras embed subdirectly into abelian and simple nonabelian quotients (Theorem~\ref{thm:quotients}), sharpening the minimal shape of any hypothetical counterexample to Question~13 (Corollary~\ref{cor:si}). Section~\ref{sec:twist} treats a family of twisted prime-field vector-space extensions of the cyclic three-colour tournament (Theorem~\ref{thm:twist}), exhibiting a six-element template with neither a conservative WNU nor a Mal'tsev polymorphism that is still decided by bounded $\Coh_k$. Section~\ref{sec:verify} summarizes the accompanying Lean~4 and finite computational checks.
 
-For each variable set \(U\) of size at most \(k\), a stable family \(S\) gives
-a nonempty set \(S(U)\) of assignments satisfying all constraints whose scopes lie
-in \(U\). Restriction onto every subcontext is surjective. For each pin \(s\in S(T)\)
-there are integer weights of total one on all \(S(U)\), compatible by marginalization
-and equal to \(\delta_s\) on \(T\). Existence of such a family is acceptance by
-\(\Coh_k\). A solution gives point masses. Unions of stable families are stable,
-so an accepting instance has a greatest family. It is closed under terms of \(\alg\).
-For the pointwise image under a polymorphism, lift an output pin to input pins,
-take the product of their signed witnesses and push it through the operation.
-Marginalization commutes with both steps, so the image is again stable.
+\section{Transporting stable families and simultaneous restriction}\label{sec:transport}
 
-A family of coordinate maps \(f_x\) transports a stable family whenever the images
-of its sections satisfy the target constraints. Take images context by context.
-Restrictions remain surjective. For each output pin choose a preimage pin and push
-its witness forward, summing over fibres. This uses no extra width. The maps may
-depend on \(x\) and on the instance.
+On a CSP instance over a variable set $X$, a \emph{stable family} $S$ at width $k$ assigns to each context $U \subseteq X$ of size $|U| \le k$ a nonempty set $S(U)$ of partial assignments satisfying all constraints whose scopes lie in $U$, such that restriction $S(U) \to S(V)$ is surjective whenever $V \subseteq U$, and such that for every context $T$ ($|T| \le k$) and every \emph{pin} $s \in S(T)$ there exists a family of signed integer weights on all $S(U)$ ($|U| \le k$) of total mass~$1$, compatible under marginalization along inclusions and equal to the point mass $\delta_s$ on $S(T)$. Acceptance by $\Coh_k$ is equivalent to the existence of a stable family at width $k$. Every global solution induces a stable family via point masses.
 
-\begin{lemma}[Simultaneous domain restriction]\label{minimal}
-Let \(\alg\) be any fixed finite idempotent Taylor algebra, with a common
-absorbing term of arity \(h\) as above. Let \(S\) be term-closed and stable
-at width \(l\), and let \(\max\{3,h-1\}\le m\le l\).
-There are choices \(E_x\mathrel{\lhd\!\lhd}S(\{x\})\) and a stable family at width
-\(l-h+1\) supported on those \(E_x\), with all its sections in \(S\).
-For \(0<|U|\le m\), the relation \(S(U)\cap\prod_{x\in U}E_x\) projects
-onto every indicated \(E_x\).
+Since unions of stable families remain stable, every $\Coh_k$-accepting instance possesses a unique greatest stable family $S$, which is closed coordinatewise under every term operation of the polymorphism algebra $\alg$. Indeed, given a polymorphism $f$ of arity $m$ and stable families $S_1, \dots, S_m$ at width $k$, their pointwise image $f(S_1, \dots, S_m)$ is again stable at width $k$: to certify an output pin $s = f(s_1,\dots,s_m)$ on $T$, one takes the product of signed witnesses pinned at $s_1,\dots,s_m$ and pushes it forward through $f$, which commutes with marginalization and preserves total mass~$1$.
+
+Similarly, any family of coordinate maps $f_x$ (which may depend both on the variable $x$ and on the instance) transports a stable family $S$ at width $k$ without any loss of width, provided that $f_C(S(C))$ satisfies each target constraint on its scope $C$: one takes images context by context, preserving surjective restrictions, and pushes a preimage witness forward by summing weights over fibres for each output pin.
+
+\begin{lemma}[Simultaneous domain restriction]\label{lem:minimal}
+Let $\alg$ be a finite idempotent Taylor algebra with a common absorbing term of arity $h \ge 2$. Let $S$ be a term-closed stable family at width $l$, with $l\ge h$, and let $\max\{3, h-1\} \le m \le l$. Then there exist minimal absorbing subalgebras $E_x \mathrel{\lhd\!\lhd} S(\{x\})$ ($x \in X$) and a stable family at width $l - h + 1$ supported on $\prod_x E_x$ whose sections all lie in $S$, such that for every nonempty context $U$ with $|U| \le m$, the restricted relation $S(U) \cap \prod_{x \in U} E_x$ projects onto $E_x$ for every $x \in U$.
 \end{lemma}
+
 \begin{proof}
-Use as ordinary constraints all \(S(U)\) with \(|U|\le m\).
-They agree on their unary and binary projections and include every triple of
-distinct variables. This is a \((2,3)\)-minimal instance. Barto's minimal absorption
-algorithm gives \(E_x\mathrel{\lhd\!\lhd}S(\{x\})\) whose restriction is
-1-minimal~\cite[Theorem III.6]{barto}. In particular each of the displayed
-constraints has a tuple inside the chosen domains.
+Treat all sets $S(U)$ with $|U| \le m$ as ordinary constraints. Because they agree on unary and binary projections and cover all triples of distinct variables, they form a $(2,3)$-minimal instance. By Barto's minimal absorption theorem~\cite[Theorem~III.6]{barto}, there exist $E_x \mathrel{\lhd\!\lhd} S(\{x\})$ whose restriction is $1$-minimal; in particular, every $S(U) \cap \prod_{x \in U} E_x$ ($0 < |U| \le m$) is subdirect in $\prod_{x \in U} E_x$ and hence nonempty.
 
-For each \(Y\) of at most \(h-1\) variables, pin such a tuple \(a\in S(Y)\).
-On \(U\) of size at most \(l-h+1\) take the sections that extend jointly with \(a\)
-on \(U\cup Y\). For any pin of this slice use a witness pinned at its joint extension.
-On \(V\cup Y\) filter the weights to sections equal to \(a\) on \(Y\), then
-project to \(V\). All enlarged contexts contain \(Y\), so filtering commutes with
-marginalization and the mass is one. This gives a stable family supported on the
-prescribed domains throughout \(Y\).
+We construct by induction on $|Y|$ a stable family at width $l - h + 1$, contained in $S$, whose unary sets lie inside $E_y$ for every $y \in Y$. For $|Y| \le h - 1 \le m$, fix a tuple $a \in S(Y) \cap \prod_{y \in Y} E_y$. For each context $U$ of size at most $l - h + 1$, let $S_a(U)$ consist of those sections on $U$ that extend jointly with $a$ to a section in $S(U \cup Y)$ (note $|U \cup Y| \le l$). Given a pin $s \in S_a(T)$, choose a joint extension $s' \in S(T \cup Y)$ agreeing with $a$ on $Y$ and take a signed witness of $S$ pinned at $s'$. On each context $V$ of size at most $l - h + 1$, filter the weights on $S(V \cup Y)$ to sections agreeing with $a$ on $Y$ and marginalize to $V$. Because every enlarged context contains $Y$, filtering commutes with marginalization, and the total mass equals the marginal weight of $a$ on $Y$, which is~$1$. This produces a stable family at width $l - h + 1$ supported in $E_y$ for all $y \in Y$.
 
-Induct on \(|Y|\) at this same smaller width. For a larger \(Y\) choose \(h\)
-different elements and take in turn a family for \(Y\) minus each element. Apply
-the common absorbing term to these \(h\) families. At each coordinate of \(Y\)
-at most one input can fall outside \(E_x\). The product construction gives the
-required stable family. Term closure keeps its sections in \(S\). Take \(Y\) to
-be the whole variable set.
+For $|Y| \ge h$, pick $h$ distinct variables $y_1, \dots, y_h \in Y$. By the induction hypothesis, for each $i \in \{1,\dots,h\}$ there is a stable family $S_i$ at width $l - h + 1$, contained in $S$, supported in $E_y$ for every $y \in Y \setminus \{y_i\}$. Applying the $h$-ary common absorbing term pointwise to $(S_1,\dots,S_h)$ yields a stable family at width $l - h + 1$ contained in $S$ (by term-closure of $S$). At each coordinate $y \in Y$, at most one input lies outside $E_y$ (while all inputs lie in $S(\{y\})$), so absorption places every output in $E_y$. Taking $Y = X$ completes the proof.
 \end{proof}
 
-\section{Replacing values on a component}
+\section{Component replacement via rectangularity}\label{sec:component}
 
-Prove Theorem~\ref{main} by induction on the maximum allowed domain size \(d\),
-and, at fixed \(d\) and fixed width \(k=K_d\), on the sum of the allowed domain sizes.
-Take the greatest accepting family \(S\) and tighten all lists to
-\(P_x=S(\{x\})\). This keeps \(S\) stable. Identify repeated arguments of a
-constraint by diagonal substitution. The case \(d=1\) follows by inspecting each
-scope. Nullary constraints can be checked directly.
+We prove Theorem~\ref{thm:main} by outer induction on the maximum list size $d = \max_x |P_x|$ at width $k = K_d$, and, for fixed $d$ and fixed width $K_d$, by inner induction on $\sum_{x \in X} |P_x|$. Nullary constraints are checked directly, repeated arguments within any constraint are identified by diagonal substitution, and the base case $d = 1$ follows by inspecting each scope.
 
-Call a nonempty subset \(D\subseteq P_x\) bad if it has a proper absorbing
-subalgebra. If there is a bad subset, work with the directed graph on all pairs
-\((x,B)\), \(\varnothing\ne B\subseteq P_x\). There is an arrow
-\((x,B)\to(y,S(x,y)^+[B])\), where \(S(x,y)^+[B]\) is the image of \(B\)
-in the binary relation \(S(\{x,y\})\). Use the diagonal at \(x=y\).
-Choose a maximal equivalence class of bad pairs under reachability in this full
-graph, ordered by reachability. Paths may pass through good pairs.
+Let $S$ be the greatest accepting stable family at width $k = K_d$, and tighten every unary list to $P_x = S(\{x\})$ without affecting stability of $S$. Call a nonempty subset $D \subseteq P_x$ \emph{bad} if it possesses a proper absorbing subalgebra. The terminal case in which no nonempty subset of any $P_x$ is bad is treated in Section~\ref{sec:terminal}.
 
-For pairs in this class write \(D_x\) for the subset at \(x\), and \(W\) for
-their variable set. These are unambiguous. In fact a path from \((x,B)\) to
-\((y,C)\) gives \(S(x,y)^+[B]\subseteq C\): extend a prescribed endpoint
-pair step by step using the three-variable projections, retaining its last endpoint.
-A return path gives the reverse-direction inclusion. Surjectivity now implies
-equality of the direct images in both directions. In particular every surviving
-pair on \(W\) satisfies
+Suppose now that some bad subset exists. Form the directed graph on all pairs $(x, B)$ with $x \in X$ and $\varnothing \neq B \subseteq P_x$, placing an edge $(x, B) \to (y, S(x,y)^+[B])$, where $S(x,y)^+[B]$ denotes the image of $B$ under the binary relation $S(\{x,y\})$ (using the diagonal when $x = y$). Restrict the reachability preorder to pairs $(x,B)$ for which $B$ is bad, allowing paths to pass through arbitrary pairs. Choose a maximal equivalence class $\mathcal C$ of this restricted preorder. Every pair in $\mathcal C$ is bad, and every bad pair reachable from it belongs to $\mathcal C$.
+
+Let $W$ be the set of variables occurring in $\mathcal{C}$, and write $D_x$ for the subset paired with $x \in W$. Whenever there is a directed path from $(x, B)$ to $(y, C)$, extending a prescribed endpoint pair step by step using three-variable projections (as $k \ge 3$) yields $S(x,y)^+[B] \subseteq C$. Applying this in both directions within $\mathcal{C}$ shows that $D_x$ is uniquely determined at each $x \in W$ (via the diagonal at $x = y$) and that by surjectivity every surviving pair $(a_x, a_y) \in S(\{x,y\})$ with $x, y \in W$ satisfies Barto's component property~\cite[Proposition~III.3]{barto}:
+\begin{equation}\label{eq:comp}
+  a_x \in D_x \iff a_y \in D_y.
+\end{equation}
+Fix a reference variable $o \in W$ and define $D_z = S(o,z)^+[D_o]$ for every $z \notin W$. Extending $(x,z)$-pairs over $o$ and $(o,z)$-pairs over $x$ using~\eqref{eq:comp} gives $D_z = S(x,z)^+[D_x]$ independently of $x \in W$. Moreover, each $D_z$ ($z \notin W$) is absorption-free: if $D_z$ were bad, the edge $(o, D_o) \to (z, D_z)$ and maximality of $\mathcal{C}$ would force $(z, D_z) \in \mathcal{C}$.
+
+\paragraph{Solving the component at reduced width.}
+Restrict attention to $W$ and condition $S$ on the event $s(o) \in D_o$ at width $k - 1$: for each $U \subseteq W$ with $|U| \le k - 1$, take the projections onto $U$ of all sections in $S(U \cup \{o\})$ satisfying $s(o) \in D_o$. Every pin on $U$ extends jointly with some specific value $a_o \in D_o$ at $o$, and filtering the signed witness pinned at that joint extension to $\{s(o) \in D_o\}$ before projecting to $U$ preserves marginal compatibility and has total mass~$1$ (equal to the mass of $D_o$ under $\delta_{a_o}$). Because $D_o$ is a subalgebra of $\alg$, this conditioned family is term-closed, and its unary sets are precisely $D_x$ ($x \in W$) by~\eqref{eq:comp}.
+
+Applying Lemma~\ref{lem:minimal} to this conditioned family (at width $l = k - 1$) yields minimal absorbing subalgebras $E_x \mathrel{\lhd\!\lhd} D_x$ ($x \in W$) and a stable family on $W$ at width $(k - 1) - h + 1 = k - h = K_{d-1}$ supported on $\prod_{x \in W} E_x$. Since every $D_x$ ($x \in W$) is bad, each $E_x$ is a proper subset of $D_x$, so $|E_x| \le d - 1$. On $W$, form the induced subinstance imposing the unary lists $E_x$ ($x \in W$) and the relations $S(I) \cap \prod_{x \in I} E_x$ on $I = C \cap W$ for every primitive constraint scope $C$ meeting $W$. Every constraint has arity at most $r$, is preserved by $w$, and is satisfied locally by the width-$K_{d-1}$ stable family. By the outer induction hypothesis on $d$, this subinstance has a global solution $g$ on $W$ satisfying $g_x \in E_x$ and $g|_I \in S(I)$ for every scope $C$ meeting $W$.
+
+\paragraph{Coordinate replacement at the original width.}
+Define coordinate maps $f_x \colon P_x \to P_x$ by
 \[
-      a_x\in D_x\quad\Longleftrightarrow\quad a_y\in D_y.
-      \tag{1}
+  f_x(a) = \begin{cases} g_x & \text{if } x \in W \text{ and } a \in D_x, \\ a & \text{otherwise.} \end{cases}
 \]
-This is Barto's component property~\cite[Proposition III.3]{barto}. Fix \(o\in W\).
-For \(z\notin W\) set \(D_z=S(o,z)^+[D_o]\). By extending an \((x,z)\)-pair
-over \(o\), and conversely an \((o,z)\)-pair over \(x\), (1) gives
-\(D_z=S(x,z)^+[D_x]\) for every \(x\in W\). Each \(D_z\) is absorption-free:
-if it were bad, the direct arrow from \((o,D_o)\) and maximality would put
-\((z,D_z)\) in the chosen class.
-
-\paragraph{A smaller instance.}
-On \(W\) condition the family on the event \(s(o)\in D_o\), at width \(k-1\).
-For each \(U\subseteq W\) take the images of the sections on \(U\cup\{o\}\)
-satisfying the event. Any pin has a joint extension with a specific value at \(o\).
-The signed witness for that extension, filtered to the event before projection,
-has mass one and remains compatible. The family is term-closed and its unary
-sets are exactly \(D_x\) by (1). Apply Lemma~\ref{minimal} to obtain
-\(E_x\mathrel{\lhd\!\lhd}D_x\), \(x\in W\), and a stable family at width \(k-h\)
-supported there. Since each \(D_x\) on \(W\) is bad, \(|E_x|\le d-1\).
-
-For each primitive scope \(C\) meeting \(W\), put \(I=C\cap W\) and impose
-\(S(I)\cap\prod_{x\in I}E_x\) on \(I\). Impose the unary lists \(E_x\) throughout
-\(W\). These relations have arity at most \(r\) and are preserved by \(w\).
-The smaller family just obtained satisfies all these constraints locally. Since
-\(k-h=K_{d-1}\), outer induction yields an assignment \(g\) on \(W\) inside
-the \(E_x\) with \(g|_I\in S(I)\) for every such scope.
-
-\paragraph{A map at the original width.}
-Define \(f_x(a)=g_x\) if \(x\in W\) and \(a\in D_x\), and put \(f_x(a)=a\) elsewhere.
-We show \(f_C(S(C))\subseteq S(C)\) for every primitive scope. If \(C\) misses
-\(W\), or a section is outside the event (1) on \(C\cap W\), it is fixed.
-For a scope meeting \(W\) set
+We claim that $f_C(S(C)) \subseteq S(C)$ for every primitive scope $C$. If $C \cap W = \varnothing$, or if $s \in S(C)$ has $s_x \notin D_x$ for some (hence by~\eqref{eq:comp} every) $x \in I := C \cap W$, then $f_C(s) = s \in S(C)$. Otherwise $s_x \in D_x$ for all $x \in I$, which by $D_z = S(x,z)^+[D_x]$ places $s$ inside
 \[
- R=S(C)\cap\prod_{z\in C}D_z,\qquad E_z=D_z\quad(z\in C\setminus W).
+  R := S(C) \cap \prod_{z \in C} D_z.
 \]
-Every section in the event belongs to \(R\). The relation \(R\) is a subalgebra
-and projects onto each \(D_z\). Indeed each prescribed element has a surviving
-pair with an allowed value at a coordinate of \(I\); extend that pair over \(C\)
-and apply (1) and the formula for \(D_z\). If the prescribed element is already
-at that coordinate, extend its unary section. Also \(g|_I\) extends to a tuple
-of \(R\) because it belongs to \(S(I)\). Thus \(R\) meets \(\prod E_z\).
+Set $E_z = D_z$ for $z \in C \setminus W$ (which is already minimal absorbing since $D_z$ is absorption-free). The subalgebra $R$ is subdirect in $\prod_{z \in C} D_z$: any prescribed value in $D_z$ ($z \in C \setminus W$) pairs in $S(\{x,z\})$ with some value in $D_x$ ($x \in I$), and extending that pair (or a unary value in $D_x$ when $z \in I$) to $S(C)$ lands inside $R$ by~\eqref{eq:comp} and the definition of $D_z$. Furthermore, since $g|_I \in S(I) \cap \prod_{x \in I} E_x$, extending $g|_I$ to $S(C)$ produces a tuple in $R \cap \prod_{z \in C} E_z$, so $R$ meets $\prod_{z \in C} E_z$.
 
-Use Barto's rectangularity theorem~\cite[Theorem III.7]{barto} for this subdirect
-relation and the minimal absorbing \(E_z\mathrel{\lhd\!\lhd}D_z\). Its criterion
-for a tuple in \(\prod E_z\) is membership of its restrictions in the projections
-of \(R\) on each strongly connected component of the coordinate implications
+By Barto's rectangularity theorem~\cite[Theorem~III.7]{barto}, a tuple $u \in \prod_{z \in C} E_z$ belongs to $R$ if and only if its restriction to each strongly connected component of the directed coordinate graph
 \[
-             i\longrightarrow j\qquad\text{if}\qquad
-            (\operatorname{pr}_{ij}R)^+[E_i]\subseteq E_j.
+  i \longrightarrow j \qquad \text{whenever} \qquad (\pr_{ij} R)^+[E_i] \subseteq E_j
 \]
-There is no arrow from \(i\in C\setminus W\) to \(j\in I\): the image of \(E_i=D_i\)
-is \(D_j\) and \(E_j\) is proper. Every component lies wholly on one side.
-On the inside the new tuple agrees with a lift of \(g|_I\). On the outside it
-agrees with the original tuple of \(R\). The criterion puts the new tuple in \(R\).
+lies in the corresponding projection of $R$. No arrow can run from $i \in C \setminus W$ to $j \in I$: because $R$ is subdirect, $(\pr_{ij} R)^+[E_i] = (\pr_{ij} R)^+[D_i] = D_j$, which is not contained in the proper subset $E_j$. Every strongly connected component therefore lies entirely inside $I$ or entirely inside $C \setminus W$. On $I$, the tuple $f_C(s)$ agrees with $g|_I \in \pr_I(R)$; on $C \setminus W$, it agrees with $s|_{C \setminus W} \in \pr_{C \setminus W}(R)$. Rectangularity therefore gives $f_C(s) \in R \subseteq S(C)$.
 
-For any surviving section on any context, each visible primitive constraint
-is therefore satisfied after applying \(f\). Transport the entire stable family
-by the coordinate maps. It still has width \(k\). On \(x\in W\) its values lie in
-\((P_x\setminus D_x)\cup\{g_x\}\), a strict reduction since \(|D_x|\ge2\).
-Conservativity preserves the restricted lists. Inner induction now gives a solution
-to the restricted instance and hence to the original one. Only the smaller branch
-in the outer induction paid for the \(h\) extra context variables.
+Transporting the entire stable family $S$ via the coordinate maps $f_x$ yields a stable family at the \emph{unchanged} width $k = K_d$ whose values on each $x \in W$ lie in $(P_x \setminus D_x) \cup \{g_x\}$. Because $|D_x| \ge 2$ for $x \in W$, the sum $\sum_x |P_x|$ drops strictly, and conservativity ensures that the shrunk lists remain preserved by $w$. Inner induction now yields a solution to the restricted instance and hence to the original one, with only the outer induction paying the width cost $h$.
 
-\section{The terminal case and the boundary}
+\section{The conservative Mal'tsev terminal case and boundaries}\label{sec:terminal}
 
-It remains to treat the case where no nonempty subset of any \(P_x\) is bad.
-Take a cyclic term \(t\) of prime arity \(p>\max(|A|,2)\), which exists for
-a finite idempotent Taylor algebra~\cite[Theorem II.2]{barto}.
-For distinct \(a,b\in P_x\), the value of \(t(a,\ldots,a,b)\) belongs to
-\(\{a,b\}\). If it were \(a\), cyclicity would make \(\{a\}\) absorb
-\(\{a,b\}\), contrary to the terminal condition. Therefore the value is \(b\)
-in every exceptional position. As in Barto's proof of Theorem IV.1, the term
-\(m(x,y,z)=t(x,y,\ldots,y,z)\) is Mal'tsev on every \(P_x\).
-Extend these restrictions to one conservative Mal'tsev operation \(m^*\) on \(A\):
-return \(z\) when \(x=y\), return \(x\) when \(y=z\), and use \(m(x,y,z)\)
-otherwise. It agrees with \(m\) on every \(P_x\). Intersect each primitive relation
-with the product of its lists. The resulting relations and the unary lists are
-preserved by \(m^*\).
+It remains to resolve the terminal case of Theorem~\ref{thm:main}, where no nonempty subset of any $P_x$ has a proper absorbing subalgebra. Since $\alg$ is a finite idempotent Taylor algebra, it has a cyclic term $t$ of prime arity $p > \max(|A|, 2)$~\cite[Theorem~II.2]{barto}. For distinct $a, b \in P_x$, conservativity forces $t(a,\dots,a,b) \in \{a,b\}$; if this value were $a$, cyclicity would make $\{a\}$ absorb $\{a,b\}$, contradicting the terminal assumption. Hence $t(a,\dots,a,b) = b$ in every exceptional position, so as in~\cite[Theorem~IV.1]{barto}, the ternary term $m(x,y,z) = t(x,y,\dots,y,z)$ is Mal'tsev on every $P_x$. Define a conservative Mal'tsev operation $m^*$ on all of $A$ by returning $z$ when $x = y$, returning $x$ when $y = z$, and returning $m(x,y,z)$ otherwise. Because $m^*$ agrees with $m$ identically on every $P_x^3$, intersecting each primitive relation with the product of its unary lists yields an $m^*$-invariant instance of arity at most $r$. Applying Lemma~\ref{lem:terminal} below (since $K_d \ge r$) completes the proof of Theorem~\ref{thm:main}.
 
-Apply the lemma below to the finite language of \(m^*\)-invariant relations
-of arity at most \(r\). Its hypothesis holds since \(K_d\ge r\). This completes
-the induction for Theorem~\ref{main}.
+\begin{lemma}[Conservative Mal'tsev terminal case]\label{lem:terminal}
+Let $B$ be a finite template admitting a conservative Mal'tsev polymorphism and having maximum relation arity $r \ge 1$. Then every $B$-instance admitting a stable family at width $r$ has a solution.
+\end{lemma}
 
-\begin{terminallemma}
-Let \(B\) be a finite template with a conservative Mal'tsev polymorphism and
-maximum relation arity \(r\ge1\). A stable family at width \(r\) on a
-\(B\)-instance yields a solution.
-\end{terminallemma}
 \begin{proof}
-We use the structural theorem of Bodirsky and Moorhead: some finite sapling
-\(P=P^{n,t}\) primitively positively constructs \(B\)~\cite[Theorem 87]{bm}.
-We describe how to carry pins through this construction and how to choose
-one leaf at each variable. The ordered choice of an odd branch follows the
-sapling argument of Gkantzounis~\cite[Appendix Z]{gk}. Here the different
-pins distinguish branches directly.
+By the structural classification of Bodirsky and Moorhead~\cite[Theorem~87]{bm}, there exists a finite \emph{sapling} $P = P^{n,t}$ that primitively positively constructs $B$. Following the ordered odd-branch selection framework of Gkantzounis~\cite[Appendix~Z]{gk}, we show that the individual pinned witnesses supplied directly by $\Coh_r$ separate competing odd-mass branches without requiring any higher width.
 
-\emph{Passing the witnesses to the sapling.}
-By the definition of the construction there are homomorphisms
-\(u:B\to D\) and \(v:D\to B\), where \(D\) has domain \(P^e\) and
-each relation of \(D\) is defined by existential quantifiers and a conjunction
-of atomic formulas over \(P\), including equality. Replace each original
-variable by \(e\) coordinates and each constraint by its defining formula,
-with fresh existential variables for each occurrence. For every surviving
-assignment on the original scope \(C\), fix one satisfying evaluation of
-this formula with boundary values given by \(u\). Such an evaluation exists
-because \(u\) preserves the relation. Repeated occurrences use the same
-boundary coordinates.
+\emph{Transporting pinned witnesses to the sapling.} By definition of a pp-construction, there are homomorphisms $u \colon B \to D$ and $v \colon D \to B$, where $D$ has domain $P^e$ and each relation of $D$ is defined by an existentially quantified conjunction of atomic formulas over $P$ (including equality). Replace each original variable by $e$ boundary coordinates and each constraint on scope $C$ ($|C| \le r$) by its defining formula with fresh existential variables per constraint occurrence (reusing shared boundary coordinates for repeated variables). For every surviving assignment $s \in S(C)$, fix one satisfying evaluation of the formula on $C$ whose boundary values are $u(s)$; such an evaluation exists because $u$ is a homomorphism.
 
-Choose a compatible signed witness for each pin of the original stable family,
-including the empty pin, and index these choices by \(j\), with \(j=0\) for
-the empty pin. For each \(j\), push its weights on \(S(C)\) through the
-fixed evaluations to every atom of the formula and reduce modulo two. This
-gives tables supported on legal tuples. Their unary marginals agree: inside
-one formula they come from the same evaluations, and at a shared boundary
-coordinate they are the image of the same original unary marginal. This
-also supplies marginals at isolated coordinates. At each new variable \(x\)
-let \(D_x\) be the values occurring in those evaluations, or the images of
-the original unary sections for a boundary coordinate. For each \(a\in D_x\)
-some table family has unary marginal \(\delta_a\) at \(x\): pin a preimage
-section on \(C\) for an existential variable or a unary preimage for a boundary
-coordinate. These pins require at most \(r\) original variables.
+Choose one compatible signed witness for each pin of $S$ (including the empty pin) and index these witnesses by $j$, with $j = 0$ denoting the empty pin. For each $j$, push the weights on $S(C)$ forward through the fixed evaluations to every atomic formula on $C$ and reduce modulo~$2$. The resulting mod-$2$ tables are supported on legal tuples of $P$, and their unary marginals are mutually consistent: atoms within one formula share the same evaluation distribution, while shared boundary coordinates push forward the same original unary marginal (which also defines unary marginals at isolated coordinates). For each new variable $x$, let $D_x \subseteq P$ be the set of values appearing in these evaluations (or in the image of the original unary set at a boundary coordinate). Every $a \in D_x$ admits an index $j$ whose $j$-th unary marginal at $x$ is the point mass $\delta_a$: pin a preimage section on $C$ for an existential variable or a unary preimage for a boundary coordinate; every such pin involves at most $r$ original variables.
 
-\emph{Selecting a leaf.}
-Write \(p_x(E)\) for the vector whose \(j\)-th coordinate is the mass of
-\(E\subseteq P\) in the \(j\)-th unary marginal at \(x\). Order the finite
-set of such vectors once for the instance. The root has mass one at index
-zero. At a node of odd mass at that index, follow the child with least vector
-among its odd children. There is an odd child by additivity. If two disjoint
-children are odd, one contains a value \(a\in D_x\), and the witness pinned
-at \(a\) gives their vectors different entries. Thus the choice is unique
-and ends at a surviving leaf.
+\emph{Branch selection.} For any subset $E \subseteq P$, let $p_x(E)$ be the binary vector whose $j$-th entry is the mod-$2$ mass of $E$ in the $j$-th unary marginal at $x$. Fix a single total order on the finite set of all such binary vectors across the instance. Starting at the root of the sapling tree $P^{n,t}$ (which has mass $1$ at $j = 0$), whenever the current node has odd mass at $j = 0$, descend to the child with the least vector $p_x(\text{child})$ among its odd-mass children. At least one odd child exists by additivity, and no tie can occur: if two disjoint children both have odd mass at $j = 0$, the first contains some surviving leaf $a \in D_x$, and the witness pinned at $a$ assigns entry~$1$ to the first child and entry~$0$ to the second. Selection therefore uniquely reaches a leaf in $D_x$ at every variable $x$.
 
-We verify the named relations of \(P^{n,t}\)~\cite[Sections 4.5--4.6]{bm}.
-At each level a node has \(n-1\) outer singleton leaves and one inner
-child. At height zero there is one leaf. At height one, unary relations hold
-by support. For a relation whose coordinate projections are injective,
-each tuple gives the same vector in all its coordinates, by the atom tables.
-The same least eligible tuple is therefore chosen in every coordinate.
-This covers the permutation graphs and diagonals at height one. For the
-remaining Boolean relation \(a_1+a_2+a_3=1\) over \(\Fp\), each coordinate has
-exactly one odd Boolean value. Its selected bit is the mass of value one.
-Summing these three masses in the atom table at index zero gives one.
-The full binary relation always holds.
+\emph{Verification of the named relations of $P^{n,t}$~\cite[Sections~4.5--4.6]{bm}.} Each internal node of $P^{n,t}$ has $n - 1$ outer singleton leaves and one inner child. At height~$0$ there is a single leaf. At height~$1$: unary relations hold because every selected leaf lies in $D_x$; for any relation whose coordinate projections are all injective (covering permutation graphs and diagonals), the atom tables assign every tuple the exact same binary vector in all coordinates, so every coordinate selects the same unique least odd tuple; for the ternary Boolean relation $a_1 + a_2 + a_3 = 1$ over $\F_2$, each coordinate has a unique odd value equal to the mass of~$1$ at index~$0$, and summing over the atom table at $j = 0$ yields $1 \pmod 2$; the full binary relation holds trivially.
 
-At greater height a uniform relation consists of an inner copy of a named
-relation \(R\) at the preceding height and a disjoint outer relation \(Y\)
-whose coordinate projections are injective. The inner child has the same
-vector in every coordinate, namely the vector of masses of all inner tuples.
-Each outer tuple likewise gives a single vector shared by its coordinates.
-The choices consequently select one outer tuple or all enter the inner child.
-In the latter case restrict each atom table to its inner tuples. The
-distinguished mass is odd, and the vectors of all descendant events agree
-with their original unary vectors, since no outer tuple contributes to
-them. Thus the same separation by pins and the induction on height apply.
-This proves the assertion for uniform relations, also when the induction
-starts with a restricted table of odd mass.
+At height $t > 1$, every uniform relation decomposes as the disjoint union of an inner copy of a named relation $R$ at height $t - 1$ and an outer relation $Y$ whose coordinate projections are injective. In every coordinate, the inner child carries the common vector of total inner-tuple masses, and each outer tuple carries one common vector shared across all coordinates. Consequently, all coordinates simultaneously select either a common outer tuple in $Y$ or the inner child. In the latter case, restricting each atom table to its inner tuples preserves odd mass at $j = 0$ and leaves all descendant unary vectors unchanged (as no outer tuple contributes to the inner subtree), so pin separation and induction on height apply directly.
 
-The remaining named binary relation, apart from the full relation, is the
-canonical transfer. Write \(\psi_i\) for the embedding from height \(t-1\)
-to height \(t\) that skips outer layer \(i\) and sends the terminal leaf to
-the terminal leaf. The transfer is the graph
-\(\{(\psi_0(a),\psi_{t-1}(a)):a\in P^{n,t-1}\}\). Inserting a skipped
-layer with zero vectors on its outer leaves commutes with selection.
-Indeed a skipped top layer forces the inner child, and for a deeper
-insertion all top child vectors are unchanged, so induction applies if
-the inner child is chosen. Both marginals on a transfer atom are therefore
-embeddings of the same choice. Equality atoms at any height have identical
-coordinate vectors at every leaf and are also respected.
-
-The boundary tuples now solve the instance in \(D\). Applying \(v\) gives a
-solution in \(B\).
+The only remaining nontrivial named binary relation is the canonical transfer $\{(\psi_0(a), \psi_{t-1}(a)) : a \in P^{n,t-1}\}$, where $\psi_i \colon P^{n,t-1} \to P^{n,t}$ skips outer layer~$i$ and maps the terminal leaf to the terminal leaf. Inserting a skipped layer whose outer leaves carry zero vectors commutes with branch selection: a skipped top layer forces the inner child, while a deeper insertion leaves all top-level child vectors unchanged and reduces by induction on height. Hence both endpoints of a transfer atom select embeddings of the same leaf in $P^{n,t-1}$. Equality atoms likewise induce identical leaf vectors and are preserved. The selected boundary tuples thus solve the instance in $D$, and applying $v$ yields a solution in $B$.
 \end{proof}
 
-Gkantzounis proves a related completeness theorem for saturated affine level
-two using a single model~\cite[Theorem Z.4]{gk}. The preceding proof uses
-the witnesses at individual pins supplied by cohomological consistency.
+\begin{remark}
+Gkantzounis~\cite[Theorem~Z.4]{gk} proved a related completeness theorem for conservative Mal'tsev templates at saturated affine level~$2$ using a single global model. Lemma~\ref{lem:terminal} avoids external reliance on that theorem by exploiting the individual pinned witnesses of $\Coh_r$ directly, reducing the required terminal width from $2r$ to $r$.
+\end{remark}
 
-\paragraph{A consequence for the general question.}
-Lemma~\ref{minimal} also holds for any fixed finite idempotent Taylor algebra,
-using its subalgebras throughout. Thus a negative answer to Question 13 would
-give a fixed multisorted counterexample whose sorts are absorption-free
-subalgebras. Indeed restrict each unsatisfiable accepted instance to the minimal
-absorbing choices at a loss of \(h-1\) in width. Minimal absorbing subalgebras
-are themselves absorption-free by transitivity of absorption. A witness for
-transitivity is obtained by applying the inner absorption term to the row
-outputs of the outer one: at most one row contains an exceptional argument.
-There are only finitely many
-sorts and typed restrictions of the original finite language. They can be encoded
-in one template by taking their tagged disjoint union and adding unary sort
-predicates. Its WNU acts within each sort as before. On mixed sorts return
-the repeated value when all but one entries agree, and the first entry otherwise.
-Consequently a counterexample cannot have the original WNU conservative on
-every one of its absorption-free subalgebras. Theorem~\ref{main} would apply to
-the disjoint union in that case.
+\begin{remark}[Consequence for \'O~Conghaile's Question~13]\label{rem:conseq}
+Because Lemma~\ref{lem:minimal} applies to any finite idempotent Taylor algebra, any negative answer to Question~13 yields a fixed multisorted counterexample whose sorts are absorption-free subalgebras. Indeed, restricting each unsatisfiable accepted instance to minimal absorbing choices loses only $h - 1$ in width; minimal absorbing subalgebras are themselves absorption-free by transitivity of absorption (witnessed by composing the inner absorbing term over row outputs of the outer one). Since only finitely many sorts and typed restrictions arise, they encode into a single finite template via a tagged disjoint union with unary sort predicates (extending the WNU on mixed sorts by returning the repeated value when all but one arguments agree, and the first argument otherwise). Consequently, no counterexample to Question~13 can have its WNU conservative on every absorption-free subalgebra, as Theorem~\ref{thm:main} would then apply to the disjoint union.
+\end{remark}
 
-\paragraph{A four-element obstruction to the same replacement.}
-Take \(A=\Fp\times\{0,1\}\) with operation
+\begin{example}[Obstruction to coordinatewise replacement beyond conservativity]\label{ex:four}
+Take $A = \F_2 \times \{0,1\}$ with $w((x,i),(y,j),(z,k)) = (x+y+z,\min(i,j,k))$ and $B = \F_2$ with ternary addition, and let $R \subseteq A \times B$ be the graph of the first projection. The subalgebra $E = \F_2 \times \{0\}$ is minimal absorbing in $A$, and both $E$ and $B$ are absorption-free (every term on them is affine with coefficient sum~$1$). For $E_1 = E$ and $E_2 = B$, there is a coordinate implication from the first coordinate to the second and none in reverse; both projections of $R \cap (E \times B)$ are full, yet $((0,0), 1) \notin R$. Thus nonconservative coordinates defeat the rectangular replacement of Section~\ref{sec:component}, even for a functional relation.
+
+The same obstruction embeds inside an absorption-free unary domain. Let $C = \{0,1,2\}$ carry the cyclic tournament $0 \succ 1 \succ 2 \succ 0$, with the conservative WNU returning the winner on two-colour triples, the common value on constant triples, and the first argument on three distinct colours. Every proper nonempty subset of $C$ contains an element losing to one outside it. On these two colours, each term is the meet of a nonempty set of its inputs. Placing the outside winner in any one of those positions and the inside loser elsewhere rules out absorption. Hence $A' = \F_2 \times C$ with the product WNU is also absorption-free (an absorbing subalgebra must project onto $C$, and each nonempty fibre absorbs $\F_2$ and is therefore full), yet the block $\F_2 \times \{0,1\} \subset A'$ together with the first projection reproduces the failed replacement above.
+\end{example}
+
+\section{Subdirect products of abelian and simple quotients}\label{sec:quotients}
+
+Although the six-element algebra $\F_2 \times C$ of Example~\ref{ex:four} blocks direct rectangular replacement, its two coordinates can be decoupled. The following theorem generalizes this principle to all finite idempotent Taylor algebras whose absorption-free subalgebras separate points via abelian and simple nonabelian quotients (in the usual universal-algebraic sense, where every finite abelian Taylor algebra is term-equivalent to an affine module~\cite[Theorem~2.4]{minimalTaylor}).
+
+\begin{theorem}\label{thm:quotients}
+Let $\alg$ be a finite idempotent Taylor algebra with common absorbing arity $h \ge 2$, and suppose that every absorption-free subalgebra of $\alg$ embeds subdirectly into a product of abelian and simple nonabelian quotients. Then for all $\alg$-invariant relations of arity at most $r \ge 1$, $\Coh_k$ decides satisfiability at width
 \[
- w((x,i),(y,j),(z,k))=(x+y+z,\min(i,j,k)),
-\]
-and \(B=\Fp\) with ternary sum. The graph \(R\subseteq A\times B\) of the first
-projection is subdirect and compatible. The block \(E=\Fp\times\{0\}\) absorbs
-\(A\) under \(w\) and is minimal. On \(E\) every ternary-sum term is affine
-with coefficient sum one, so no singleton absorbs \(E\). The same holds on \(B\).
-For \(E_1=E,E_2=B\) there is an implication from the first coordinate to the
-second and none back. Both marginals of \(R\cap(E\times B)\) are full, yet
-\(((0,0),1)\) lies outside \(R\). These nonconservative coordinates defeat the
-rectangular replacement used above. The relation itself is functional.
-
-The obstruction can also occur inside an absorption-free unary domain.
-Let \(C=\{0,1,2\}\) with cyclic wins \(0\succ1\succ2\succ0\). On a triple with
-two distinct elements return their winner, on constant triples return their
-value, and on three distinct elements return the first argument. This is a
-conservative WNU. Every proper nonempty subset of \(C\) contains a value
-losing to one outside it. On this pair every term is the semilattice meet of
-its occurring variables, so one outside input in an occurring position
-defeats absorption. Now \(A'=\Fp\times C\), with the product WNU, is
-absorption-free. An absorbing subalgebra projects onto \(C\), and its nonempty
-fibre at each colour absorbs the affine algebra \(\Fp\), hence is full.
-Yet the four-element block \(\Fp\times\{0,1\}\) inside \(A'\) and the graph
-of the first projection give exactly the failed replacement above. In this
-example both original unary domains already pass the minimal-absorption step.
-
-\section{Subdirect products of abelian and simple quotients}
-
-The two coordinates of the six-element obstruction can be retained separately.
-The following criterion extends that observation to all primitive relations of
-an algebra. Here abelian has its usual universal-algebraic meaning. A finite
-abelian Taylor algebra is term-equivalent to an affine module~\cite[Theorem 2.4]{minimalTaylor}.
-
-\begin{theorem}\label{quotients}
-Let \(\alg\) be a finite idempotent Taylor algebra with common absorbing
-arity \(h\). Suppose each absorption-free subalgebra has its points
-separated by its abelian and simple nonabelian quotients.
-For \(\alg\)-invariant relations of arity at most \(r\ge1\), \(\Coh_k\)
-decides satisfiability at width
-\[
-                  k=\max\{3,\,h-1+\max(2,r)\}.
+  k = \max\{3,\, h - 1 + \max(2, r)\}.
 \]
 \end{theorem}
 
 \begin{proof}
-Take the greatest stable family \(S\) at width \(k\). Apply Lemma~\ref{minimal}
-with \(m=\max(3,r,h-1)\) and write \(T\) for the resulting family, of width
-at least \(\max(2,r)\). The restricted relations
-\(R_C=S(C)\cap\prod_{x\in C}E_x\) on primitive scopes are subdirect onto
-the full \(E_x\), even if \(T(\{x\})\) is smaller than \(E_x\).
-Each \(E_x\) is absorption-free. Embed it into the product of its separating
-quotients by the diagonal map of quotient homomorphisms. A singleton can use
-one trivial quotient. Every factor is absorption-free, since the inverse
-image of a proper absorbing subalgebra under a surjection would absorb
-\(E_x\).
+Let $S$ be the greatest stable family at width $k$, and apply Lemma~\ref{lem:minimal} with $m = \max(3, r, h-1)$ to obtain absorption-free domains $E_x \mathrel{\lhd\!\lhd} S(\{x\})$ and a stable family $T$ at width at least $\max(2, r)$ supported on $\prod_x E_x$. On each primitive scope $C$, the restricted relation $R_C = S(C) \cap \prod_{x \in C} E_x$ is subdirect onto the full $E_x$ (even if $T(\{x\})$ is strictly smaller than $E_x$). Embed each $E_x$ diagonally into the product of its separating abelian and simple nonabelian quotients (using a single trivial quotient for a singleton); every quotient factor remains absorption-free, since the preimage of a proper absorbing subalgebra would absorb $E_x$.
 
-Treat the quotient coordinates at each variable as separate positions. Use
-as relations the images of all \(R_C\) and the image of \(E_x\) on its own
-positions. The latter requires the selected quotient values to lift at each
-variable. All these relations are subdirect, and any solution to them pulls
-back through the embeddings to a solution of the original instance.
+Treat all quotient coordinates across all variables as separate positions, taking as relations the coordinate images of every $R_C$ together with the image of each $E_x$ on its own quotient positions (enforcing liftability at each variable). Every resulting relation $R$ is subdirect, and any solution to these quotient relations pulls back to a solution of the original instance.
 
-Consider one such relation \(R\). Make a single factor \(P\) out of the
-projection of \(R\) to all its abelian positions, omitting this factor if
-there are none. This subalgebra of a product of abelian algebras is abelian
-and belongs to the same idempotent Taylor variety, so it is affine and
-absorption-free. For the nonabelian positions, identify positions with
-equal projection kernels on \(R\). Two such positions determine each other
-by an algebra isomorphism because both projections are onto. Retain one
-representative per class. The remaining kernels are distinct, including
-the kernel of the projection to \(P\) when present, since an abelian
-algebra cannot be isomorphic to a nonabelian one. The projection after
-discarding the redundant positions is injective, so its coordinate kernels
-remain distinct.
+Consider one such relation $R$. Group all abelian positions of $R$ into a single factor $P$ (omitting $P$ if no abelian position occurs); as a subalgebra of a product of abelian Taylor algebras in the same idempotent variety, $P$ is affine and absorption-free. Among the simple nonabelian positions, collapse classes having identical projection kernels on $R$, noting that any two positions with equal kernels determine each other via an algebra isomorphism because both projections are surjective. After keeping one representative per class, the projection kernels of the remaining factors (including $P$, since no abelian algebra is isomorphic to a nonabelian one) are pairwise distinct. By the Barto--Kozik rectangularity theorem in Bergman and DeMeo's formulation~\cite[Theorem~5.5]{bd}---applicable because $R$ is subdirect, at most one factor is abelian, all others are simple nonabelian, and every factor is its own minimal absorbing subalgebra---the reduced relation is the full product of its remaining factors. Hence $R$ imposes solely membership of the abelian projection in $P$ together with the pairwise isomorphism graphs on nonabelian positions.
 
-The rectangularity theorem of Barto and Kozik in
-Bergman and DeMeo's formulation~\cite[Theorem 5.5]{bd} now says that this
-relation is the full product of its remaining factors. Indeed it is
-subdirect, at most one factor is abelian, the others are simple nonabelian,
-and every factor is its own minimal absorbing subalgebra. The required
-intersection with their product is nonempty. The assertion is immediate
-with at most one factor. Thus the original relation imposes just membership
-of the abelian projection in \(P\) and the indicated isomorphism graphs.
+To assemble a global solution, fix one signed witness for the empty pin in $T$. The finite product of all occurring abelian quotient types is abelian and Taylor, so its affine heap term induces a common abelian heap across all abelian factors. Choosing an origin on each factor, assign to every abelian position of $x$ the group average of its pushed-forward unary weights in $T$. For any relation $R$, pushing the empty-pin weights on its original scope (of size at most $r$, or $1$ for an image relation of $E_x$) onto its abelian positions yields an integer combination of mass~$1$ supported on $P$; closure of $P$ under the affine heap and marginal compatibility ensure that the tuple of chosen averages belongs to $P$.
 
-Choose a single signed witness for the empty pin in \(T\). The finite
-product of the occurring abelian algebra types is abelian and Taylor. Its
-affine heap term therefore induces a common abelian heap term on all those
-factors. Choose an origin on each factor. At a quotient position of \(x\)
-take the group average of the pushed-forward unary weights of \(x\).
-On any relation, pushing the weights on its original scope to its abelian
-positions produces an integer combination of mass one supported on \(P\).
-The combination belongs to \(P\), since \(P\) is closed under this heap.
-Its coordinates are the chosen averages by marginal compatibility. This
-also works for the image relation of a single \(E_x\).
-
-On nonabelian positions join an edge for each graph isomorphism above,
-including edges from the same original variable. In each connected component
-choose a root position at \(x\) and the image there of any \(a\in T(\{x\})\).
-Take a witness pinned at \(a\). On each edge the two pushed-forward marginals
-are transported by its isomorphism: the weights on the original scope are
-supported on that graph. This holds also on the reverse edge. The root
-marginal is a point mass, so every path transports it to the marginal
-at its endpoint. All paths to the same position give the same value.
-Choose these values throughout the component. They satisfy every graph
-edge. Together with the abelian averages they satisfy every relation,
-including each variable's image relation. Only original scopes and
-singleton pins were used.
+On the nonabelian positions, form a graph whose edges are all isomorphism graphs arising from the relations $R_C$ and $E_x$. In each connected component, choose a root position owned by some variable $x$, pick any $a \in T(\{x\})$, and take a witness in $T$ pinned at $a$. Across every isomorphism edge, the pushed-forward weights on the original scope are supported on the graph of that isomorphism, transporting point masses faithfully in both directions. Hence every path from the root transports the root's point mass to the exact same value at its endpoint, giving consistent values across the entire component that satisfy every isomorphism edge. Combined with the abelian averages, these values satisfy every relation $R_C$ and every variable's liftability relation $E_x$.
 \end{proof}
 
-For the six-element example, the cyclic winner algebra \(C\) is simple.
-Merging any two colours in a congruence would also merge the third, which
-beats one and loses to the other. The algebra is nonabelian, since its
-two-element semilattice subalgebras have no Mal'tsev term. Every
-absorption-free subalgebra of \(\mathbb F_2\times C\) projects in \(C\)
-to a singleton or all of \(C\), as a two-colour semilattice has a proper
-absorbing subalgebra. The other projection is abelian. These projections
-separate elements, so Theorem~\ref{quotients} decides the full invariant
-language of this example at each fixed arity.
+In Example~\ref{ex:four}, the cyclic tournament $C$ is simple (identifying any two colours forces identification with the third, which beats one and loses to the other) and nonabelian (its two-element semilattice subalgebras lack a Mal'tsev term). Every absorption-free subalgebra of $\F_2 \times C$ projects in $C$ to a singleton or all of $C$, and the other projection is abelian; Theorem~\ref{thm:quotients} therefore decides the full invariant language of $\F_2 \times C$ at every fixed arity.
 
-The quotient hypothesis already fails for the group heap on \(S_3\).
-A subheap is a subgroup coset. Translate an absorbing coset to a subgroup
-\(H\). For any group element \(g\), put \(g\) in argument \(i\) of its
-absorbing term and the identity elsewhere. The result is \(g^{c_i}\in H\)
-and the exponents sum to one, by induction on the heap term. Their
-product gives \(g\in H\), hence the whole group heap is absorption-free.
-Its congruences correspond to normal subgroups. On \(S_3\) the only
-nontrivial proper quotient is the sign quotient, which identifies the two
-three-cycles. Goel's solvable-group lifting theorem covers this example~\cite{goel}.
+By contrast, the quotient hypothesis fails already for the group heap on $S_3$: every subgroup coset is a subheap, translating an absorbing coset to a subgroup $H$ and evaluating its absorbing term on $g$ in position~$i$ and $1$ elsewhere yields $g^{c_i} \in H$ with $\sum c_i = 1$, forcing $g \in H$ and showing the heap is absorption-free, yet its only proper nontrivial quotient is the sign quotient (which fails to separate $3$-cycles). That case is covered instead by Goel's solvable-group lifting theorem~\cite{goel}.
 
-\begin{corollary}\label{si}
-If Question 13 is false, there is a fixed multisorted counterexample with
-absorption-free subdirectly irreducible coordinate algebras, allowing
-singleton coordinates. Some nontrivial coordinate algebra is nonabelian
-and nonsimple.
+\begin{corollary}\label{cor:si}
+If \'O~Conghaile's Question~13 has a negative answer, then there exists a fixed multisorted counterexample whose coordinate algebras are absorption-free and subdirectly irreducible (allowing singleton sorts), with at least one nontrivial coordinate algebra that is neither abelian nor simple.
 \end{corollary}
-\begin{proof}
-For each finite \(E_x\) use its subdirect representation by subdirectly
-irreducible quotients. Explicitly, for each unequal pair take a congruence
-maximal among those failing to identify it. Every larger congruence
-identifies the pair, so their intersection is strictly larger, giving
-a least nonzero congruence on the quotient. Their quotient maps jointly
-separate points, and all quotients remain absorption-free.
 
-Apply this construction after Lemma~\ref{minimal} to any unsatisfiable
-accepted instance. Use the image relations constructed in the proof of
-Theorem~\ref{quotients}. A context of \(t\) new positions has at most \(t\)
-original owners. Map a surviving section on those owners to its indicated
-quotient values. These maps commute with restriction and satisfy each
-visible image relation, so their images transport every pin and its integral
-witness at width \(t\le k-h+1\). A solution would lift to the original
-instance. The available quotient sorts, the numbers of positions per
-variable and the original arity have fixed bounds. Hence all resulting
-relations belong to one finite typed language, which can be encoded by
-the tagged union above. If every position were abelian or simple, the
-subdirect relation decomposition and marginal choices in
-Theorem~\ref{quotients} would solve each of these instances as soon as
-their bounded primitive arities were visible. Thus some nonabelian
-nonsimple sort is essential in arbitrarily high-width examples.
+\begin{proof}
+Represent each finite absorption-free subalgebra $E_x$ subdirectly by subdirectly irreducible quotients: for each distinct pair of elements in $E_x$, choose a congruence maximal among those separating the pair; every strictly larger congruence identifies the pair, giving a unique least nonzero congruence on the quotient, and all quotients remain absorption-free.
+
+Starting from any unsatisfiable $\Coh_k$-accepted instance, apply Lemma~\ref{lem:minimal} and pass to the quotient-position image relations constructed in the proof of Theorem~\ref{thm:quotients}. Any context of $t$ quotient positions involves at most $t$ original owner variables, so mapping surviving sections on those owners to their quotient coordinates commutes with restriction, satisfies all visible image relations, and transports every pin and its signed integer witness at width $t \le k - h + 1$, while any global solution lifts back to the original instance. Because the available quotient sorts, positions per variable, and arities are bounded purely by the original template, all resulting instances belong to one fixed finite multisorted language (encodable as a tagged disjoint union as in Remark~\ref{rem:conseq}). If every nontrivial quotient sort in such an instance were abelian or simple, the expanded relations would already be subdirect on absorption-free factors. The rectangular decomposition, abelian averaging and transport of pins in the proof of Theorem~\ref{thm:quotients} would then give a solution as soon as the surviving width covers the expanded scopes. Their arities are uniformly bounded. Thus counterexamples at arbitrarily large widths require a nonabelian nonsimple sort.
 \end{proof}
 
-\section{An affine extension of the three-colour tournament}
+\section{Twisted affine extensions of the three-colour tournament}\label{sec:twist}
 
-The preceding theorem can fail to separate points in the same quotient fibre.
-We give a case in which its lifting obstruction is nevertheless detected
-by local weights. Let \(p\) be a prime, \(V\) a finite-dimensional vector
-space over \(\mathbb F_p\) and \(C\) the three colours with the cyclic wins
-used above. Put \(s=p+1\). Define \(t:C^s\to C\) to return the common
-entry on constants, the winner on inputs using exactly two colours, and
-the first entry otherwise. Choose any \(\lambda:C^s\to V\) vanishing on
-constants and invariant under moving one exceptional input among repeated
-equal inputs. On \(V\times C\) put
+When points in a single quotient fibre are not separated by abelian and simple quotients, lifting obstructions can still be captured by local weights. Let $p$ be a prime, let $V$ be a finite-dimensional vector space over $\F_p$, and let $C = \{0,1,2\}$ be the cyclic tournament $0 \succ 1 \succ 2 \succ 0$. Put $s = p + 1$, and define $t \colon C^s \to C$ to return the common value on constants, the tournament winner on inputs using exactly two colours, and the first argument when all three colours appear. Fix any twist map $\lambda \colon C^s \to V$ that vanishes on constant tuples and is invariant under moving a single exceptional input among $p$ equal inputs. Define $w$ on $V \times C$ by
 \[
-  w((u_i,c_i)_{i=1}^s)=
-  \left(\sum_{i=1}^s u_i+\lambda(c_1,\ldots,c_s),\ t(c_1,\ldots,c_s)\right).
+  w\bigl((u_i, c_i)_{i=1}^s\bigr)
+  = \left(\sum_{i=1}^s u_i + \lambda(c_1, \dots, c_s),\; t(c_1, \dots, c_s)\right).
 \]
-This operation is idempotent and WNU.
+Then $w$ is an idempotent $s$-ary WNU operation on $V \times C$.
 
-\begin{theorem}\label{twist}
-For every such \(p,V,\lambda\), width \(\max(3,h+r)\) decides all
-\(w\)-invariant instances through arity \(r\ge1\). Here \(h\) is the
-common absorbing arity for \((V\times C;w)\).
+\begin{theorem}\label{thm:twist}
+For every prime $p$, finite-dimensional $\F_p$-vector space $V$, and admissible twist $\lambda$ as above, let $h \ge 2$ be the common absorbing arity of $(V \times C; w)$. Then for every $r \ge 1$, $\Coh_{\max(3, h+r)}$ decides all $w$-invariant instances of arity at most $r$.
 \end{theorem}
+
 \begin{proof}
-Apply Lemma~\ref{minimal} to the greatest accepting family with
-\(m=\max(3,r,h-1)\). Retain its family \(T\) at width at least \(r+1\),
-and use the relations \(R_C=S(C)\cap\prod E_x\) and the unary \(E_x\)
-as above. In this proof write \(J\) for a constraint scope to distinguish it
-from the colour set \(C\). The colour image of each \(E_x\) is absorption-free.
-It is a singleton or all three colours, since on a pair the induced operation
-is semilattice meet. The three-colour algebra is simple nonabelian for this
-arity too, by the same two-colour argument above. Therefore the colour
-projection \(P_J\) of each \(R_J\) is specified by constants and graphs
-of isomorphisms on three-colour positions. This is the nonabelian part
-of the rectangularity argument in Theorem~\ref{quotients} applied to the
-subdirect colour relation.
+Apply Lemma~\ref{lem:minimal} with $m = \max(3, r, h-1)$ to the greatest accepting family $S$, obtaining absorption-free domains $E_x$, a stable family $T$ at width at least $r + 1$, and subdirect relations $R_J = S(J) \cap \prod_{x \in J} E_x$ on each primitive scope $J$ (along with the unary relations $E_x$; we write $J$ for scopes to distinguish them from the colour set $C$).
 
-For \(a\in P_J\), the nonempty vector fibre is an affine subspace of
-\(V^J\). At a fixed colour tuple the operation is \((p+1)\)-fold sum,
-which gives the affine heap by using \(p-1\) copies of its middle input.
-Denote the direction space at \(a\) by \(U_a\). For \(a,b\in P_J\) put
-\(e=t(a,\ldots,a,b)\) coordinatewise. Varying one chosen lift of \(a\)
-or of \(b\) shows \(U_a,U_b\subseteq U_e\). Now \(P_J\) is a product of
-independent three-colour positions, repeated through isomorphisms.
-At one independent position, keep all others fixed and move from a colour
-to a colour beating it. Then \(e=b\), because the repeated positions
-respect the win relation. These moves connect the whole product in both
-directions by the directed three-cycle. Consequently all \(U_a\) equal
-one \(U_J\), also when the colour projection is a singleton.
+The colour projection of each $E_x$ is absorption-free, hence either a singleton or all of $C$ (as two colours form a semilattice with an absorbing winner), and $(C; t)$ is simple nonabelian by the same argument as before. Applying the nonabelian rectangularity argument of Theorem~\ref{thm:quotients} to the subdirect colour projection $P_J$ of each $R_J$ shows that $P_J$ is determined entirely by constants and isomorphism graphs on three-colour positions.
 
-For a basis of linear forms \(L\) annihilating \(U_J\), define
-\(f_{J,L}(a)=L(v)\) on \(P_J\) using any vector lift \(v\).
-At colours \(a\), the vector constraints are exactly
-\(L(v)=f_{J,L}(a)\). Compatibility gives, for \(a^1,\ldots,a^s\in P_J\),
-\[
- f_{J,L}(t(a^1,\ldots,a^s))=
- \sum_i f_{J,L}(a^i)+
- L\big((\lambda(a^1_x,\ldots,a^s_x))_{x\in J}\big).
- \tag{2}
-\]
+For each colour tuple $a \in P_J$, the nonempty vector fibre above $a$ is closed under $(p+1)$-fold addition (hence under the affine heap, by repeating the middle argument $p - 1$ times) and is therefore an affine subspace of $V^J$ with some direction subspace $U_a \subseteq V^J$. For any $a, b \in P_J$ and $e = t(a,\dots,a,b)$, varying a vector lift of $a$ or of $b$ shows $U_a, U_b \subseteq U_e$. Because $P_J$ is a product of independent three-colour positions repeated along isomorphisms, stepping one independent coordinate along the winning direction $c \to c'$ (so $t(c,\dots,c,c') = c'$) yields $U_a \subseteq U_b$; traversing the directed three-cycle connects all of $P_J$ strongly, whence every $U_a$ coincides with a single direction subspace $U_J$ (which holds trivially when $P_J$ is a singleton).
 
-Connect the three-colour variables by the graph isomorphisms from every
-scope. A witness pinned at a surviving root value transports its colour
-point mass along every edge, as in Theorem~\ref{quotients}. Each cycle
-permutation fixes that colour. The automorphisms of the cyclic tournament
-are the three rotations, so such a cycle acts identically. Thus all
-global colour assignments form a product \(C^b\), one free root colour
-per component, with the singleton colours fixed. The map from roots to
-all positions commutes with \(t\).
+Choose a basis of linear forms $L$ annihilating $U_J$, and set $f_{J,L}(a) = L(v)$ for $a \in P_J$ using any vector lift $v$ above $a$. At any colour tuple $a \in P_J$, membership in $R_J$ is equivalent to the linear system $L(v) = f_{J,L}(a)$. Preservation of $R_J$ under $w$ gives, for all $a^1, \dots, a^s \in P_J$,
+\begin{equation}\label{eq:twist-compat}
+  f_{J,L}\bigl(t(a^1, \dots, a^s)\bigr)
+  = \sum_{i=1}^s f_{J,L}(a^i) + L\Bigl(\bigl(\lambda(a^1_x, \dots, a^s_x)\bigr)_{x \in J}\Bigr).
+\end{equation}
 
-Take any linear dependence among the vector rows, extending each row by
-zero off its scope. Let \(F:C^b\to\mathbb F_p\) be the same linear
-combination of their right-hand sides evaluated on global colours.
-In (2) all twist terms cancel because the total coefficient as a linear
-form on each variable's \(V\) is zero. Hence
-\(F(t(d^1,\ldots,d^s))=\sum_i F(d^i)\). The tuple
-\(t(a,\ldots,a,b)\) is the coordinatewise winner and equals
-\(t(b,\ldots,b,a)\). Their values under \(F\) are respectively \(F(b)\)
-and \(F(a)\), since \(p=0\) in the field. Thus \(F\) is constant.
+Connect the three-colour variables via the isomorphism graphs across all scopes. As in Theorem~\ref{thm:quotients}, a witness pinned at a surviving root value transports its point mass around every closed walk, so every cycle automorphism fixes that colour. Because $\mathrm{Aut}(C; t)$ consists solely of the three cyclic rotations, any cycle fixing a colour is the identity. Global colour assignments therefore form a product $C^b$ (one free root colour per component, with singleton colours fixed), and the expansion map from roots to all variables commutes with $t$.
 
-We show that this constant is zero. Fix one witness for the empty pin in
-\(T\) and reduce it modulo \(p\). Its marginals on at most \(r\) root
-variables define a linear functional \(M\) on functions of all the roots
-with \(M(1)=1\). For precision, at each root take as a basis the constant one
-and the point indicators except at one reference colour. Give each product
-basis element of support at most \(r\) its marginal expectation and assign
-zero to higher-support elements. Consistency makes this functional agree with
-every root marginal on local functions.
+Consider any linear dependence among the vector-equation rows $(J, L)$ (extended by zero off their scopes), and let $F \colon C^b \to \F_p$ be the corresponding linear combination of their right-hand sides $f_{J,L}$ evaluated on global colourings. In~\eqref{eq:twist-compat}, all twist terms cancel identically because the combined linear form vanishes on every variable's vector space $V$. Thus $F(t(d^1,\dots,d^s)) = \sum_{i=1}^s F(d^i)$. Evaluating on the two tuples $(a,\dots,a,b)$ and $(b,\dots,b,a)$---whose image under $t$ is the common coordinatewise winner---yields $pF(a) + F(b) = pF(b) + F(a)$, i.e., $F(b) = F(a)$ in $\F_p$ for all $a, b \in C^b$. Hence $F$ is constant.
 
-For a row \((J,L)\), \(M\) on its right-hand side is also its expectation
-on the actual positions in \(J\). Indeed any surviving pair in a graph
-component obeys the transported colour bijection, since pinning the pair
-transports one point mass to the other along the graph. Discard duplicate
-components in \(J\), then exchange one retained position at a time for
-its root. Each exchange takes a joint marginal on at most \(r+1\)
-positions, in which the two colours are tied by their bijection. Thus the
-expectations agree. On the actual scope \(f_{J,L}=L(v)\) on the support,
-so summing the local expectations in the dependence gives zero by unary
-compatibility and cancellation of the vector rows. Therefore \(M(F)=0\),
-and \(F=0\) as it is constant and \(M(1)=1\). For any global colours every
-row dependence now vanishes on the right-hand side. Linear algebra gives
-a vector solution at those colours, satisfying all primitive and unary
-constraints.
+It remains to show that this constant is zero. Reduce a fixed empty-pin witness of $T$ modulo~$p$. Its marginals on sets of at most $r$ roots define a linear functional $M$ on $\F_p^{C^b}$ with $M(1) = 1$: using the basis at each root consisting of~$1$ and the point indicators of all but one reference colour, evaluate each product basis element of support at most $r$ by its root marginal expectation and assign~$0$ to higher-support elements. Consistency guarantees that $M$ agrees with every root marginal on local functions of at most $r$ roots.
+
+For each row $(J, L)$, we claim that $M(f_{J,L})$ equals the expectation of $f_{J,L}$ under the marginal on the actual scope $J$. Any surviving pair in the same component satisfies the transported colour bijection (by pinning the pair), so we may first drop duplicate component occurrences in $J$ and then swap each retained variable one at a time for its component root. Each swap uses a joint marginal on at most $r + 1$ variables (available since $T$ has width at least $r + 1$) on whose support the two variables obey their bijection, leaving the expectation unchanged. On the actual scope $J$, we have $f_{J,L}(a) = L(v)$ throughout the support of $T(J)$; summing the local expectations across the linear dependence yields $0$ by unary compatibility and cancellation of the vector rows. Hence $M(F) = 0$; since $F$ is constant and $M(1) = 1$, we conclude $F \equiv 0$. Consequently, for any global colour assignment, every linear dependence among the vector rows vanishes on the right-hand side, so linear algebra produces a global vector lift satisfying all primitive and unary constraints.
 \end{proof}
 
-This includes a six-element absorption-free, nonabelian, nonsimple
-subdirectly irreducible algebra. Take \(p=2\), \(V=\mathbb F_2\) and
-let \(\lambda\) be one at the single ordered triple \((0,1,2)\) and zero
-elsewhere. Absorption-freeness follows by projection to the tournament
-and then by absorption-freeness of each vector fibre. Every nontrivial
-congruence contains the kernel of the colour projection. Indeed, an
-identified pair differing in vector bit can be sent to one colour with
-its bits still different by using two equal parameters of the winning
-colour. The same operation then propagates an identified bit pair to
-every colour. For two distinct colours with equal bits, use the variable
-in the position of its first colour in \((0,1,2)\), fixing the other
-positions to the two indicated colours and zero bits. Exactly one input
-incurs the twist, reducing to unequal bits. The quotient tournament is
-simple nonabelian, so its kernel is the unique proper nonzero congruence.
+\begin{example}[A six-element nonconservative, non-Mal'tsev template]\label{ex:six}
+Take $p = 2$, $V = \F_2$, and let $\lambda \colon C^3 \to \F_2$ be~$1$ on the single ordered triple $(0,1,2)$ and~$0$ elsewhere. Then $(V \times C; w)$ is a six-element absorption-free, nonabelian, nonsimple subdirectly irreducible algebra. Absorption-freeness follows from projection onto $C$ and absorption-freeness of each $\F_2$-fibre. To see that the kernel $\theta$ of the colour projection is the unique minimal nonzero congruence, observe that any congruence identifying two elements with distinct bits maps them (via two equal parameters of the winning colour) to a single colour with distinct bits, and the same operation propagates that identification across all three colours, forcing $\theta$; conversely, given two distinct colours with equal bits, placing the pair in the slot of its first colour in $(0,1,2)$ and fixing the other two slots to the remaining colours of $(0,1,2)$ with zero bits triggers $\lambda$ on exactly one input, reducing to distinct bits and hence containing $\theta$. Since the quotient $C$ is simple nonabelian, $\theta$ is the unique proper nonzero congruence.
 
-There is also an explicit four-ary invariant language here with no
-conservative WNU and no Mal'tsev polymorphism. Include equality of colours,
-the pullback of the graph of meet on two colours, and the four-ary
-relation on pairs of same-colour elements whose bit differences agree.
-The twists cancel in the latter relation. Its preservation forces the
-bit of any polymorphism, for fixed input colours, to be a linear form
-of the input bits plus a colour-dependent constant. Indeed differences
-for a shift of the input bits are independent of both base bits and
-colours, and successive shifts add. An idempotent induced operation on
-the two colours preserves meet, so it is the meet of a nonempty subset
-of its inputs. A WNU must use every input of that meet. If it were
-conservative, placing the only winning colour at position \(i\) would
-force its bit form to be projection \(i\) for every \(i\), which is
-impossible. A meet of projections cannot satisfy the two Mal'tsev
-identities either.
+Moreover, $(V \times C; w)$ preserves an explicit four-ary relational language admitting \emph{neither} a conservative WNU \emph{nor} a Mal'tsev polymorphism: include colour equality, the pullback of the graph of meet on $\{0,1\} \subset C$, and the four-ary relation on pairs of same-colour elements with equal bit differences (where twists cancel). Preservation of the four-ary relation forces the bit output of any polymorphism, for fixed input colours, to be an affine linear form in the input bits (shifts of input bits produce differences independent of base bits and colours, and successive shifts add). On two colours, any idempotent polymorphism induces a meet over a nonempty subset of its inputs, and a WNU must depend on all inputs in that meet. If the polymorphism were conservative, placing the unique winning colour at position~$i$ would force the bit form to be the $i$-th projection for every $i$, a contradiction; likewise, a meet of projections cannot satisfy the Mal'tsev identities.
+\end{example}
 
-\paragraph{Where the lifting proof stops.}
-For an affine quotient, a dependence can impose a nonconstant condition
-on global quotient solutions. For example use three variables
-\((v_i,c_i)\in\mathbb F_p^2\). On the three edges of a triangle require
-equal colours. Require respectively \(v_2-v_1=0\), \(v_3-v_2=0\),
-and \(v_1-v_3=c_1\). Each edge projects onto every common colour.
-The sum of the rows forces \(c_1=0\), so only one global colour choice
-lifts. All these constraints are affine and are decided by integer
-consistency. The example isolates the failure of the constancy inference
-when the quotient operation is itself affine. A general extension can
-require choosing quotient solutions subject to further obstructions.
+\begin{remark}[Where the constant-obstruction proof stops]\label{rem:stop}
+When the quotient algebra is itself affine rather than tournament-like, a linear dependence can impose a nonconstant condition on global quotient solutions. For instance, on three variables $(v_i, c_i) \in \F_p^2$, require equal colours along the three edges of a triangle together with $v_2 - v_1 = 0$, $v_3 - v_2 = 0$, and $v_1 - v_3 = c_1$. Each edge projects onto all common colours, yet summing around the triangle forces $c_1 = 0$, so only one global colour choice lifts. Although this affine instance is decided by integer consistency, it isolates why the constancy step in Theorem~\ref{thm:twist} fails over affine quotients: solving Question~13 in full generality requires selecting liftable quotient solutions under coupled nonconstant obstructions.
+\end{remark}
 
-\paragraph{Verification.}
-The accompanying Lean file \texttt{ConservativeReplacement.lean} proves
-transport of every pinned integral witness,
-the component pasting step given rectangularity, and the cancellation-to-constancy
-step in characteristic two. A separate enumeration checks all 203 partitions
-of the twisted six-element algebra. Direct vector search verifies 480 triangle
-lifts in characteristics two, three and five. The terminal lemma and the
-three main theorems have mathematical proofs in this paper.
+\section{Formal and computational verification}\label{sec:verify}
 
-\paragraph{Author contributions and use of AI.}
-Peiwei Wu and Qian Peng posed the follow-up problem of extending the group-coset result
-to Ó Conghaile's fixed-template question and requested a direct justification of
-the conservative Mal'tsev terminal step. Codex developed the argument for
-conservative polymorphisms, quotient coordinates and affine extensions,
-checked the stated literature inputs, developed the Lean and finite checks,
-and drafted this note.
+The accompanying Lean~4 file \texttt{ConservativeReplacement.lean} formally verifies the transport of every pinned integral witness under coordinate maps, the component pasting step assuming Barto's rectangularity criterion, and the twist-cancellation-to-constancy step in characteristic~$2$. Independent Python checks (\texttt{verify\_conservative.py}) exhaustively verify all $203$ set partitions of the six-element algebra of Example~\ref{ex:six} (confirming its unique proper nontrivial congruence) and check $480$ triangle-lifting instances across characteristics $2$, $3$, and~$5$. Lemma~\ref{lem:terminal} and Theorems~\ref{thm:main}, \ref{thm:quotients}, and~\ref{thm:twist} are proved mathematically in full above.
 
-\small
-\begin{thebibliography}{9}
-\bibitem{oc} A. Ó Conghaile. Cohomology in constraint satisfaction and structure
-isomorphism. MFCS 2022, LIPIcs 241, 75:1--75:16.
-\href{https://doi.org/10.4230/LIPIcs.MFCS.2022.75}{doi:10.4230/LIPIcs.MFCS.2022.75}.
-\href{https://arxiv.org/abs/2206.15253}{Full version, Question 13}.
-\bibitem{bulatov} A. A. Bulatov. Complexity of conservative constraint satisfaction
-problems. \emph{ACM Transactions on Computational Logic} 12(4), 2011.
-\href{https://doi.org/10.1145/1970398.1970400}{doi:10.1145/1970398.1970400}.
-\bibitem{barto} L. Barto. The dichotomy for conservative constraint satisfaction
-problems revisited. \emph{26th Annual IEEE Symposium on Logic in Computer Science},
-2011, pp.~301--310.
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng posed the problem of extending the finite-group coset completeness result to \'O~Conghaile's fixed-template question, requested a direct proof of the conservative Mal'tsev terminal step, and reviewed parts of the mathematical arguments and manuscript. Codex developed the proofs for conservative polymorphisms, quotient decompositions, and twisted affine extensions, checked the literature inputs, implemented the Lean~4 and finite computational checks, and prepared the initial draft; Google Gemini assisted with verification review and manuscript editing.
+
+{\raggedright\interlinepenalty=10000
+\begin{thebibliography}{8}
+
+\bibitem{barto}
+L.~Barto,
+\emph{The dichotomy for conservative constraint satisfaction problems revisited},
+in 26th Annual IEEE Symposium on Logic in Computer Science (LICS 2011), pp.~301--310,
 \href{https://doi.org/10.1109/LICS.2011.25}{doi:10.1109/LICS.2011.25}.
-\bibitem{bm} M. Bodirsky and A. Moorhead.
-\emph{Conservative Maltsev Constraint Satisfaction Problems}.
-Preprint, revised 7 February 2026.
+
+\bibitem{minimalTaylor}
+L.~Barto, Z.~Brady, A.~Bulatov, M.~Kozik, and D.~Zhuk,
+\emph{Unifying the three algebraic approaches to the CSP via minimal Taylor algebras},
+TheoretiCS \textbf{3} (2024),
+\href{https://theoretics.episciences.org/13591}{theoretics:13591}.
+
+\bibitem{bd}
+C.~Bergman and W.~DeMeo,
+\emph{Universal algebraic methods for constraint satisfaction problems},
+Log. Methods Comput. Sci. \textbf{18} (2022), no.~1, article~12,
+\href{https://lmcs.episciences.org/8975}{lmcs:8975}.
+
+\bibitem{bm}
+M.~Bodirsky and A.~Moorhead,
+\emph{Conservative Maltsev constraint satisfaction problems},
+preprint (revised 7 February 2026),
 \href{https://arxiv.org/abs/2505.11395v2}{arXiv:2505.11395v2}.
-\bibitem{gk} A. Gkantzounis. \emph{Affine Hierarchies: Exact Coefficient Heights
-and Algebraic Completeness}. Preprint, 19 November 2026, Theorems 3.15 and Z.4.
+
+\bibitem{bulatov}
+A.~A.~Bulatov,
+\emph{Complexity of conservative constraint satisfaction problems},
+ACM Trans. Comput. Log. \textbf{12} (2011), no.~4,
+\href{https://doi.org/10.1145/1970398.1970400}{doi:10.1145/1970398.1970400}.
+
+\bibitem{gk}
+A.~Gkantzounis,
+\emph{Affine hierarchies: exact coefficient heights and algebraic completeness},
+preprint (19 November 2026), Theorems~3.15 and~Z.4,
 \href{https://doi.org/10.5281/zenodo.24368757}{doi:10.5281/zenodo.24368757}.
-\bibitem{bd} C. Bergman and W. DeMeo. Universal algebraic methods for
-constraint satisfaction problems. \emph{Logical Methods in Computer Science}
-18(1), article 12, 2022. \href{https://lmcs.episciences.org/8975}{Article and proof of Theorem 5.5}.
-\bibitem{minimalTaylor} L. Barto, Z. Brady, A. Bulatov, M. Kozik and D. Zhuk.
-Unifying the three algebraic approaches to the CSP via minimal Taylor
-algebras. \emph{TheoretiCS} 3, 2024.
-\href{https://theoretics.episciences.org/13591}{Article and Theorem 2.4}.
-\bibitem{goel} D. Goel. Cohomological \(k\)-consistency decides coset CSPs over
-all finite solvable groups. Preprint, 2 December 2026.
+
+\bibitem{goel}
+D.~Goel,
+\emph{Cohomological $k$-consistency decides coset CSPs over all finite solvable groups},
+preprint (2 December 2026),
 \href{https://hexagonmath.org/2612.00186v2}{hexagon:2612.00186v2}.
+
+\bibitem{oc}
+A.~\'O~Conghaile,
+\emph{Cohomology in constraint satisfaction and structure isomorphism},
+in 47th International Symposium on Mathematical Foundations of Computer Science (MFCS 2022), LIPIcs \textbf{241}, pp.~75:1--75:16,
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2022.75}{doi:10.4230/LIPIcs.MFCS.2022.75}
+(\href{https://arxiv.org/abs/2206.15253}{arXiv:2206.15253}, Question~13).
+
 \end{thebibliography}
+}
+
 \end{document}

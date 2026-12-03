@@ -2,7 +2,7 @@
 
 **Cite this preprint:** Peiwei Wu and Qian Peng (2026), *Cohomological consistency on cosets of arbitrary finite groups*, v1.0.0. [Zenodo version DOI: 10.5281/zenodo.24773877](https://doi.org/10.5281/zenodo.24773877).
 
-Peiwei Wu and Qian Peng (2026), *Cohomological consistency via absorption and rectangularity*, version 1.0. [Read the paper (PDF)](follow-up/conservative-coh.pdf) · [Sources and verification](follow-up/) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24777755).
+Peiwei Wu and Qian Peng (2026), *Cohomological consistency via absorption and rectangularity*, version 1.1. [Read the paper (PDF)](follow-up/conservative-coh.pdf) · [Sources and verification](follow-up/) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24780079).
 
 **Theorem.** For every group-order bound `n` and every arity bound `r ≥ 1`, there is a width `k ≥ r` such that a finite coset instance with variable groups of order at most `n` is accepted by cohomological `k`-consistency exactly when it has a solution. The bound is independent of the number of variables and constraints.
 
