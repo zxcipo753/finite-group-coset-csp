@@ -1,0 +1,112 @@
+{
+  "double_cover": {
+    "matrices": 120,
+    "projective_classes": 60,
+    "flags": 5,
+    "normalizer": 12,
+    "global_rows": 480,
+    "residual_rows": 96,
+    "verified_contexts": 16,
+    "independent_block_contexts": 8,
+    "wreath_group": 7200,
+    "wreath_flags": 25,
+    "wreath_stabilizer": 288,
+    "ranks": [
+      {
+        "p": 2,
+        "width": 2,
+        "test_arity": 1,
+        "local_image": 181,
+        "global_image": 181
+      },
+      {
+        "p": 3,
+        "width": 2,
+        "test_arity": 1,
+        "local_image": 181,
+        "global_image": 181
+      }
+    ]
+  },
+  "eight_element_loop": {
+    "nonassociative_triples": 96,
+    "first_triple": [
+      2,
+      4,
+      2
+    ],
+    "global_rows": 128,
+    "ranks": [
+      {
+        "p": 2,
+        "width": 2,
+        "test_arity": 1,
+        "local_image": 19,
+        "global_image": 17
+      },
+      {
+        "p": 2,
+        "width": 3,
+        "test_arity": 1,
+        "local_image": 17,
+        "global_image": 17
+      },
+      {
+        "p": 2,
+        "width": 3,
+        "test_arity": 2,
+        "local_image": 82,
+        "global_image": 80
+      },
+      {
+        "p": 2,
+        "width": 4,
+        "test_arity": 2,
+        "local_image": 80,
+        "global_image": 80
+      },
+      {
+        "p": 3,
+        "width": 2,
+        "test_arity": 1,
+        "local_image": 19,
+        "global_image": 19
+      },
+      {
+        "p": 3,
+        "width": 3,
+        "test_arity": 1,
+        "local_image": 19,
+        "global_image": 19
+      },
+      {
+        "p": 3,
+        "width": 3,
+        "test_arity": 2,
+        "local_image": 82,
+        "global_image": 82
+      },
+      {
+        "p": 3,
+        "width": 4,
+        "test_arity": 2,
+        "local_image": 82,
+        "global_image": 82
+      }
+    ]
+  },
+  "conditional_heap": {
+    "S3_times_S3_triples": 46656,
+    "boolean_degrees": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  }
+}

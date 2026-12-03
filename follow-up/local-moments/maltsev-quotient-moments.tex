@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[left=0.98in,right=0.98in,top=0.83in,bottom=0.88in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!47!black,citecolor=blue!47!black,urlcolor=blue!47!black]{hyperref}
+\hypersetup{pdftitle={Local moments and central lifting in cohomological consistency},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\newtheorem{ex}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Coh}{\mathsf{Coh}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\radp}{\operatorname{pr}}
+\newcommand{\cA}{\mathbf A}
+\newcommand{\cC}{\mathcal C}
+\setlength{\emergencystretch}{1.8em}
+\title{Local moments and central lifting in\\ cohomological consistency}
+\author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\\[2pt]\small The University of Melbourne}
+\date{Research manuscript \enspace$\cdot$\enspace 4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a satisfiable finite constraint instance, consider signed local tables supported on the projections of its genuine solutions. We prove that over any prime field a bounded level of compatible tables has a single global measure realizing all its prescribed low-arity marginals, for cosets over arbitrary finite groups and for finite nilpotent Mal'tsev templates. For groups the proof resolves nonabelian chief factors by conjugation on flags whose stabilizers are solvable. It retains the original constraint arity. For nilpotent algebras a genuine solution supplies the parameters for a prime decomposition. These results give bounded cohomological width for central extensions of either quotient class in finite idempotent Taylor algebras. We also give a reduction of the universal weak near-unanimity question to finite Mal'tsev templates and a direct moment reduction for sorts with a nonabelian monolith. The moment property and cohomological decision for arbitrary finite Mal'tsev templates remain open here.
+\end{abstract}
+\smallskip\noindent\textit{Keywords.} Constraint satisfaction, cohomological consistency, Mal'tsev operations, subdirect products, central congruences.
+\par\noindent\textit{2020 Mathematics Subject Classification.} 68Q25, 08A30, 20D20.
+
+\section{Two different extension problems}
+A quotient solution of a constraint instance can lift on every primitive scope and still have incompatible lifts at shared variables. A central congruence makes the equations for these lifts linear once the quotient labels are chosen. Their right sides can still depend on every choice of quotient solution. A local signed witness supplies averages for those right sides. To conclude that some one quotient solution lifts, we seek a measure on actual quotient solutions with exactly those averages.
+
+\'O Conghaile's algorithm \(\Coh_k\) tests a separate integer witness for each retained local assignment. Question~13 asks whether some constant \(k\) suffices for each finite template with a weak near-unanimity (WNU) polymorphism \cite{oc}. Local polynomial ideal membership on finite \(p\)-groups underlies Goel's treatment of solvable groups \cite{goel}. Its characteristic-\(p\) argument does not immediately apply to \(A_5\) at \(p=2,3\), where Hall complements would have orders \(15,20\), respectively, and neither exists \cite{atlas}. Decision on group cosets \cite{groups} already excludes the group \(2.A_5\) as a counterexample. A central extension of a template whose \emph{quotient} has a group heap can, however, have quite different polymorphisms upstairs.
+
+Gkantzounis's Theorem~V.3 treats an elementary central layer by bounding the degrees of its defining functions \cite{gk}. Here the measure represents every bounded-arity marginal over the prescribed coefficient field.
+
+We use finite, possibly many-sorted instances. \(X\) is the variable set, \(r\ge1\) bounds primitive arity, \(\Omega=\Sol(I)\), and \(\Omega_U\) is its projection to \(U\subseteq X\). Repeated arguments can be identified within each atom. A table is a function on a finite set. Restriction of a table means summation over the fibres of a projection. Compatibility means equality under these restrictions, including at the empty set.
+\begin{defn}\label{def:moment}
+A fixed catalogue has the \emph{prime-field moment property} at \(p\) if for each \(r,d\ge1\) there is \(B(r,d,p)\ge d\) with the following property. For every satisfiable compatible instance of primitive arity at most \(r\), every compatible system \((\lambda_U)_{|U|\le B}\) of \(\F_p\)-tables on \(\Omega_U\) has a measure on \(\Omega\) inducing the same tables for \(|U|\le d\). Its total mass is arbitrary.
+\end{defn}
+Support on the true projections is part of the hypothesis. For instance, an unsatisfiable input has no such support of mass one. Later we establish true-projection support by pinning in a quotient with a known decision bound.
+
+\begin{theorem}\label{th:main}
+Each of the following fixed finite catalogues has the prime-field moment property for every prime \(p\).
+\begin{enumerate}
+\item Finite groups, with coset constraints.
+\item Finite nilpotent algebras with a common Mal'tsev term, with all compatible constraints of bounded arity.
+\end{enumerate}
+For integer input tables, simultaneous low-arity representation also holds over \(\Z/m\Z\) for every fixed \(m\ge2\).
+\end{theorem}
+
+\section{Transferring local identities}
+Write \(V_U(S)\subseteq K^S\) for the functions on a finite solution set \(S\) that can be read at \(U\), over a field \(K\). For a table \(\lambda_U\), write \(\lambda_U(f)\) for the sum of \(f\) against that table. Matching all low-arity marginals is equivalent to
+\begin{equation}\label{eq:dual}
+       \sum_C f_C=0\text{ on }S \quad\Longrightarrow\quad
+       \sum_C\lambda_C(f_C)=0,\qquad |C|\le d .
+\end{equation}
+Indeed the conclusion defines a functional on \(\sum_C V_C(S)\). Extend it to \(K^S\) and evaluate on point indicators. This works also for mass zero.
+
+\begin{lemma}\label{lem:product}
+Suppose for every \(U\) there are bijections \(S_U\simeq T_U\times L_U\) commuting with projections, including for \(U=X\). Suppose the spaces \(V_C(L)\), \(|C|\le d\), are spanned by subsets of one basis of \(K^L\). If the moment conclusion on \(T\) holds from width \(\ell\ge d\), then it holds on \(S\) from width \(\ell+d\).
+\end{lemma}
+\begin{proof}
+Write \(f_C(t_C,l_C)=\sum_g h_{C,g}(t_C)g(l)\) in that basis. The identity on \(T\times L\) makes \(\sum_C h_{C,g}=0\) on \(T\) for each \(g\). Choose one scope \(A_g\) of size at most \(d\) reading \(g\), for each occurring basis element. For \(|U|\le\ell\), weight the table on \(A_g\cup U\) by \(g(l_{A_g})\) and push it to \(T_U\). This gives compatible tables on \(T\) through width \(\ell\). When \(g\) occurs at \(C\), evaluating it at \(C\) or at \(A_g\) gives the same value on the true projection at \(C\cup A_g\). Applying \eqref{eq:dual} to the weighted tables for each \(g\) and adding gives the claim.
+\end{proof}
+One application is a set of independent parameters \(L=\prod_j\Lambda_j\), where variable \(x\) reads a specified set \(J_x\) of parameters. For \(U\), put \(J_U=\bigcup_{x\in U}J_x\) and \(L_U=\prod_{j\in J_U}\Lambda_j\). Use tensor products of the constant function and the point indicators except at one distinguished point per factor. The subsets supported on \(J_U\) form a basis of \(V_U(L)\). One variable can read several parameters.
+
+We also use two elementary closure rules. For two general factors \(S,T\) both satisfying the moment property, the product satisfies it from width \(d+\max(B_S,B_T)\) where the two bounds refer to arity \(d\). Define a bilinear pairing on formal sums of local tests by evaluating \(u_C(s_C)v_D(t_D)\) on \(C\cup D\). With \(v_D\) fixed, weight by it on \(D\cup U\) to obtain tables on \(S_U\); hence the pairing kills every relation among the \(u_C\). Reversing the roles gives the same for the \(v_D\). Extend the resulting functional from the tensor product of the two local spans to \(K^{S\times T}\). Local point indicators on \(S_C\times T_C\) are products, proving the claim. Second, if coordinate maps \(e:S\to T\), \(a:T\to S\) satisfy \(ae=1_S\), the moment property descends from \(T\): push the tables along \(e\), represent there, and push the measure back along \(a\).
+
+
+\begin{prop}\label{prop:sharp}
+For scalar Boolean affine constraints of arity at most \(r\), the least moment width over \(\F_2\) at target arity \(d\) is \(r+d-1\).
+\end{prop}
+\begin{proof}
+The solution space of a satisfiable affine system has an affine retraction \(\eta\) from the ambient vector space. Each linear-affine function \(X_i-\eta_i(X)\) vanishes on the solutions, hence is a constant linear combination of defining rows by Gaussian elimination. A sum \(F\) of \(d\)-local tests has a multilinear representative of degree at most \(d\). If \(F\) vanishes on the solutions, telescope each monomial of \(F(X)-F(\eta X)\) between its arguments. This represents \(F\) in the Boolean function ring by the defining rows with multiplier degree at most \(d-1\). Each multiplier monomial together with its row uses at most \(r+d-1\) variables, yielding \eqref{eq:dual}.
+
+For the lower bound use the equation \(\sum_{i=1}^r x_i=0\) and \(d-1\) unrestricted binary variables \(t_j\). Choose \(v\) with \(\sum v_i=1\). On any proper context missing a \(t_j\) use the zero table. On one containing all \(t_j\), put a point mass at the visible coordinates of \(v\) tensored with \(\bigotimes_j(\delta_1-\delta_0)\). Such a context omits an \(x_i\), so it has full true projection. The tables are compatible since each difference has mass zero. They assign total expectation one to the sum of the \(d\)-local functions \(x_i\prod_jt_j\), which vanishes on genuine solutions. For \(d>1\) one may add the marginals of any true point to obtain mass one with the same failure. The empty tensor treats \(d=1\), and for \(r=1\) the definition already requires width \(d\).
+\end{proof}
+
+\section{Finite groups}\label{sec:groups}
+Translate a genuine solution to the identity coordinatewise. The solution set becomes a subgroup \(H\le\prod_x G_x\), and the primitive constraints are subgroups. For each subgroup \(J\) write \(J_U\) for its projection to \(U\), and \(J_x\) for the unary projection. Replace each unary group by \(H_x\) and each primitive by \(H_C\). The resulting instance defines exactly \(H\) by the two inclusions. The empty variable set is immediate.
+
+\subsection{A flag for a nonabelian chief layer}
+For a finite group \(D\) choose the empty flag if \(D\) is solvable. Otherwise take the least prime with a nonnormal Sylow subgroup, choose such a Sylow subgroup \(P\), and continue recursively inside \(N_D(P)<D\). Such a prime exists since a group with all Sylow subgroups normal is nilpotent. The stabilizer in \(D\) of the flag under conjugation is solvable, by induction along the normalizers. Every automorphism of \(D\) takes the flag to a \(D\)-conjugate. Sylow conjugacy restores its first entry and induction in the normalizer restores the rest. Thus its conjugacy orbit is intrinsic as a \(D\)-set with an action of every ambient group acting on \(D\) by automorphisms.
+
+\begin{lemma}\label{lem:flag}
+Let \(K\le N\) be normal in \(H\). Suppose \(K\) is solvable,
+\(K=H\cap\prod_x K_x\), and \(N/K\) is a direct product of nonabelian simple groups. There are a subgroup \(B\le H\), finite sets \(\Lambda_j\), and sets \(J_x\) such that
+\[
+  H_U\simeq B_U\times\prod_{j\in J_U}\Lambda_j
+\]
+naturally for all \(U\). Moreover \(B=H\cap\prod_x B_x\), \(H=NB\), and \(B\cap N\) is solvable.
+\end{lemma}
+\begin{proof}
+The quotient \(H/K\) embeds into \(\prod_x H_x/K_x\). Conjugation permutes the simple direct factors of \(N/K\). For each orbit let \(D_j\) be its product. A normal subgroup of a product of nonabelian simple groups is the product of some factors. Commutators with elements of a single factor isolate any noncentral component there, and simplicity then gives that factor. Consequently \(D_j\) is minimal normal in \(H/K\). At \(x\) its map into \(H_x/K_x\) is injective or trivial. Say \(x\) sees \(j\) in the former case. Some coordinate sees each \(j\). If two elements of \(H\) have the same \(x\)-coordinate, their induced actions on any \(D_j\) visible there coincide, by injectivity and equivariance.
+
+Give \(D_j\) the flag \(F_j\) above, put \(\Lambda_j=D_jF_j\) (the conjugacy orbit), and define \(\lambda_j(h)=hF_j\). In the inverse image of \(D_j\) in \(N\), take the last term \(E_j\) of the derived series. It maps onto the perfect group \(D_j\). At an invisible coordinate its image is a perfect subgroup of the solvable \(K_x\) and therefore trivial. Choose \(t_j(v)\in E_j\) inducing a conjugator from \(F_j\) to \(v\), with \(t_j(F_j)=1\). In any fixed order put \(s(v)=\prod_j t_j(v_j)\). Modulo \(K\) distinct factors act independently. Thus \(s(v)\) has precisely the specified flags, for every tuple \(v\). Its \(x\)-coordinate depends only on \(v_j\) for visible \(j\).
+
+Let \(B\) stabilize all base flags. The inverse maps \(h\mapsto(\lambda(h),s(\lambda(h))^{-1}h)\) and \((v,b)\mapsto s(v)b\) give the assertion even after projection to \(U\): the visible labels are read there, and the element \(s(v)_U\) uses only those labels. Surjectivity on the displayed local product follows by extending a residual tuple to \(B\) and filling the remaining labels arbitrarily. Readability also gives \(B=H\cap\prod B_x\). Since each representative belongs to \(N\), \(H=NB\). Modulo \(K\), \(B\cap N\) is contained in the product of the solvable flag stabilizers, and \(K\) is solvable.
+\end{proof}
+The local formula for \(s(v)\) is essential. Arbitrary lifts of conjugators can introduce a \(K_x\)-component at an invisible coordinate. Taking the last derived subgroup removes exactly this ambiguity.
+
+\begin{prop}\label{prop:whole}
+For every solution subgroup \(H\) above, the conclusion about projection bijections in Lemma~\ref{lem:flag} holds with a \emph{solvable} residual \(B\) obtained by successive unary restrictions. Its defining constraints still have arity at most \(r\).
+\end{prop}
+\begin{proof}
+Choose a chief series of normal subgroups of each \(H_x\). Pad these series by repetitions to synchronize abelian and nonabelian steps, keeping each coordinate's own order. For example, give each layer index two successive slots, one for each type. There are at most \(2\lceil\log_2(\max(2,\max_x |G_x|))\rceil\) slots. Denote the entries by \(L_{ix}\) and put \(N_i=H\cap\prod_x L_{ix}\). Then \(N_i/N_{i-1}\) embeds in \(\prod_x L_{ix}/L_{i-1,x}\). Its image at \(x\) is normal in \(H_x/L_{i-1,x}\) and is either trivial or the entire chief factor. A nonabelian finite chief factor is a product of nonabelian simple groups. Any subdirect product of these simple groups is itself a product of simple groups. Indeed, drop the last factor and induct. The last-coordinate kernel is either that factor, giving a direct product, or trivial, giving the graph of a surjection from the preceding product. Such a surjection is nontrivial on exactly one simple factor, since their images are commuting normal subgroups. All abelian slots are abelian.
+
+At stage \(i\) the current subgroup \(J\le H\) maps onto \(H/N_{i-1}\) and \(K=J\cap N_{i-1}\) is solvable. Initially \(J=H\) and \(K=1\). The group \(K\) is determined by its unary projections inside \(J\), since \(K=J\cap\prod_x L_{i-1,x}\). Set \(N=J\cap N_i\). Then \(N/K\simeq N_i/N_{i-1}\). At an abelian slot simply advance, so \(N\) is solvable. At a nonabelian slot use Lemma~\ref{lem:flag} on \(J,K,N\). Its subgroup \(B\) still maps onto \(H/N_i\), and \(B\cap N_i\) is solvable. Replace \(J\) by \(B\). The identity \(B=J\cap\prod B_x\) makes this step a restriction of the old primitive relations to unary subgroups. Their solutions are exactly \(B\). The natural bijections compose, concatenating all the independent flags read at each variable. At the top the residual subgroup is solvable.
+\end{proof}
+
+\subsection[The prime-field reduction in solvable groups]{Ending the induction in characteristic \(p\)}
+In a finite solvable residual solution group \(B\), let \(P\) be a Sylow \(p\)-subgroup and \(R\) a Hall \(p'\)-subgroup. Multiplication gives \(P_U\times R_U\simeq B_U\) for every \(U\), since it is surjective and the image orders are coprime. Restrict the residual primitive constraints to the unary groups \(P_x\). The solution group is \(B\cap\prod P_x=P\), since it is a \(p\)-subgroup containing a Sylow subgroup. On \(R\), averages over the kernels of \(R\to R_C\) project onto \(V_C(R)\) in characteristic \(p\). Their orders are units, and the averages commute because the kernels are normal. Commuting idempotents have a simultaneous eigenbasis over any field, by splitting kernels and images.
+
+On \(P\), a function on at most \(d\) variable groups has a polynomial extension of degree at most \(d(p-1)h\) in chief coordinates, \(h=\max_x\log_p|P_x|\). Goel's Theorem~2.4(1) gives, for any identity among these functions, a certificate in constraint and field generators with uniformly bounded original variable scope \cite{goel}. One uses the fixed arity parameter \(\max(r,d)\) and degree parameter \(\max(1,d(p-1)h)\). Each certificate summand evaluates to zero under compatible true-support tables at that scope. Field generators vanish pointwise and constraint generators vanish on the local support. If \(P=1\), evaluation is immediate. Lemma~\ref{lem:product} now handles \(R\), then all flag parameters from Proposition~\ref{prop:whole} in a single further application. The terminal unary groups are subgroups of the original fixed groups, so the bounds are uniform. This proves the group assertion of Theorem~\ref{th:main}.
+
+\begin{ex}\label{ex:a5}
+In \(A_5\) the five Sylow \(2\)-subgroups are Klein fours and their normalizers are point stabilizers \(A_4\). The flag parameter has five values and its stabilizer is solvable. It costs no division by either \(2\) or \(3\). For the fibre product \(H=\mathrm{SL}_2(5)\times_{A_5}\mathrm{SL}_2(5)\), both matrix coordinates see the same parameter and the central signs lie in the residual. For an arbitrary fixed subpower group \(Q\le A_5^n\), \(Q\) itself qualifies as a finite group. When the number of variables grows with all variable groups \(A_5\), the width stays uniform in that number.
+\end{ex}
+
+
+\section{Nilpotent quotients over an arbitrary prime field}\label{sec:nil}
+Work with the common Mal'tsev term \(m(x,x,z)=z,\ m(x,y,y)=x\). Passing to its one-operation reduct preserves nilpotence and preserves each given relation. A genuine solution \(a\) is available in Definition~\ref{def:moment}. Gkantzounis constructs a word \(t(x,y,z,a)\) whose pointed operation is supernilpotent and Mal'tsev for every anchor in a finite nilpotent Mal'tsev algebra \cite[Lemma H.1]{gk}, using the loop reduct of Kompatscher and Mayr \cite{km}. For a finite catalogue take the product of the catalogue algebras and apply the same lemma there. Projection gives a single word valid in all sorts, with the anchor appropriate to each variable. On a primitive scope, \(a_C\) belongs to the relation, so the coordinatewise pointed operations preserve it. This use of a genuine solution costs no width in a representation theorem.
+
+Each pointed reduct decomposes as a product of nilpotent algebras of prime-power order. Every nonempty compatible relation splits into its prime projections \cite[Lemma I.5]{gk}. One reason is that a Mal'tsev subdirect product of two algebras induces a common quotient. Compatible sets of \(q\)-power factors have \(q\)-power cardinality, and the congruence classes in these finite nilpotent algebras are uniform. Quotients across disjoint prime sets must therefore be singletons. The whole instance splits at the level of its original primitive scopes. Its true projections in the new variable charts have the form \(\Omega_{p,U}\times T_U\), where \(T\) is the product of the other-prime solution sets.
+
+For the native prime \(p\), pad all \(p\)-power domains to a common order \(p^h\) using independent vector-space factors. Extend each primitive relation by allowing all padding coordinates. By Gkantzounis's satisfiable case of Theorem~I.3 there are charts \(P,T_0\) for the full solution set, of uniformly bounded degrees \(\delta,\rho\), with an original-forbidden-indicator certificate of multiplier degree at most \(C\) for each coordinate of \(X-P(T_0(X))\). For any polynomial identity of degree \(D\ge1\), telescoping through that retraction gives multiplier degree \(C+\delta\rho(D-1)\) \cite[Lemma E.2]{gk}. In particular one may take \(D=\max(1,dh(p-1))\) for sums of tests of arity \(d\). Set the padding coordinates to zero. A padded forbidden tuple then gives zero or an original forbidden-tuple indicator. Each multiplier monomial uses at most its degree in original variables. Thus width \(\max(d,r+C+\delta\rho(D-1))\) suffices for \eqref{eq:dual}. If the native factor is absent the solution set there is a point.
+
+On \(T\) the kernels \(\alpha_U\) of the context projections are congruences. Every congruence on \(T\) is uniform \cite[Lemma F.1]{gk}. The size of \(T\) is prime to \(p\), so all class sizes, including those of meets and joins, are units in \(\F_p\). Averaging on the classes of \(\alpha\) defines \(E_\alpha\). Congruence permutability implies that every \(\alpha\)-class and every \(\beta\)-class inside the same \((\alpha\vee\beta)\)-class intersect, and their intersection is a whole \((\alpha\wedge\beta)\)-class. Counting each intersection gives
+\(E_\alpha E_\beta=E_{\alpha\vee\beta}=E_\beta E_\alpha\).
+Therefore the range spaces for \(|U|\le d\) have a simultaneous basis, and Lemma~\ref{lem:product} completes the nilpotent assertion. The argument applies, in particular, to every four- or eight-element nilpotent Mal'tsev algebra at \emph{every} coefficient prime.
+
+\paragraph{Higher powers.}
+For integer input tables start at width \(B_p^{\circ a}(d)\) to obtain modulus \(p^a\). First represent modulo \(p\) through width \(B_p^{\circ(a-1)}(d)\). Lift the representing coefficients to integers, subtract their genuine marginals from the original tables, and divide by \(p\) entrywise. The new tables are compatible and retain true support. Iterate and combine the successive global measures with coefficients \(1,p,\ldots,p^{a-1}\). For a general modulus take the maximum of the finitely many widths and use the Chinese remainder theorem at each global solution. This proves the final assertion of Theorem~\ref{th:main}.
+
+\section{What the moment theorem gives for a central extension}\label{sec:lift}
+\begin{theorem}\label{th:central}
+Let \(\cA\) be a fixed finite idempotent Taylor algebra, and let \(C_{\cA}(1,\theta;0)\) hold. Suppose the quotient \(Q=\cA/\theta\) has, as a term, either a finite group heap or a Mal'tsev operation under which its one-operation reduct is nilpotent. At every fixed primitive arity, bounded-width pinned cohomological consistency decides all compatible instances on \(\cA\).
+\end{theorem}
+\begin{proof}
+Here are the details tying the two width notions together. A stable family at width \(k\) consists of nonempty local supports, closed under extension and restriction, and for each surviving section \(s\) there is a compatible system of integer tables on these supports with the point mass at \(s\) on its context. Pushing tensor products of witnesses for preimage pins through a term shows that the greatest such family is term-closed. If \(b\) is a full-value pin on \(U\), slice on \(U\) by retaining extensions of \(b\) on \(U\cup V\). For each new pin choose its extension including \(b\), filter its pinned witness on these enlarged contexts by the event \(b\), and restrict to \(V\). The result is stable at width \(k-|U|\). In particular a quotient solver of width \(k_Q\), applied after projection of the slice, puts every projected surviving section on \(|U|\le B\) in the true quotient projection once \(k\ge B+k_Q\). Compatible quotient relations and singleton pins admit the designated quotient term. The group solver is \cite{groups}; in the nilpotent case see \cite[Theorem I.7 and Corollary I.8]{gk}.
+
+We spell out the central chart and its normalization. Willard's difference algebra for a central congruence gives a finite abelian group \(V\), and choosing representatives in the \(\theta\)-classes embeds each class as a subgroup in its own chart in \(V\) \cite[Theorem 2.5, Proposition 3.4, Corollary 4.8 and Lemma 5.2]{wd}. An idempotent term acts in these charts by
+\[
+ z(f(\mathbf x))=\sum_i B_{f,i}z(x_i)+\tau_f(\pi\mathbf x),
+ \qquad \sum_i B_{f,i}=1_V .
+\]
+Indeed apply \(f\) in the difference algebra to the pairs consisting of the inputs and their chosen class representatives. At a WNU term of arity \(s\), all \(B_{f,i}\) equal multiplication by \(s^{-1}\) on \(V\).
+
+We may arrange that all primitive relations \(E\), including unary domains, are absorption-free for the original signature. To retain a target width \(t\ge\max(3,r+1)\), use a tuple variable per atom, with binary coordinate links. A context of \(\ell\) tuple or old variables has at most \(r\ell\) owners, so an original stable family transfers at that cost. Apply simultaneous restriction to minimal absorbing unary domains \cite[Lemma 2]{cons} in the tuple encoding at \(\ell\ge t+H-1\), enlarging \(H\) to at least four, where \(H\) bounds a common absorbing arity on the fixed catalogue of tuple domains. For the multiple sorts embed each in a fixed power by coordinate repetition. Restriction retains stability at \(t\); the links project onto the surviving tuple and unary domains. Return to the old variables using the tuple domains as primitive relations. A surviving section on a primitive scope can be extended to its tuple variable since \(t\ge r+1\). The same pinned system on old contexts is consequently supported on the restricted relations. Every solution obtained still solves the input.
+
+Each fibre of \(E\) over a quotient tuple \(q\in\pi E\) is affine, by the class heap, say of direction \(U_q\le V^C\). For \(T=U_{q_0}\), the set of \(q\) with \(T\le U_q\) is closed under each basic operation because \(U_{f(\mathbf q)}\) contains \(\sum_i B_{f,i}U_{q_i}\), and \(\sum_i B_{f,i}=1\). One input in the set suffices for the WNU operation, since \(s^{-1}T=T\). This nonempty subalgebra thus absorbs \(\pi E\), itself absorption-free as a homomorphic image of \(E\). All directions equal one \(U_C\). For a full Mal'tsev term a direct proof is to transfer a difference by \(m(u',u,v)\) between fibres, since its global coefficients in the difference algebra are \(1,-1,1\).
+
+Write \(W=\prod_C V^C/U_C\), \(D:V^X\to W\) for simultaneous restriction and passage to these quotients, and \(b_C(q_C)\) for the actual fibre coset. Include the unary relations. For the genuine solution set \(\Omega\) of the projected instance, \(q\) lifts precisely when
+\(O(q)=b(q)+\im D=0\) in \(W/\im D\). The image of \(O\) is affine. To see this when \(V\ne0\), take an iterate of the WNU term on a balanced tree with \(h=s^t\equiv1\bmod\exp V\) and \(h\ge\exp V+1\). All its coefficients equal the identity. Applying it to local lifts gives the sum of their obstruction values, since the scope twists are restrictions of a single global vector whose image lies in \(\im D\). Its image is closed under \(h\)-fold sums, hence under \(x-y+z\) by repeating \(y\) in the other slots. If \(V=0\) any quotient solution lifts. In particular the image is nonempty as soon as a stable family and the quotient bound give a genuine quotient solution.
+
+Choose a mass-one witness upstairs. Its unary chart means \(\bar z_x\) satisfy \(D\bar z=\mathbb E[b]\) by evaluating each actual scope table. The single slicing argument gives true support on the projected integer tables through the width needed to apply Theorem~\ref{th:main} with \(d=r\) modulo \(\exp V\). The resulting measure on \(\Omega\) has mass one modulo the exponent and the same expectations for every coordinate of \(b\). Thus a mass-one affine combination of the values of \(O\) equals zero. Their affine image contains that combination, giving one genuine lift. Conversely a solution supplies all required Dirac witnesses.
+\end{proof}
+The conclusion applies at \(p=2,3\) above \(A_5\), including extensions whose operations upstairs do not come from group multiplication. In the category of groups the Schur multiplier of \(A_5\) has order two \cite{atlas}; in particular its central extension by a kernel of order three splits, since \(A_5\) is perfect. The nontrivial double cover and the more general term-algebra statement have separate roles here.
+
+\section{Subdirect reduction beyond groups}\label{sec:nongroup}
+\begin{lemma}\label{lem:onesort}
+Let \(R\le_{\rm sd}\prod_{i=1}^n A_i\) be a finite subdirect product of algebras with a common Mal'tsev term. Every surjection \(f:R\to S\) onto a subdirectly irreducible (SI) algebra with a nonabelian monolith factors through one coordinate.
+\end{lemma}
+\begin{proof}
+Write \(\kappa=\ker f\), \(\eta_i=\ker(\radp_i|_R)\), and let \(\mu\) be the monolith of \(S\). If no \(\eta_i\le\kappa\), all their images \((\eta_i\vee\kappa)/\kappa\) contain \(\mu\). Since \(\mu\) is a nonabelian atom, \([\mu,\mu]=\mu\). An iterated left-nested commutator of the images therefore contains \(\mu\). In a congruence-modular variety the commutator distributes over joins and commutes with surjections after joining the kernel \cite[Chapter 4]{fm}. Hence the iterated commutator is the image, after joining \(\kappa\), of the same commutator of the \(\eta_i\). The latter lies below \(\bigwedge_i\eta_i=0\). This contradiction gives \(\eta_i\le\kappa\) for some \(i\), yielding the factorization. The case \(n=1\) is immediate.
+\end{proof}
+\begin{prop}\label{prop:peel}
+In a satisfiable bounded-arity Mal'tsev instance, tighten to true unary domains and true primitive projections. Every maximum-size unary sort with nonabelian monolith can be eliminated from the moment problem by identifying isomorphic coordinates, factoring by its monolith and adjoining independent finite sets to the remaining instance. The primitive arity never increases.
+\end{prop}
+\begin{proof}
+Call the solution set \(S\). Coordinates with equal projection kernels on \(S\) are related by an isomorphism between their true unary domains. Keep one representative and substitute it in all scopes, removing repeated variables. The solutions of the folded instance correspond bijectively to \(S\), with each old coordinate readable from one representative. Compatible moment tables transfer by restricting to representatives, and their prescribed old marginals agree after decoding because the true projection on a scope and its representatives (at most \(2d\) variables) forces every identification.
+
+For each designated remaining maximum-size coordinate \(x\), two values are related by a fork if two solutions with these values agree everywhere off \(x\). The pairs form a compatible reflexive relation. The Mal'tsev identities give symmetry and transitivity, making the fork a congruence on the true unary algebra. A given fibre over all other coordinates is a full fork class. Indeed \(m(u,v,w)\), with \(v,w\) witnessing the fork and \(u_x=v_x\), changes only \(u_x\) to \(w_x\). If the fork is zero, \(S\) is the graph of a surjective homomorphism \(S_{-x}\to A_x\). By Lemma~\ref{lem:onesort} this factors through one other coordinate. Maximal size forces that surjection to be an isomorphism, contradicting the removal of equal kernels. A one-coordinate nontrivial domain has full fork. Every surviving fork thus contains the monolith \(\mu_x\).
+
+Consequently the solution set is saturated independently under changing each designated coordinate within its \(\mu_x\)-class. Every true primitive projection is saturated there as well. Project those relations to the smaller quotient sorts. Every solution of this bounded-arity instance lifts by arbitrary representatives, since the projected atoms came from saturated relations. To allow unequal class sizes, attach to each such coordinate a free set of size equal to the largest class. Choose, for each class, a surjection onto it from that set and a right inverse. This realizes \(S\) as a coordinatewise retract of the product of the quotient solution set with the independent free sets. Apply Lemma~\ref{lem:product} and the retraction rule. All width costs depend on the test arity and quotient bounds only.
+\end{proof}
+Non-subdirectly-irreducible sorts can also be treated for moments by the diagonal embedding into separating proper quotients. Add one image atom per variable and the joint image of each primitive atom. If at most \(b\) factors per original variable are used, primitive arity becomes at most \(br\). Push true local tables to any child context using its owners, and read the old \(d\)-ary tests on at most \(bd\) children. This explains both width changes. Neither argument uses a change of algebraic signature.
+
+\begin{ex}\label{ex:fan}
+The hypothesis on the monolith in Lemma~\ref{lem:onesort} is sharp even for groups. Write \(S_3=\F_3\rtimes\F_2\) with inversion action and let \(R_n\le S_3^n\) consist of the tuples with a common sign \(b\). The homomorphism
+\[
+       ((v_1,b),\ldots,(v_n,b))\longmapsto
+                   \bigl(\textstyle\sum_i v_i,b\bigr)
+\]
+is onto \(S_3\). Varying one omitted input at fixed sign changes its output, so no proper coordinate subset determines it. The unique minimal normal subgroup is the noncentral abelian subgroup of order three. Shared signs can be imposed by binary constraints. The map itself need not be taken as an unbounded-arity primitive. Theorem~\ref{th:main} already gives the moment property for this group.
+\end{ex}
+
+
+\subsection{Two tests on nonnilpotent operations}
+A condition giving an actual non-group-heap class is the presence of the binary polymorphism
+\[
+                 P(x,y)=
+                 \begin{cases}y&\pi x=\pi y,\\ x&\pi x\ne\pi y.\end{cases}
+\]
+Assume nonempty primitive fibres are affine over fixed finite vector spaces attached to their labels. Assume also that the projected language with the unary label lists below has the moment property at the chosen coefficient prime.
+\begin{prop}\label{prop:selector}
+Under these assumptions the full instances have that moment property.
+\end{prop}
+\begin{proof}
+In a projected primitive \(B\) let \(E_i(c)=\{b\in B:b_i=c\}\). At \(a\in B\), partition coordinates according to equality of the events \(E_i(a_i)\). For a lift over \(b\), applying \(P\) to a lift over \(a\) copies precisely the coordinates with \(b_i=a_i\). Taking differences shows that the direction of the fibre at \(a\) is invariant under projection onto their complement and hence onto that subset itself. Intersecting these subsets and their complements gives the individual blocks. Therefore the affine fibre factors on these blocks. The block fibre for an event \(E\) is the same at all \(a\in E\), since the selector copies that block in both directions.
+
+Join the literals \((x,c)\) belonging to a common event at any primitive. The literals in a connected component have identical truth value on every genuine projected solution. Combine all block equations of each component into one affine system. A quotient solution lifts exactly if all its active systems are consistent. Each variable has one active literal and different active systems have disjoint unknowns. For each inconsistent component forbid one representative label by a unary list. Denote the resulting quotient solutions by \(Q_0\).
+
+Build a second instance \(T\) by imposing the fixed affine equations of every consistent component unconditionally, with a separate vector slot at \(x\) for each of its consistent labels. This is an affine-group instance of the same arity, on bounded per-variable vector spaces. Fix one solution of each consistent component. Encode a genuine full solution by its labels and a solution of \(T\) obtained by filling the selected slot at \(x\) with its actual value and filling all other slots with the fixed defaults. Each component is wholly active or wholly inactive, so the encoding is legal and coordinatewise. Conversely any point of \(Q_0\times T\) decodes by selecting the slot indicated at each variable. The composite on full solutions is the identity. Use the product and retraction rules of Section~2 and Theorem~\ref{th:main} for the affine factor.
+\end{proof}
+
+For example let \(A=\{*\}\sqcup\F_\ell\) for an odd prime \(\ell\), with the two displayed parts as labels. For a \((2\ell+1)\)-ary operation \(w\), an odd number of stars gives a star, a positive even number gives the first numeric input, and purely numeric inputs give their sum. Its one-exception minor returns the exceptional input. Hence \(m(x,y,z)=w(x,z,y,\ldots,y)\) is Mal'tsev. The word \(w(y^{\ell+1},x^\ell)\), using repetitions, is \(P\). The quotient is the two-element heap and every unary list there is affine or empty. Primitive fibres are affine because \(m\) is the affine heap on numeric coordinates and fixes the singleton coordinates. The label congruence has unequal block sizes, excluding a group heap term since its congruences have equally sized classes. Changing a final numeric entry changes the all-numeric sum. Two preceding stars and a retained first numeric entry suppress that change, witnessing noncentrality. A star-number identification permits replacing a pair of stars by two equal numbers in a tuple whose initial numeric value differs from the resulting sum. Thus every nonzero congruence identifies two numbers, and their prime-order heap identifies the whole numeric class. The label congruence is abelian since at fixed input labels every term is affine in the data. It is the unique, noncentral abelian monolith. Proposition~\ref{prop:selector} gives every coefficient prime, in particular on four and eight elements for \(\ell=3,7\).
+
+A second example distinguishes unbounded polynomial degrees of particular words from failure of moment bounds. Let \(K,G\) be any groups. On \(K\times G\) put
+\[
+ m((a,u),(b,v),(c,w))=
+ \left(ab^{-1}c,\ \begin{cases}uv^{-1}w & a=b,\\ u & a\ne b.\end{cases}\right).
+\]
+This is Mal'tsev. A group heap is recoverable as a term even if both groups are nonabelian. Define \(D(x,y)=m(x,y,m(y,x,y))\). It has the label of \(y\) and the data of either input, namely that of \(x\) when the labels differ and that of \(y\) when they agree. Then
+\[
+         D\bigl(m(x,D(y,x),z),\ m(x,y,z)\bigr)
+\]
+is the direct product heap. Indeed the first inner expression has label \(c\) and, when \(a\ne b\), data \(uv^{-1}w\). The second has label \(ab^{-1}c\). Those labels coincide precisely when \(a=b\), in which case the second expression already has the required data. For finite \(K,G\) the group theorem therefore applies to every compatible relation.
+
+Nevertheless take \(K=G=\F_2\) additively and \(g_x(y)=m(x,(0,0),y)\). For \(x_i=(b_i,0)\), applying \(g_{x_i}\) twice for each \(i\) to \((0,z)\) yields data \(z\prod_i(1+b_i)\) at label zero. Its unique multilinear Boolean representative has unbounded degree as the number of controls grows. A fixed degree bound for all polynomial words in these coordinates already fails on four elements where bounded cohomological width and the moment property both hold.
+
+
+\begin{prop}\label{prop:and}
+Suppose a primitive-positive gadget over finite sorts with a common Mal'tsev operation exposes \(n\) inputs and an output tuple taking values in a set \(Y\). Choose two distinct values \(0_i,1_i\) at each input. Assume every binary input pattern extends through the gadget and that some predicate on \(Y\) recognizes precisely the all-ones pattern on this grid, for every legal output. Then \(|Y|\ge n+1\), even if the predicate and the two-point subsets are arbitrary. The bound is sharp when domains may grow.
+\end{prop}
+\begin{proof}
+The input-output relation is closed under the coordinatewise Mal'tsev operation, by applying it also to existential witnesses. Choose a lift with output \(y_j\) for the pattern with its first \(j\) inputs zero and all others one, \(0\le j\le n\). Suppose \(i<j\) and \(y_i=y_j\). Apply the operation to the lifts for \(j,i,0\), in that order. In positions at most \(i\) the pattern is \((0,0,1)\), giving one. Positions \(i+1,\ldots,j\) have \((0,1,1)\), giving zero, and the remaining positions give one. The output is \(m(y_j,y_i,y_0)=y_0\). This contradicts the defining predicate. All \(n+1\) outputs are distinct. For equality, in the additive heap of \(\Z/(n+1)\) choose the two input values to contribute zero for true and one for false, and let the output be their sum. Testing it for zero recognizes the conjunction on this grid. Partial sums give ternary affine constraints if desired.
+\end{proof}
+Consequently the high-arity multiplier in Proposition~\ref{prop:sharp} cannot be compressed into a bounded output on independent bits by such a gadget on a fixed Mal'tsev template. This excludes an attempted passage from a growing test arity to a fixed-arity counterexample. It uses no congruence assumption on what the output test reads.
+
+\section{The reduction to finite Mal'tsev templates}\label{sec:q}
+\begin{theorem}\label{th:q}
+The assertion of Question~13 for all finite WNU templates is equivalent to bounded cohomological decision width for every fixed finite Mal'tsev template.
+\end{theorem}
+\begin{proof}
+A finite Mal'tsev algebra is Taylor and has a WNU term. For the forward implication this suffices. For the reverse implication, choose one common special WNU term as in Zhuk's Lemma~26 \cite{zhuk}, and henceforth use the one-operation signature. Induct on the maximum size \(n\) of a sort, simultaneously for every fixed primitive arity. At fixed \(n\) and WNU arity there are finitely many labelled operation tables and compatible relations of any fixed arity. Size one is immediate.
+
+Replace each non-SI sort of size \(n\) by separating proper quotients, using the diagonal image atom as in Section~\ref{sec:nongroup}. Stable families push to child variables through their owners, with at most as many owners as children. Extension to the primitive scope ensures legality of its image constraints. If each sort needs at most \(b(n)\) factors, the new arity is bounded by \(r'=\max(1,r)b(n)\). Tighten to unary supports and to supports on primitive scopes. These are subalgebras by the tensor-witness argument in Section~\ref{sec:lift}. The full size-\(n\) sorts are SI.
+
+An accepting family passes to a weakening obtained by imposing compatible consequences on subsets of old primitive scopes. Each section satisfies the consequence by extension to the old scope. Choose a crucial unsatisfiable weakening as in Zhuk's Remark~2. Slicing at a starting value and following a path one constraint at a time proves cycle consistency at width \(k-1\ge r'\), since on returning to the pinned variable it has the starting value. Failure of irreducibility gives an incidence-connected, nonlinked subsystem of constraint projections with a missing unary value. In the graph of variable-value pairs joined by primitive co-occurrence, each connected component meets every participating variable by subdirectness, and there are at least two components. Pin the missing value. Every surviving value of that subsystem belongs to its component, by extension along a path. Its pinned domains are proper subalgebras. The pin is impossible but survives at \(k-1\), contrary to induction.
+
+Apply Zhuk's Theorem~41 with the full-domain reduction. Its subdirect-solution alternative is excluded by unsatisfiability. The other alternative gives an expanded cover with a linked connected subinstance having a missing unary value. A child context gets copies of the parent sections on its owner set. A distinct-parent atom folds to a consequence of an old atom. A same-parent atom permits the diagonal. Copying commutes with restriction, hence a preimage pin and its signed witness give each child pin a witness. Fold the subinstance to its parents and discard same-parent reflexive atoms. Any solution of the fold expands to one of the subinstance. The missing value remains impossible. The retained scopes have arity at most \(r'\).
+
+At each incidence of the linked connected subinstance, the fork \(\delta\) of its rectangular relation is meet-irreducible. Zhuk's Lemmas~30 and~34(b,p) give a self-bridge with full trace by composition of reflexive bridges from paths connecting each ordered pair at the variable. Willard's identification of optimal bridges with the centralizer of the cover gives \(C(1,\delta^+;\delta)\) \cite[Lemma 6.2]{wb}. The relation is saturated in this coordinate by \(\delta\). If a full SI sort has noncentral monolith \(\mu\), the case \(\delta=0\) would give \(C(1,\mu;0)\). Hence \(\mu\le\delta\). In the fold, project all such full sorts modulo their monoliths and impose at the missing-value parent its corresponding pinned value or label. If the new instance had a solution, arbitrary representatives at saturated coordinates, with the specified representative at the pin, would solve the fold. Slicing at the actual missing value, then projecting, gives a surviving family at \(k-1\). All remaining size-\(n\) sorts have a central monolith.
+
+Let \(\eta_x\) be this monolith at the remaining full sorts, and equality at smaller sorts. The quotients all have size less than \(n\). One further pin and induction give a genuine quotient solution through each surviving unary label. A common weak difference term \(d\) exists in the locally finite Taylor variety generated by the catalogue \cite{wd}. It is Mal'tsev on every \(\eta_x\)-class. Centrality gives \(d(t,a,a)=d(t,b,b)\) and \(d(a,a,t)=d(b,b,t)\) whenever \(a\equiv_{\eta_x}b\). The class identities give equality at \(t=a\) and the term condition permits any \(t\). Denote these maps by \(L_{x,q}\) and \(R_{x,q}\) for the label \(q\).
+
+For a genuine quotient solution choose one orientation \(L\) or \(R\) at all variables. For each primitive, a local lift supplies the two repeated inputs. Their representative-independence makes the resulting maps preserve all primitives simultaneously. Put \(N=n!\). If some \(N\)-th power at some surviving label is not the identity, select a genuine quotient solution through that label and use those \(N\)-th powers \(F_x\) simultaneously. They are idempotents. Replace domains and relations by their images and operations by \(F_xd_x\) on those images. They preserve the new relations, are idempotent, and retain the two representative-independence identities. Pushforward gives a stable family at the same width. Every new unary label still extends to a quotient solution by applying the label maps to an old one. At least one domain becomes strictly smaller. At termination
+\[
+       m_x(u,y,v)=d_x\bigl(L_{x,\pi y}^{N-1}(u),y,R_{x,\pi y}^{N-1}(v)\bigr)
+\]
+preserves the final relations by a common word at all variables. Its two Mal'tsev identities follow from the \(N\)-th-power identities of \(L,R\). The instance is still unsatisfiable since all new constraints restrict the old ones.
+
+Tag the finitely many possible terminal domain/operation types, include sort unaries and all compatible typed relations through arity \(r'\), and extend the Mal'tsev operations to the tagged union. On mixed triples return the third input when the first two coincide, and the first otherwise. The result is one fixed finite Mal'tsev template. Its assumed width \(k_M\) contradicts survival. If \(k_<\) is the induction bound for smaller sorts at arity \(r'\), then \(\max(3,r'+2,k_<+2,k_M+1)\) suffices. This proves the reverse implication.
+\end{proof}
+
+\paragraph{Remaining question.}
+Proposition~\ref{prop:peel} is a moment reduction in the original Mal'tsev signature. The noncentral descent in Theorem~\ref{th:q} is a decision reduction in the chosen special-WNU signature. The effect on centralizers can be seen on \(\F_2^2\). The congruence by first coordinate is central for the additive heap, but adjoining the idempotent operation \(((b,u),(c,v))\mapsto(b,(1-b)u+bv)\) makes it noncentral. One cannot simply reuse the latter descent as a moment induction in every richer signature. For a central monolith over a general nonnilpotent Mal'tsev quotient without a group heap or a decomposition as above, we lack a uniform proof of \eqref{eq:dual} or a direct lifting theorem. Even failure of \eqref{eq:dual} would require a further construction to give one fixed template with unsatisfiable instances having integer witnesses at every surviving pin for arbitrarily large fixed widths.
+
+\paragraph{Evidence and reproducibility.}
+For the double cover in Example~\ref{ex:a5} with an independent bit and an explicit projective coordinate, there are 480 solutions. The five flags leave 96 residual elements. On all 16 coordinate subsets the chart is bijective. At width two the image of the compatible tables on unary marginals has dimension 181, as does the global marginal image, in both characteristics 2 and 3. A second test permutes the two factors in \((A_5\times A_5)\rtimes C_2\) and gives an orbit of 25 flags with stabilizer of order 288.
+
+For a nonassociative example take the loop on \((u,s)\in\F_2^2\times\F_2\) with product \((u,s)(v,t)=(u+v,s+t+u_1u_2v_1)\). Its last bit is central and its quotient is abelian. For instance the associator is nonzero at \(u=(1,0),v=(0,1),w=(1,0)\). The loop divisions give the Mal'tsev word \((x/y)z\). Take variables \(x,y\) in the loop, \(c=\bar x+\bar y\) in its quotient, and an independent bit. This ternary graph is compatible since projection and addition on the abelian quotient are homomorphisms for the Mal'tsev operations. To compare \emph{all} signed tables, let \(L\) be the matrix of marginal equalities through width \(B\), and \(J\) the columns for tables of arity \(\le d\). The projected kernel has dimension \(|J|-\operatorname{rank}L+\operatorname{rank}L_{J^c}\). Compare it with the rank of the true-point marginal matrix on \(J\).
+\begin{center}
+\begin{tabular}{cccccc}
+\hline
+&& \multicolumn{2}{c}{\(\F_2\)} & \multicolumn{2}{c}{\(\F_3\)}\\
+\(B\)&\(d\)& local & global & local & global\\
+\hline
+2&1&19&17&19&19\\
+3&1&17&17&19&19\\
+3&2&82&80&82&82\\
+4&2&80&80&82&82\\
+\hline
+\end{tabular}
+\end{center}
+In characteristic two the unary quotient parity identities are already visible at width three. Multiplying them by the independent bit gives a pair of binary-test identities requiring width four on this instance. The program also evaluates the conditional heap on all 46,656 triples of \(S_3\times S_3\). These finite calculations are independent of the general proofs.
+
+Lean 4.19 checks the injectivity and exact image of a projected flag chart under the explicit local-section hypotheses of Lemma~\ref{lem:flag}, the group-heap term identity, and the prefix injection and cardinal inequality in Proposition~\ref{prop:and}. The earlier group decision theorem has its own Lean certificate \cite{groups}. The flag construction, the general moment theorems and their central-lifting application are proved on paper.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng directed the study of central lifting in Question~13, selecting the shared-prime \(A_5\) case and the general Mal'tsev chief-series question. Codex developed the flag and moment arguments, examined finite examples, consulted the source theorems, and drafted this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{oc} A. \'O Conghaile. Cohomology in constraint satisfaction and structure isomorphism. In \emph{47th International Symposium on Mathematical Foundations of Computer Science}, LIPIcs 241, 75:1--75:16, 2022. \href{https://doi.org/10.4230/LIPIcs.MFCS.2022.75}{doi:10.4230/LIPIcs.MFCS.2022.75}.
+\bibitem{goel} D. Goel. Expanded version of \emph{Cohomological \(k\)-Consistency Decides Coset CSPs over All Finite Solvable Groups}. \href{https://hexagonmath.org/2611.01494v2}{Hexagon:2611.01494v2}, Theorem 2.4(1), 2026.
+\bibitem{groups} P. Wu and Q. Peng. Cohomological consistency on cosets of arbitrary finite groups. 2026. \href{https://doi.org/10.5281/zenodo.24773877}{doi:10.5281/zenodo.24773877}.
+\bibitem{gk} A. Gkantzounis. Affine hierarchies: Exact coefficient heights and algebraic completeness. Preprint, 2026. \href{https://doi.org/10.5281/zenodo.24368757}{doi:10.5281/zenodo.24368757}.
+\bibitem{km} M. Kompatscher and P. Mayr. Every finite nilpotent loop has a supernilpotent loop as reduct. \href{https://arxiv.org/abs/2409.12484}{arXiv:2409.12484}.
+\bibitem{atlas} R. A. Wilson et al. ATLAS of Finite Group Representations. \href{https://brauer.maths.qmul.ac.uk/Atlas/alt/A5/}{Alternating group \(A_5\)}, group invariants and maximal subgroups.
+\bibitem{fm} R. Freese and R. McKenzie. \emph{Commutator Theory for Congruence Modular Varieties}. London Mathematical Society Lecture Note Series 125, Cambridge University Press, 1987. \href{https://math.hawaii.edu/~ralph/Commutator/}{Authors' edition}.
+\bibitem{wd} R. Willard. Abelian congruences and similarity in varieties with a weak difference term. \href{https://arxiv.org/abs/2502.20517}{arXiv:2502.20517}.
+\bibitem{wb} R. Willard. Zhuk's bridges, centralizers, and similarity. \href{https://arxiv.org/abs/2503.03551}{arXiv:2503.03551}.
+\bibitem{zhuk} D. Zhuk. A simplified proof of the CSP dichotomy conjecture and XY-symmetric operations. \href{https://arxiv.org/abs/2404.01080}{arXiv:2404.01080v2}.
+\bibitem{cons} P. Wu and Q. Peng. Cohomological consistency via absorption and rectangularity. Version 1.1, 2026. \href{https://doi.org/10.5281/zenodo.24780079}{doi:10.5281/zenodo.24780079}.
+\end{thebibliography}
+\end{document}
