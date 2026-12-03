@@ -1,0 +1,15 @@
+{
+  "quotient_size": 6,
+  "translation_monoid_size": 44,
+  "minimum_rank": 2,
+  "minimum_word_idempotent": false,
+  "variable_permutation_group_order": 24,
+  "triangle_instances": 64,
+  "classification": {
+    "unsatisfiable": 16,
+    "half_of_quotient_lifts": 32,
+    "all_quotient_lifts": 16
+  },
+  "global_permutation_solutions_decoded": 512,
+  "compatible_binary_relation_types_checked": 12
+}

@@ -2,6 +2,8 @@
 
 Peiwei Wu and Qian Peng. *Cohomological consistency via absorption and rectangularity*. Version 1.1, 3 December 2026. [Read the paper (PDF)](conservative-coh.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24780079) · [First public version](https://doi.org/10.5281/zenodo.24777755).
 
+The subsequent preprint [Permutation transporters and bounded cohomological width](question13-transporters/) gives the general central lift and a proof of Question 13. [Version DOI](https://doi.org/10.5281/zenodo.24788910).
+
 The group and nilpotent local-moment results and the reduction to Mal'tsev templates are available in a [separate two-manuscript deposit](local-moments/) with its [version DOI](https://doi.org/10.5281/zenodo.24788160).
 
 The main theorem gives a constant cohomological width for every finite template with a conservative weak near-unanimity polymorphism. Arbitrary unary lists are permitted. The terminal lemma proves completeness directly for conservative Mal'tsev templates using pinned witnesses and the primitive positive construction of Bodirsky and Moorhead. Two further theorems establish a quotient-separation criterion and additive extensions of a cyclic three-colour tournament. Ó Conghaile's Question 13 remains open for general finite tractable templates. [Original question](https://arxiv.org/abs/2206.15253) · [Sapling construction, Theorem 87](https://arxiv.org/abs/2505.11395v2)

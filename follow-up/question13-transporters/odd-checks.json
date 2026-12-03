@@ -1,0 +1,10 @@
+{
+  "field": 3,
+  "quotient_solutions": 27,
+  "minimum_image": 9,
+  "liftable_quotient_solutions": 9,
+  "last_primitive_quotient_tuples": 729,
+  "last_true_projection_tuples": 27,
+  "local_lift_transports_checked": 810,
+  "local_transports_failing_when_reference_shift_is_omitted": 486
+}

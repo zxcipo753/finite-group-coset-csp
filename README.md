@@ -2,6 +2,8 @@
 
 **Cite this preprint:** Peiwei Wu and Qian Peng (2026), *Cohomological consistency on cosets of arbitrary finite groups*, v1.0.0. [Zenodo version DOI: 10.5281/zenodo.24773877](https://doi.org/10.5281/zenodo.24773877).
 
+Peiwei Wu and Qian Peng (2026), *Permutation transporters and bounded cohomological width*, v1.0.0. The preprint gives an affirmative proof of Ó Conghaile’s Question 13. [Manuscript and verification](follow-up/question13-transporters/) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24788910).
+
 Peiwei Wu and Qian Peng (2026), *Local moments and central lifting in cohomological consistency*, v1.0.0. [Main and companion manuscripts](follow-up/local-moments/) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24788160).
 
 Peiwei Wu and Qian Peng (2026), *Cohomological consistency via absorption and rectangularity*, version 1.1. [Read the paper (PDF)](follow-up/conservative-coh.pdf) · [Sources and verification](follow-up/) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24780079).

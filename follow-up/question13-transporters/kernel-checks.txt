@@ -1,0 +1,20 @@
+Lean 4.19.0
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+CentralTransporters.lean   exit 0
+SHA-256 561bea9f9cb867389a2430ffb484b0e1bdbbb0860d99e26508bcf24417674686
+'CentralTransporters.hasMinimumWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralTransporters.sandwich_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralTransporters.coordinate_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralTransporters.word_law' depends on axioms: [propext]
+'CentralTransporters.anchor_law' depends on axioms: [propext]
+'CentralTransporters.row_transport_iff' does not depend on any axioms
+'CentralTransporters.skewPerm' depends on axioms: [propext, Quot.sound]
+'CentralTransporters.exact_image' depends on axioms: [propext, Quot.sound]
+'CentralTransporters.encoded_transporter' depends on axioms: [propext, Quot.sound]
+'CentralTransporters.transporter_coset' depends on axioms: [propext, Quot.sound]
+'CentralTransporters.decode_global' depends on axioms: [Quot.sound]
+
+PinnedTransport.lean   exit 0
+SHA-256 8a83ce466b80e29f18e15d9c8f8c4bb10406edecfd829b422c0d1924f7ebf05d
+'PinnedTransport.push_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
