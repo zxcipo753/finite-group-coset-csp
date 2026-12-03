@@ -1,6 +1,6 @@
 # Cohomological consistency via absorption and rectangularity
 
-Peiwei Wu and Qian Peng. *Cohomological consistency via absorption and rectangularity*. Version 1.0, 3 December 2026. [Version DOI](https://doi.org/10.5281/zenodo.24777755).
+Peiwei Wu and Qian Peng. *Cohomological consistency via absorption and rectangularity*. Version 1.0, 3 December 2026. [Read the paper (PDF)](conservative-coh.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.24777755).
 
 Theorem 1 gives a constant cohomological width for every finite template with a conservative weak near-unanimity polymorphism. Arbitrary unary lists are permitted. The terminal lemma proves completeness directly for conservative Mal'tsev templates using pinned witnesses and the primitive positive construction of Bodirsky and Moorhead. Theorems 3 and 5 cover a quotient-separation criterion and additive extensions of a cyclic three-colour tournament. Ó Conghaile's Question 13 remains open for general finite tractable templates. [Original question](https://arxiv.org/abs/2206.15253) · [Sapling construction, Theorem 87](https://arxiv.org/abs/2505.11395v2)
 
