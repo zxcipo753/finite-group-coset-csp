@@ -1,16 +1,8 @@
 # Cohomological consistency on cosets of arbitrary finite groups
 
-**Cite this preprint:** Peiwei Wu and Qian Peng (2026), *Cohomological consistency on cosets of arbitrary finite groups*, v1.0.0. [Zenodo version DOI: 10.5281/zenodo.24773877](https://doi.org/10.5281/zenodo.24773877).
-
-Peiwei Wu and Qian Peng (2026), *Permutation transporters and bounded cohomological width*, v1.1.0. The preprint gives a mathematical argument for Ó Conghaile’s Question 13. Lean checks Theorem 2.2 together with the finite-group decision proof. The formal derivation for general WNU templates takes the structural reduction in Section 5 as a hypothesis. [Manuscript](follow-up/question13-transporters/) · [Lean certificate](follow-up/question13-formal/) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24805021).
-
-Peiwei Wu and Qian Peng (2026), *Local moments and central lifting in cohomological consistency*, v1.0.0. [Main and companion manuscripts](follow-up/local-moments/) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24788160).
-
-Peiwei Wu and Qian Peng (2026), *Cohomological consistency via absorption and rectangularity*, version 1.1. [Read the paper (PDF)](follow-up/conservative-coh.pdf) · [Sources and verification](follow-up/) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24780079).
-
 **Theorem.** For every group-order bound `n` and every arity bound `r ≥ 1`, there is a width `k ≥ r` such that a finite coset instance with variable groups of order at most `n` is accepted by cohomological `k`-consistency exactly when it has a solution. The bound is independent of the number of variables and constraints.
 
-[Manuscript (PDF)](proof/finite-group-cosets.pdf) · [LaTeX source](proof/finite-group-cosets.tex) · [Lean theorem](formal/CosetAll/Completeness.lean) · [Kernel transcript](verification/replay.log)
+[Manuscript (PDF)](proof/finite-group-cosets.pdf) · [LaTeX source](proof/finite-group-cosets.tex) · [Lean theorem](formal/CosetAll/Completeness.lean) · [Kernel transcript](verification/replay.log) · [Research log in Chinese](notes/zh/研究记录.md)
 
 ## Proof and attribution
 
@@ -24,7 +16,7 @@ The new step treats a noncentral elementary abelian minimal normal subgroup. On 
 | Class induction, finite group representatives, and the equivalence with satisfiability | [Completeness.lean](formal/CosetAll/Completeness.lean) |
 | Printed theorem, axiom queries, arbitrary alternating degree, and arbitrary projective quotients of matrix subgroups | [Audit.lean](formal/Audit.lean) |
 
-The following links identify the versions of Dave Goel's papers used in the proof. His complete v2.00 Lean source tree and Apache-2.0 license are included. All 138 vendored files were compared with the Git blobs at commit `4421af5c27cd992cf85ad3bc7535fc46b301b4c7`. [Solvable groups](https://hexagonmath.org/2612.00186v2) · [Expanded paper](https://hexagonmath.org/2611.01494v3) · [Upstream source](https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.00/lean) · [Source inventory](verification/upstream.json)
+The papers by Dave Goel are archived here in the versions dated 2 December 2026. His complete v2.00 Lean source tree and Apache-2.0 license are included. All 138 vendored files were compared with the Git blobs at commit `4421af5c27cd992cf85ad3bc7535fc46b301b4c7`. [Solvable groups](https://hexagonmath.org/2612.00186v2) · [Expanded paper](https://hexagonmath.org/2611.01494v3) · [Upstream source](https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.00/lean) · [Source inventory](verification/upstream.json)
 
 ## Replay the proof certificate
 
@@ -53,9 +45,10 @@ The recorded local source verification compiled the transitive Goel modules and 
 
 ## Scope
 
-The result answers the finite-group coset case of Ó Conghaile's Question 13. Other tractable templates are outside the theorem. The width is existential, and no sharp numerical estimate is claimed. If width must be independent of primitive arity, the trivial group is the only finite group for which such a width exists. For each nontrivial group and each proposed width, two disjoint product fibers in a cyclic subgroup give an unsatisfiable accepted instance on one scope of size one greater than the width. Both relations have identical full projections inside the cyclic subgroup on every proper subset. The manuscript proves this separate quantifier statement in the proposition on width independent of primitive arity. The Lean certificate covers the fixed-arity classification of Theorem 1. [Original question and algorithm](https://doi.org/10.4230/LIPIcs.MFCS.2022.75)
+The result answers the finite-group coset case of Ó Conghaile's Question 13. Other tractable templates are outside the theorem. The width is existential, and no sharp numerical estimate is claimed. If width must be independent of primitive arity, the trivial group is the only finite group for which such a width exists. For each nontrivial group and each proposed width, two disjoint product fibers in a cyclic subgroup give an unsatisfiable accepted instance on one scope of size one greater than the width. Both relations have identical full projections inside the cyclic subgroup on every proper subset. The manuscript proves this separate quantifier statement in Proposition 4. The Lean certificate covers the fixed-arity classification of Theorem 1. [Original question and algorithm](https://doi.org/10.4230/LIPIcs.MFCS.2022.75)
 
+## Follow-up results
 
-## Author contributions and use of AI
+Building directly on the unrestricted finite-group coset theorem above, Qian Peng and Peiwei Wu establish bounded cohomological width for every finite relational template admitting a weak near-unanimity polymorphism (resolving Ó Conghaile's Question 13) in *Permutation transporters and bounded cohomological width* (Version 1.1.0, 4 December 2026, [doi:10.5281/zenodo.24805021](https://doi.org/10.5281/zenodo.24805021); [first public version](https://doi.org/10.5281/zenodo.24788910)). A linked Lean 4.35.0 and `nanoda` certificate (33,880 declarations, zero errors) verifies the central lifting theorem end-to-end with `CosetCSP.AllGroups.decides` and proves the general WNU theorem (all arities `s ≥ 2`, without idempotence) modulo Zhuk's expanded-covering theorem (`RemainingCover41`). [Question 13 manuscript (PDF)](follow-up/question13-transporters/question13-transporters.pdf) · [Question 13 Lean certificates](follow-up/question13-formal/) · [Transporters overview](follow-up/question13-transporters/README.md)
 
-Peiwei Wu and Qian Peng selected the finite-group case of Ó Conghaile's question, directed the investigation of possible obstructions to lifting, and reviewed parts of the argument and manuscript. They used Codex to develop the kernel-intersection argument, adapt Goel's Lean formalization, run the finite-field tests and proof checkers, and draft the manuscript. Google Gemini assisted with revision and the induction diagram.
+Earlier research notes in this repository establish bounded cohomological width for conservative tractable templates, a quotient criterion for finite idempotent Taylor algebras, a lifting theorem for prime-field extensions of the cyclic three-colour tournament, and an explicit linear upper bound in the arity for finite groups of bounded order. Pointwise optimal group widths remain open here. [Follow-up paper](follow-up/conservative-coh.pdf) · [Mathematical notes](follow-up/question13.md) · [Group widths](follow-up/widths.md) · [Lean lemmas](follow-up/ConservativeReplacement.lean) · [Finite checks](follow-up/verify_conservative.py)

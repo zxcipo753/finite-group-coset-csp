@@ -144,5 +144,162 @@
     "kernel.txt": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
     "nanoda.txt": "945b1c57305f65517f7fb0c8a9d534392517ec689f40a60a47bfbc3d6bd094b9",
     "signatures.txt": "8d232e2b89fbc3ffef02e0c85c7a106196ebe7c80bf27221d74dc13897d845a2"
+  },
+  "additional_cover_certificate": {
+    "scope": "Finite crucial-cover reduction for the conditional outer theorem for a fixed finite relational template admitting a one-exception polymorphism of any arity at least two, without assuming idempotence. The tree-cover results remain unconditional.",
+    "status": "conditional",
+    "central_theorem": "Question13.centralLifting_linked",
+    "outer_theorem": "Question13.Relational.question13General_of_remainingCover41",
+    "outer_signature": "Question13.Relational.question13General_of_remainingCover41 : Question13.Geometry.RemainingCover41 → Question13.Relational.Question13General",
+    "outer_external_premises": [
+      "Question13.Geometry.RemainingCover41"
+    ],
+    "unconditional_question13": false,
+    "tree_cover_scope": "One-consistency is incidence support after unary restriction. The root projection of a finite ordinary tree represents the greatest such reduction for every restriction. Attaching these trees to an expanded instance preserves exactly its assignments in those hulls. Cruciality and the existence of a linked connected missing-value subsystem for arbitrary inputs remain unproved here.",
+    "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "imports": [
+      "Audit",
+      "CoverAudit"
+    ],
+    "targets": [
+      "Question13.centralLifting_linked",
+      "Question13.Induction.question13_of_cover_reduction",
+      "CosetCSP.AllGroups.decides",
+      "Question13.Special.exceptionOnClass",
+      "Question13.Central.Algebra.coord_m",
+      "Question13.Central.matrix_iff_termsCentral",
+      "Question13.GroupInterface.accepts_iff_pack",
+      "Question13.Descent.DefectTable.exact_anchors",
+      "Question13.Descent.incidencesOfLabels",
+      "Question13.Descent.onePinFromCover",
+      "Question13.Paths.smallerObstruction",
+      "Question13.Geometry.structuralReduction_of_fullDomainCover41",
+      "Question13.Geometry.question13_of_fullDomainCover41",
+      "Question13.Geometry.question13_of_remainingCover41",
+      "Question13.Relational.question13_withoutIdempotence_of_remainingCover41",
+      "Question13.Descent.ProperTrace.largerCentral",
+      "Question13.Geometry.crucialWeakening",
+      "Question13.Geometry.irreducibleCriticalFork",
+      "Question13.Geometry.ConnectedForks.properTrace",
+      "Question13.Geometry.identityCandidate_of_rectangular",
+      "Question13.Geometry.identityExpansion",
+      "Question13.Relational.decides_of_templateHomEquivalence",
+      "Question13.Relational.diagonalTemplateRetract",
+      "Question13.Relational.question13_iff_withoutIdempotence",
+      "Question13.Geometry.TreeReduction.treeForAllDomains",
+      "Question13.Geometry.TreeReduction.Query.accepts_compile",
+      "Question13.Geometry.TreeReduction.Query.slot_bijective",
+      "Question13.Geometry.TreeReduction.uniformCover35",
+      "Question13.Geometry.TreeReduction.fullTreeRoot",
+      "Question13.Geometry.TreeReduction.Attachment.lifts",
+      "Question13.Geometry.TreeReduction.attachUniversalTrees",
+      "Question13.Geometry.TreeReduction.binaryAbsorbingHull",
+      "Question13.Geometry.TreeReduction.binarySolutionCriterion",
+      "Question13.Relational.idempotentDiagonalRetract",
+      "Question13.Relational.binaryToQuaternaryWNU",
+      "Question13.Relational.question13General_of_remainingCover41"
+    ],
+    "all_targets_have_exported_theorem_bodies": true,
+    "declarations": 33880,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_kernel": "Lean default kernel accepts the solution",
+    "independent_checker": "Checked 33880 declarations with no errors",
+    "export": "question13-cover-linked.ndjson.gz",
+    "gzip_bytes": 41749985,
+    "gzip_sha256": "900076f870a11a6a53ea7f8d652eea3a5dfe424e189b3fc7816f286c316f0789",
+    "export_bytes": 254282117,
+    "export_sha256": "9eb73ae1d5cb7c202e41e74df30f4087bba132a15912ef129fc666fad2cfdfa2",
+    "sources_sha256": {
+      "follow-up/question13-formal/WNUBridgeAnchor.lean": "b3c1a592977345186017bbcc0340e919da2cec8c872da64607f1128cef3e05ab",
+      "follow-up/question13-formal/StructuralSupports.lean": "df0e253dca832f1cd599d3ef06605f11804d86b108a04b41935c05b5ea076690",
+      "follow-up/question13-formal/StructuralSplit.lean": "53abf7c115bb51e7d3087810f0d88f21b905cc694284f266455c53d1a625c595",
+      "follow-up/question13-formal/GeometricCover.lean": "fd1ca8e36106959e5b117445597dcce433970267c02b78c4974a22d5aa6eddee",
+      "follow-up/question13-formal/CoverReductionLinked.lean": "02eeab583dd7c6752b0e9890286a2f5e94e5be9800b9c1924a4f6dfeb957d4e1",
+      "follow-up/question13-formal/CrucialWeakening.lean": "b271f46e8b885799e835a457bf5eeb0a6e14137f52476e63bed5002b7932ddce",
+      "follow-up/question13-formal/CrucialCoverLinked.lean": "dc6c5722b47fa7adbfe3a29f3bb9077944f3d225defb64a212cef06186013a0f",
+      "follow-up/question13-formal/AlgebraicBridges.lean": "7919f61894438dce41692d35b40b75f172c293df1ece8c19c59d144d18bfc67e",
+      "follow-up/question13-formal/RectangularBridge.lean": "4287f8071764b636a6cce3fda11a82aadeb7eabeff7f62119caff8a4c21cd751",
+      "follow-up/question13-formal/LinkedIncidences.lean": "bba6c04066e24b3df44933c533ba345de9f5651df419bd4d877f9a9864421a61",
+      "follow-up/question13-formal/ZhukCoverLinked.lean": "8dd25a5de6741a4f3cbfe0aaf787c35517a736744839fc10d0a2faa5f4e2f075",
+      "follow-up/question13-formal/CriticalForks.lean": "2e040c35c5336bcd97d27af62fa15aa5276800c697fdd47e0afa54f3e6d5d1ff",
+      "follow-up/question13-formal/IdentityExpansion.lean": "a4c17a4a0da7c39283c95ff5419a11d044ff10953c317614e79603a3189687d9",
+      "follow-up/question13-formal/CoverAudit.lean": "b1824064a50dde6d1f3f7dfcf585db0d2f1fe77b8cab9c72331b2915691a1423",
+      "follow-up/question13-formal/CoverAudit/BinaryReduction.lean": "67889b46b82fbe5d42aa2223e721e9ea4a2331b2705736b685c59c668413842e",
+      "follow-up/question13-formal/CoverAudit/TemplateRetraction.lean": "aeb23689ff348b4d3b73dc33e51d7f7ee7157e63bc95f0b69120a86ffc67a1f1",
+      "follow-up/question13-formal/CoverAudit/TreeAttachment.lean": "0513bfdb2df2566123b7d6d30cca88761eb1ca3d306426e032d98b52b13988a8",
+      "follow-up/question13-formal/CoverAudit/TreeInstance.lean": "444ce99c2fe552ac465716efc8c22ed68555ec418c3c082797ba13d3c5b75de8",
+      "follow-up/question13-formal/CoverAudit/TreeReduction.lean": "7d98821e28d405d3c705e19d5290f24e12d4d312f382cb645e580ae1bb6ea69d"
+    },
+    "inherited_source_hashes": "sources_sha256 at the document root",
+    "configuration_sha256": {
+      "cover-nanoda.json": "f9da71d00416fd127713ae6d8cd7002d54a62ff338418cf0de0741aab200d697"
+    },
+    "transcripts_sha256": {
+      "cover-nanoda.txt": "5b882cb4efe125a17efc93fb9442c4be00a51d2ced5c573556c8be8a70ab8d4b",
+      "cover-audit.txt": "140e6e9032e9b99dac7db9d110a398d475ca8240ed660ed5bc522488822b7d11",
+      "cover-kernel.txt": "43cd42b1fd5314c1f1f2d213b83e9f715d02c0bebcb924e67f19c3bb0e37d378"
+    },
+    "replay": [
+      "gzip -dc question13-cover-linked.ndjson.gz > question13-cover-linked.ndjson",
+      "leanchecker --from-export question13-cover-linked.ndjson",
+      "nanoda_bin cover-nanoda.json"
+    ],
+    "binary_reduction_scope": "If every unary restriction is nonempty and absorbs with the same compatible binary operation, its greatest one-consistent reduction is nonempty on every sort and absorbs with that operation. For a satisfiable instance, the restriction has a global solution exactly when every coordinate separately hits its restriction in some global solution.",
+    "replay_directory": "Run in the directory containing the export and cover-nanoda.json, using the recorded Lean 4.35.0 toolchain and nanoda_bin. The two kernels read the same decompressed export.",
+    "idempotent_outer_theorem": "Question13.Geometry.question13_of_remainingCover41",
+    "idempotent_outer_signature": "Question13.Geometry.question13_of_remainingCover41 : Question13.Geometry.RemainingCover41 → Question13.Relational.Question13Statement",
+    "normalization": "An idempotent power of the diagonal endomorphism supplies a retract at the same CSP width. Its normalized operation has arity four for a binary input and retains the original arity otherwise."
+  },
+  "absorption_certificate": {
+    "scope": "Solution preservation at a given linked, connected subsystem of critical rectangular incidences under a sortwise absorbing restriction. The proof constructs a common term, the central pair relaxation, a restricted split solution and a genuine restricted solution. The extra occurrence is unrestricted in both trials.",
+    "outer_consequence": "This certificate proves a branch used in the smaller-domain induction. It neither supplies a general expanded covering nor removes RemainingCover41 from the outer theorem.",
+    "unconditional_question13": false,
+    "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "imports": [
+      "CoverAudit.AbsorptionChecks"
+    ],
+    "targets": [
+      "Question13.Descent.AbsorbingTrace.meetsFork",
+      "Question13.Descent.AbsorbingTrace.splitAbsorbingLift",
+      "Question13.Descent.AbsorbingTrace.commonAbsorber",
+      "Question13.Descent.AbsorbingTrace.criticalAbsorbingLift",
+      "Question13.Descent.AbsorbingTrace.connectedAbsorbingLift"
+    ],
+    "all_targets_have_exported_theorem_bodies": true,
+    "declarations": 3727,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_kernel": "Lean default kernel accepts the solution",
+    "independent_checker": "Checked 3727 declarations with no errors",
+    "export": "question13-absorption.ndjson.gz",
+    "gzip_bytes": 2302645,
+    "gzip_sha256": "62a0541e6ffd2d3291eb706abd0fd20c7cd64ab1e1d1ce9b6c3f371b4313b449",
+    "export_bytes": 13691450,
+    "export_sha256": "d2e9e2e81c5bc07a935b83b6cccf8aecea89fccec938e2300d07f6e9b734decd",
+    "sources_sha256": {
+      "follow-up/question13-formal/CoverAudit/AbsorbingTrace.lean": "fe15d713124a9ee91ef41cf9c66da0853c622c1ebb99cf1d186aa3d520359ea3",
+      "follow-up/question13-formal/CoverAudit/SplitAbsorption.lean": "aceac7f50c97e49f3b5ec19feab51a15ce873808db12f25d63ea533aa1420354",
+      "follow-up/question13-formal/CoverAudit/CriticalAbsorption.lean": "0b047df381e18f9bde2a0907f63ed3704141b7fe73a01c75c1c5a54005a96ceb",
+      "follow-up/question13-formal/CoverAudit/AbsorptionChecks.lean": "739744af10bb601531b72c8a7e3e542eea38c0f3c4eb76745e474731c174f81b"
+    },
+    "prerequisite_sources": "The original sources_sha256 and the sources_sha256 under additional_cover_certificate.",
+    "configuration_sha256": {
+      "absorption-nanoda.json": "fc8bbefbbf3cf2080660ee94107294afc7eb80e9aada0cefd9b14cfd3a27dd7b"
+    },
+    "transcripts_sha256": {
+      "absorption-nanoda.txt": "aa81d18c9a3f6d0ab8c29947d362f1d1880a431632e6525ccbb55025795ecf93"
+    },
+    "replay": [
+      "gzip -dc question13-absorption.ndjson.gz > question13-absorption.ndjson",
+      "leanchecker --from-export question13-absorption.ndjson",
+      "nanoda_bin absorption-nanoda.json"
+    ]
   }
 }

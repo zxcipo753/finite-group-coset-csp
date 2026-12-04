@@ -1,0 +1,5 @@
+Lean 4.35.0
+leanchecker --from-export question13-cover-linked.ndjson
+Lean default kernel accepts the solution
+Exit status: 0
+SHA-256 (raw export): 9eb73ae1d5cb7c202e41e74df30f4087bba132a15912ef129fc666fad2cfdfa2

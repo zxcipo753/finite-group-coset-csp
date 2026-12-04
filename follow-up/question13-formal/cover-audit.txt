@@ -1,0 +1,47 @@
+Question13.Geometry.structuralReduction_of_fullDomainCover41 : Question13.Geometry.FullDomainCover41 →
+  Question13.Induction.WNUStructuralReduction
+Question13.Geometry.question13_of_fullDomainCover41 : Question13.Geometry.FullDomainCover41 →
+  Question13.Relational.Question13Statement
+Question13.Geometry.question13_of_remainingCover41 : Question13.Geometry.RemainingCover41 →
+  Question13.Relational.Question13Statement
+Question13.Relational.question13_withoutIdempotence_of_remainingCover41 : Question13.Geometry.RemainingCover41 →
+  Question13.Relational.Question13WithoutIdempotence
+'Question13.Descent.ProperTrace.largerCentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.crucialWeakening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.irreducibleCriticalFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ConnectedForks.properTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.identityCandidate_of_rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.identityExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.structuralReduction_of_fullDomainCover41' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.question13_of_fullDomainCover41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.question13_of_remainingCover41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.decides_of_templateHomEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.diagonalTemplateRetract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.question13_iff_withoutIdempotence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.question13_withoutIdempotence_of_remainingCover41' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.TreeReduction.treeForAllDomains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.Query.accepts_compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.Query.slot_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.uniformCover35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.fullTreeRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.Attachment.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.attachUniversalTrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.binaryAbsorbingHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.binarySolutionCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+question13General_of_remainingCover41 : Question13.Geometry.RemainingCover41 → Question13General
+def Question13.Relational.OneException : {s : ℕ} → {A : Type} → ((Fin s → A) → A) → Prop :=
+fun {s} {A} w =>
+  2 ≤ s ∧ ∀ (a b : A) (i j : Fin s), w (Function.update (fun x => a) i b) = w (Function.update (fun x => a) j b)
+def Question13.Relational.Question13General : Prop :=
+∀ (σ : Signature) (A : Type) [Finite A] (B : Structure σ A),
+  (∃ s w, OneException w ∧ PreservesTemplate B w) →
+    ∃ k,
+      ∀ (X : Type) [inst : Finite X] [inst_1 : DecidableEq X] (I : Structure σ X),
+        Question13.Coh.accepts (toInstance I B) k ↔ ∃ f, Hom I B f
+'Question13.Relational.idempotentDiagonalRetract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.binaryToQuaternaryWNU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.question13General_of_remainingCover41' depends on axioms: [propext, Classical.choice, Quot.sound]

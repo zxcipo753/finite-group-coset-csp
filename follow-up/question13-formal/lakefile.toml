@@ -13,3 +13,7 @@ srcDir = "../question13-transporters"
 [[lean_lib]]
 name = "Question13"
 roots = ["Audit", "BridgeTrace", "CentralCoordinates", "CentralEncoding", "CentralLifting", "CentralLinked", "CentralMinor", "CentralRetraction", "CentralStep", "CommonTerms", "CoverIncidences", "DefectBridge", "GroupInterface", "LocalConsistency", "MinimumImage", "NoncentralCover", "Normalization", "OuterInduction", "Pinning", "PrimitiveRows", "ProjectedSubsystem", "Question13Linked", "QuotientSupport", "ReduciblePaths", "RelationalCore", "RelationalQuestion", "Result", "RetainedWNU", "SignedTables", "SmallerCatalogues", "SpecialWNU", "Splitting", "StableOperations", "StructuralBoundary", "SubdirectQuotients", "TermCondition", "TerminalQuotient"]
+
+[[lean_lib]]
+name = "CoverDevelopment"
+roots = ["WNUBridgeAnchor", "StructuralSupports", "StructuralSplit", "GeometricCover", "CoverReductionLinked", "CrucialWeakening", "CrucialCoverLinked", "AlgebraicBridges", "RectangularBridge", "LinkedIncidences", "ZhukCoverLinked", "CriticalForks", "IdentityExpansion", "CoverAudit"]
