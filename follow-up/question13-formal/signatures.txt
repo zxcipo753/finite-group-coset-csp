@@ -1,0 +1,38 @@
+CosetCSP.AllGroups.decides (n r : ℕ) (hr : 1 ≤ r) :
+  ∃ k,
+    r ≤ k ∧
+      ∀ (J : CosetCSP.Instance),
+        J.IsCoset → (∀ (x : J.X), Nat.card (J.K x) ≤ n) → J.Arity r → (J.Accepts k ↔ J.Sol.Nonempty)
+Question13.centralLifting_linked {X : Type} {A : X → Type} [Finite X] [∀ (x : X), Finite (A x)] [DecidableEq X]
+  (P : Question13.Coh.Instance X A) (alg : (x : X) → Question13.Central.Algebra (A x))
+  (hc : Question13.Central.Encoding.Compatible P alg) {n r kQ : ℕ} (hr : 1 ≤ r) (hn : ∀ (x : X), Nat.card (A x) ≤ n)
+  (arity : P.Arity r)
+  (quotientSolver :
+    ∀ (T : Finset X),
+      T.card ≤ r →
+        ∀ (u : Question13.Coh.Local (Question13.Central.Encoding.QuotDom alg) T),
+          Question13.Coh.accepts ((Question13.Central.Encoding.quotient P alg).pin T u) kQ →
+            ((Question13.Central.Encoding.quotient P alg).pin T u).Sol.Nonempty) :
+  Question13.Coh.accepts P (max (kQ + r) (Question13.finiteGroupWidth n.factorial r hr)) ↔ P.Sol.Nonempty
+def Question13.Induction.WNUStructuralReduction : Prop :=
+∀ (n s r : ℕ),
+  3 ≤ s →
+    ∃ t a,
+      1 ≤ a ∧
+        ∀ (q c : ℕ),
+          ∃ k,
+            ∀ (I : Question13.Induction.Obstruction (n + 1) s r k),
+              (∀ (x : I.X), Question13.Special.IsSpecial (I.w x)) →
+                Nonempty (Question13.Induction.Obstruction n t a q) ∨
+                  Nonempty (Question13.Induction.CentralResidual (n + 1) t a c)
+def Question13.Relational.Question13Statement : Prop :=
+∀ (σ : Question13.Relational.Signature) (A : Type) [Finite A] (B : Question13.Relational.Structure σ A),
+  (∃ s w, Question13.Relational.WNU w ∧ Question13.Relational.PreservesTemplate B w) →
+    ∃ k,
+      ∀ (X : Type) [inst : Finite X] [inst_1 : DecidableEq X] (I : Question13.Relational.Structure σ X),
+        Question13.Coh.accepts (Question13.Relational.toInstance I B) k ↔ ∃ f, Question13.Relational.Hom I B f
+Question13.Induction.question13_of_cover_reduction (reduce : Question13.Induction.WNUStructuralReduction) :
+  Question13.Relational.Question13Statement
+Question13.Descent.DefectTable.central {A : Type} {s : ℕ} {w : (Fin s → A) → A} {δ : Question13.Descent.Congruence w}
+  (L : Question13.Descent.DefectTable w δ) (ν : Question13.Descent.Congruence w)
+  (sub : ∀ {a b : A}, ν.toSetoid a b → L.support a b) : Question13.Descent.CentralMod w ν.toSetoid δ.toSetoid

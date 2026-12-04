@@ -1,0 +1,15 @@
+name = "question13"
+version = "1.1.0"
+defaultTargets = ["Question13"]
+
+[[require]]
+name = "CosetAll"
+path = "../../formal"
+
+[[lean_lib]]
+name = "CentralTransporters"
+srcDir = "../question13-transporters"
+
+[[lean_lib]]
+name = "Question13"
+roots = ["Audit", "BridgeTrace", "CentralCoordinates", "CentralEncoding", "CentralLifting", "CentralLinked", "CentralMinor", "CentralRetraction", "CentralStep", "CommonTerms", "CoverIncidences", "DefectBridge", "GroupInterface", "LocalConsistency", "MinimumImage", "NoncentralCover", "Normalization", "OuterInduction", "Pinning", "PrimitiveRows", "ProjectedSubsystem", "Question13Linked", "QuotientSupport", "ReduciblePaths", "RelationalCore", "RelationalQuestion", "Result", "RetainedWNU", "SignedTables", "SmallerCatalogues", "SpecialWNU", "Splitting", "StableOperations", "StructuralBoundary", "SubdirectQuotients", "TermCondition", "TerminalQuotient"]

@@ -6,7 +6,7 @@ The subsequent preprint [Permutation transporters and bounded cohomological widt
 
 The group and nilpotent local-moment results and the reduction to Mal'tsev templates are available in a [separate two-manuscript deposit](local-moments/) with its [version DOI](https://doi.org/10.5281/zenodo.24788160).
 
-The main theorem gives a constant cohomological width for every finite template with a conservative weak near-unanimity polymorphism. Arbitrary unary lists are permitted. The terminal lemma proves completeness directly for conservative Mal'tsev templates using pinned witnesses and the primitive positive construction of Bodirsky and Moorhead. Two further theorems establish a quotient-separation criterion and additive extensions of a cyclic three-colour tournament. Ó Conghaile's Question 13 remains open for general finite tractable templates. [Original question](https://arxiv.org/abs/2206.15253) · [Sapling construction, Theorem 87](https://arxiv.org/abs/2505.11395v2)
+The main theorem gives a constant cohomological width for every finite template with a conservative weak near-unanimity polymorphism. Arbitrary unary lists are permitted. The terminal lemma proves completeness directly for conservative Mal'tsev templates using pinned witnesses and the primitive positive construction of Bodirsky and Moorhead. Two further theorems establish a quotient-separation criterion and additive extensions of a cyclic three-colour tournament. The later [transporter preprint](question13-transporters/) treats general finite WNU templates and specifies the scope of its Lean verification. [Original question](https://arxiv.org/abs/2206.15253) · [Sapling construction, Theorem 87](https://arxiv.org/abs/2505.11395v2)
 
 ## Manuscript and supporting files
 

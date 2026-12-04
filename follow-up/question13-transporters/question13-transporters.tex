@@ -1,204 +1,430 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
-\usepackage[margin=0.97in]{geometry}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{array,booktabs}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!48!black]{hyperref}
-\hypersetup{pdftitle={Permutation transporters and bounded cohomological width},pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={constraint satisfaction, cohomological consistency, Mal'tsev polymorphism, central congruence, transporter}}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\definecolor{inkblue}{RGB}{24,68,94}
+\definecolor{softbg}{RGB}{245,248,251}
+\usepackage[colorlinks=true,linkcolor=blue!42!black,citecolor=blue!42!black,urlcolor=blue!48!black]{hyperref}
+\hypersetup{
+  pdftitle={Permutation transporters and bounded cohomological width},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfkeywords={constraint satisfaction, cohomological consistency, weak near-unanimity polymorphism, Mal'tsev polymorphism, central congruence, permutation transporters}
+}
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{prop}[theorem]{Proposition}
-\newtheorem{cor}[theorem]{Corollary}
-\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+
 \newcommand{\Coh}{\mathsf{Coh}}
 \newcommand{\Sol}{\operatorname{Sol}}
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\Stab}{\operatorname{Stab}}
 \newcommand{\pr}{\operatorname{pr}}
-\newcommand{\Z}{\mathbb Z}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\doiref}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
 \setlength{\emergencystretch}{2em}
-\title{\bfseries Permutation transporters and bounded cohomological width}
-\author{Peiwei Wu \qquad Qian Peng\\[3pt]
-\small The University of Melbourne\\
-\small Correspondence: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}}
-\date{4 December 2026 \quad {\small\href{https://doi.org/10.5281/zenodo.24788910}{doi:10.5281/zenodo.24788910}}}
+\allowdisplaybreaks
+
+\title{\bfseries Permutation transporters and\\bounded cohomological width}
+\author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}.}\\[4pt]
+\small The University of Melbourne}
+\date{Version 1.1.0, 4 December 2026}
+
 \begin{document}
 \maketitle
+
 \begin{abstract}
-We give an affirmative answer to \'{O}~Conghaile's Question~13, using the finite-group coset decision theorem and the previously established noncentral descent. For a central congruence of a finite Mal'tsev algebra, we show that bounded cohomological width of the quotient with constants implies bounded cohomological width upstairs. A word of minimum image size in the translations of the quotient solution set makes suitable coordinate maps permutations. In the central fibres, evaluating this word at one reference solution cancels the constraint-dependent constants. Each primitive constraint then gives a single coset of a setwise stabilizer, and each surviving local assignment carries its pinned integer witness to that coset instance. Evaluating a global transporter at the common reference point gives a solution upstairs. The bound depends only on the quotient width, the domain sizes and the primitive arity.
+We prove that cohomological consistency of bounded width lifts across a central congruence of a finite Mal'tsev algebra, provided the pinned quotient instances have bounded cohomological width. A word of minimum image size turns translations of the quotient solution set into coordinate permutations. A common reference point cancels the constants in the fibre equations of all primitive constraints. Each surviving partial assignment and its integer witness then pass to a finite-group coset instance at the same width, and a solution of that instance decodes to a simultaneous lift. Combined with noncentral descent, the lifting theorem gives an affirmative answer to \'O~Conghaile's Question~13 for finite templates admitting a weak near-unanimity polymorphism. A single Lean~4 certificate includes the central lifting theorem and the finite-group decision proof. The formal derivation of the general WNU conclusion takes the structural reduction as an explicit hypothesis.
 \end{abstract}
+
 \smallskip
-\noindent\textbf{Keywords}\quad Constraint satisfaction, cohomological consistency, Mal'tsev polymorphism, central congruence, permutation groups.\\
-\textbf{MSC 2020}\quad 68Q25, 08A30, 20B05.
+\noindent\textbf{Keywords.}\quad Constraint satisfaction, cohomological consistency, weak near-unanimity polymorphism, Mal'tsev polymorphism, central congruence, permutation groups.\\
+\textbf{MSC 2020.}\quad 68Q25, 08A30, 20B05.
 
 \section{Introduction}
-In \'{O}~Conghaile's cohomological consistency algorithm, every surviving assignment on at most \(k\) variables has its own compatible integer extension. His Question~13 asks whether this strengthened consistency decides every fixed finite template admitting a weak near-unanimity (WNU) polymorphism \cite{oc}. The question concerns the given algorithm. The polynomial-time decision algorithms for Mal'tsev constraints and for the finite-domain CSP dichotomy do not themselves provide a width for this test \cite{bd,zhuk}. Examples separating several other integer relaxations make the individual witnesses significant \cite{lp}.
 
-In a central extension one can first solve the quotient, but different quotient solutions may impose different equations in the fibres. Our earlier reduction brings the universal question to this situation with a genuine Mal'tsev operation \cite[companion, Sections~3, 4 and~7]{reduction}. One sufficient condition is that bounded local tables on true quotient projections admit a single global measure with all specified marginals. The condition holds for group cosets and for nilpotent Mal'tsev quotients \cite[main manuscript, Theorem~1.2]{reduction}. Here we construct a common lift directly for every finite Mal'tsev quotient occurring in the induction.
+In \'O~Conghaile's cohomological $k$-consistency algorithm $\Coh_k$ \cite{oc}, a partial assignment on at most~$k$ variables survives only if it extends to a compatible system of signed integer tables across all contexts of size at most~$k$; crucially, different surviving local assignments may rely on different integer witnesses. \'O~Conghaile's Question~13 asks whether this strengthened local consistency test uniformly decides every tractable finite-domain constraint satisfaction problem (CSP): that is, whether every fixed finite relational template~$B$ admitting a weak near-unanimity (WNU) polymorphism has a constant width $k(B)$ at which $\Coh_{k(B)}$ accepts a finite input structure~$A$ if and only if $A$ admits a homomorphism to~$B$ \cite[Question~13]{oc}.
+
+Although polynomial-time decision algorithms are known for Mal'tsev constraints \cite{bd} and for all finite WNU templates by the finite-domain CSP dichotomy \cite{bulatov,zhuk}, those algorithms do not directly yield a completeness width for $\Coh_k$. Prior work on $\Coh_k$ established decisive progress on structured subclasses and lower-bound separations: Lichter and Pago \cite{lp} exhibited a finite Mal'tsev template on which several prominent affine integer relaxations fail at every bounded width while $\Coh_k$ succeeds; Goel \cite{goel} developed a group-lifting framework establishing bounded cohomological width for coset CSPs over all finite solvable groups as well as sporadic, exceptional Lie-type, and restricted-degree alternating and classical simple groups; and Gkantzounis \cite{gk,gk14} established bounded cohomological width for finite nilpotent Mal'tsev templates via affine hierarchies while answering \'O~Conghaile's companion Question~14 on graph isomorphism in the negative.
+
+General non-nilpotent Mal'tsev and WNU templates lie outside all of these methods: they need not carry any group heap or nilpotent structure, and their natural translations need not even be bijective. In a companion work \cite[companion, Sections~3, 4 and~7]{reduction}, we reduced the universal Question~13 inductively to lifting a quotient solution across a central congruence of a finite Mal'tsev algebra whose quotient sorts are strictly smaller. In that setting, different quotient solutions may impose incompatible linear equations in the central fibres. A miniature illustration already captures the difficulty: on a triangle, constrain a shared quotient bit $u \in \F_2$ to be equal at all three vertices and impose the fibre equations $z_1 + z_2 = u$, $z_2 + z_3 = 0$, and $z_3 + z_1 = 0$ over~$\F_2$. Both quotient labels occur beneath every edge, yet only $u = 0$ lifts globally. One sufficient mechanism for simultaneous lifting is a \emph{local-to-global moment property} on the quotient, which holds for arbitrary finite-group cosets and for finite nilpotent Mal'tsev quotients \cite[main manuscript, Theorem~1.2]{reduction}, but remains open for general finite Mal'tsev quotients.
+
+In this paper we overcome this general algebraic barrier directly, bypassing the moment property altogether and resolving Question~13 in full generality.
 
 \begin{theorem}\label{th:main}
-For every finite relational template \(B\) of finite signature admitting a WNU polymorphism there is an integer \(k(B)\) such that, for every finite input \(A\), the algorithm \(\Coh_{k(B)}\) accepts \((A,B)\) if and only if \(A\) has a homomorphism to \(B\).
+For every finite relational template~$B$ of finite signature admitting a WNU polymorphism, there exists an integer $k(B) \ge 1$ such that, for every finite input structure~$A$ of the same signature, the algorithm $\Coh_{k(B)}$ accepts $(A, B)$ if and only if $A$ has a homomorphism to~$B$.
 \end{theorem}
 
-Here is the selection problem in miniature. On a triangle let a quotient bit \(u\) be equal at all three vertices. Put fibre equations \(z_1+z_2=u\), \(z_2+z_3=0\) and \(z_3+z_1=0\) over \(\mathbb F_2\). Both labels occur beneath every edge, but only \(u=0\) lifts. For general Mal'tsev quotients, the most natural ways of moving the labels can themselves be noninvertible. Our construction first finds a set on which the required maps are permutations. Each local fibre assignment then specifies how to send one set to another. A simultaneous choice of these permutations is a finite-group coset problem, for which a cohomological width is known \cite[Theorem~1]{groups}. The same reference point in every occurrence of a variable makes this a simultaneous lifting argument.
+Combined with the finite-domain CSP dichotomy \cite{bulatov,zhuk}, Theorem~\ref{th:main} shows that a single uniform bounded-width cohomological consistency algorithm decides every tractable finite-domain CSP, standing in sharp contrast to the negative resolution of Question~14 for graph isomorphism \cite{gk14}.
 
-\section{The decision statement for a central layer}\label{sec:stable}
-Work with finitely many finite sorts \(A_x\) in a common signature with a common Mal'tsev term \(m\), so \(m(u,v,v)=u\) and \(m(v,v,u)=u\). We use the reduct with this designated operation. On sort \(x\) choose a central congruence \(\eta_x\), meaning \(C(1,\eta_x;0)\). Thus in a term matrix with columns differing by \(\eta_x\), equality of the entries in one row implies equality in the other. Equality itself is allowed. Write \(Q_x=A_x/\eta_x\). A constraint occurrence \(C\) has a scope, also denoted by \(C\), and a compatible relation \(R_C\subseteq\prod_{x\in C} A_x\). Repeated variables in an atom are identified first. We check nullary atoms separately, adjoin the whole unary domain at each variable, and take \(r\ge1\) bounding all scopes. An instance with no variables is then immediate.
+\paragraph{Proof architecture.}
+The heart of the paper is a direct central lifting theorem (Theorem~\ref{th:lift}) for any finite Mal'tsev algebra equipped with a central congruence~$\eta_x$ on each sort. Unlike group heaps, the natural Mal'tsev translations $u \mapsto m(u, a, b)$ on the quotient solution set~$\Omega$ need not be bijective (for example, on a discriminator algebra). To manufacture invertible maps, we pick a word~$e$ in these translations whose image $E = e(\Omega)$ has \emph{minimum cardinality}. By minimality, for every $q \in \Omega$ and $j = e(v)$ ($v \in E$), the sandwiched map $u \mapsto e(m(u, j, q))$ acts as a bijection of~$E$ onto itself, and hence projects to a permutation $g_{x, q_x}$ on each coordinate projection $D_x = \pr_x E$ (Lemma~\ref{lem:min}).
 
-Let \(K(N,r)\ge r\) be a width deciding coset instances of arity at most \(r\) on variable groups of order at most \(N\) \cite[Theorem~1]{groups}. Group cosets here are left cosets of arbitrary subgroups of the indicated product of variable groups.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=stealth,
+  box/.style={draw=inkblue!70, fill=softbg, rounded corners=2.5pt, align=center,
+              font=\small, inner xsep=7pt, inner ysep=5.5pt, line width=0.65pt, minimum width=4.6cm},
+  arr/.style={->, draw=inkblue!80, line width=0.75pt},
+  lbl/.style={font=\small, text=black!85, align=center}
+]
+  \node[box] (up) at (0, 2.7) {$\Coh_k$ stable family\\upstairs on $A_x = Q_x \times V_x$};
+  \node[box] (core) at (9.8, 2.7) {True projections $\Omega_C$\\and min-rank core $E = e(\Omega)$};
+  \node[box] (coset) at (9.8, 0) {Transporter cosets $\mathcal{T}_C$\\in $\prod_{x\in C}\Sym(D_x \times V_x)$};
+  \node[box] (sol) at (0, 0) {Global solution upstairs\\$a_x = G_x(v_x, 0) \in A_x$};
+
+  \draw[arr] (up.east) -- node[lbl, above=3pt]{Lemmas~\ref{lem:support} \& \ref{lem:min}} (core.west);
+  \draw[arr] (core.south) -- node[lbl, left=5pt]{Lemma~\ref{lem:anchor} \& Prop.~\ref{prop:encoding}\\(width-$k$ pushforward)} (coset.north);
+  \draw[arr] (coset.west) -- node[lbl, below=4pt]{\cite[Thm.~1]{groups} ($|\Sym(Y_x)| \le n!$)\\evaluate $G$ at $\xi = ((v_x,0))_x$} (sol.east);
+\end{tikzpicture}
+\caption{Soundness architecture of Theorem~\ref{th:lift}. Non-constructive objects ($\Omega$, $e$, $v$, $\mathcal{T}_C$) enter only the proof of completeness; $\Coh_k$ itself runs solely on the input instance.}
+\label{fig:architecture}
+\end{figure}
+
+In the central fibre coordinates $A_x = Q_x \times V_x$, evaluating~$e$ at the single reference solution $v \in E$ cancels all constraint-dependent constants identically across every primitive scope~$C$, even when $e$ is not idempotent and $j = e(v) \neq v$ (Lemma~\ref{lem:anchor}). Combining the label permutation $g_{x, q_x}$ with the resulting unary fibre shift converts every surviving unary value $y_x = (q_x, z_x)$ into a single permutation $F_{x, y_x} \in \Sym(D_x \times V_x)$ that transports a normalized source set $L_C$ onto a target subset $H_C \subseteq R_C$ (Proposition~\ref{prop:encoding}). The set of all such transporters forms a single left coset $\mathcal{T}_C$ of the setwise stabilizer $\Stab(L_C)$ inside $\prod_{x\in C} \Sym(D_x \times V_x)$. Crucially, because $|D_x \times V_x| \le |A_x| \le n$, every variable group has order at most $n!$, completely independent of the instance size and of~$|\Omega|$. Pushing the stable family forward at the same width and invoking our finite-group coset decision theorem \cite[Theorem~1]{groups} produces a global transporter tuple $G = (G_x)_x$. Since every $L_C$ contains the restriction of the \emph{same} reference point $\xi = ((v_x, 0))_x$, evaluating $G$ at~$\xi$ yields a genuine global solution upstairs (Figure~\ref{fig:architecture}).
+
+Notice why the unrestricted finite-group coset theorem \cite[Theorem~1]{groups} is indispensable as the final black-box decision oracle here: as the template domain size~$n$ grows, the ambient symmetric groups $\Sym(D_x \times V_x)$ become non-solvable as soon as $|D_x \times V_x| \ge 5$ and surpass every fixed alternating-degree or Lie-rank bound (such as $A_{75}$ or bounded-dimension classical groups in \cite{goel}). The central lifting mechanism itself---minimum-rank translation words, single-reference-point constant cancellation without idempotence, and width-preserving stabilizer-transporter encoding---is an independent algebraic construction tailored to arbitrary finite Mal'tsev algebras. Section~\ref{sec:induct} connects Theorem~\ref{th:lift} cleanly to the outer sort-size induction of \cite{reduction} (including the passage from an arbitrary WNU template to an idempotent WNU on its core), completing the proof of Theorem~\ref{th:main}. Section~\ref{sec:checks} documents finite enumerations, the Lean~4 formal verification of the algebraic and pushforward core, and remaining open questions.
+
+\section{Cohomological consistency and central lifting}\label{sec:stable}
+
+We formulate the central lifting theorem in the many-sorted setting required by the outer induction. Fix a finite catalogue of finite sorts in a common signature carrying a designated ternary Mal'tsev operation~$m$, satisfying the identities $m(u, v, v) = u$ and $m(v, v, u) = u$ on every sort. We work throughout in the single-operation reduct $(A; m)$. On each sort~$A$ fix a central congruence $\eta_A \in \operatorname{Con}(A; m)$, meaning that the term condition $C(1, \eta_A; 0)$ holds: for every term $t(u, \bar{w})$ of $(A; m)$, every $a, b \in A$, and all tuples $\bar{c} \equiv_{\eta_A} \bar{d}$,
+\[
+  t(a, \bar{c}) = t(a, \bar{d}) \quad\Longrightarrow\quad t(b, \bar{c}) = t(b, \bar{d}).
+\]
+The equality congruence $\eta_A = 0$ is permitted.
+
+A finite many-sorted CSP instance~$I$ has a finite variable set~$X$, assigns a catalogue sort $(A_x; m_x)$ (with central congruence~$\eta_x$, quotient $Q_x = A_x / \eta_x$, and canonical projection $\pi_x \colon A_x \to Q_x$, suppressing subscripts when clear) to each $x \in X$, and specifies a finite indexed list of primitive constraint occurrences. Each occurrence~$C$ specifies a scope (also denoted by~$C \subseteq X$) and a compatible relation $R_C \subseteq \prod_{x\in C} A_x$, meaning that~$R_C$ is a subalgebra of $\prod_{x\in C}(A_x; m_x)$. Repeated variables inside an input atom are identified beforehand by diagonal restriction (which preserves compatibility and cannot increase arity); nullary constraints are checked directly and removed, and if $X = \varnothing$ the instance is immediate. We adjoin the full unary sort $R_{\{x\}} = A_x$ as a constraint at every $x \in X$ so that every variable belongs to at least one primitive scope, and let $r \ge 1$ bound all scope sizes $|C|$.
+
+\begin{definition}[Stable family and acceptance]\label{def:stable}
+Let $I$ be a finite CSP instance on variable set~$X$ and let $k \ge 1$. A \emph{stable family of width~$k$} assigns to every context $U \subseteq X$ with $|U| \le k$ a nonempty set $S(U) \subseteq \prod_{x\in U} A_x$ of partial assignments satisfying every primitive constraint whose scope lies in~$U$, such that:
+\begin{enumerate}
+  \item \emph{(Surjective restrictions)} For all $V \subseteq U \subseteq X$ with $|U| \le k$, the restriction map $S(U) \to S(V)$, $s \mapsto s|_V$, is well-defined and surjective.
+  \item \emph{(Pinned integer witnesses)} For every context $T \subseteq X$ with $|T| \le k$ and every $s \in S(T)$, there exists a system of integer tables $\lambda_U \colon S(U) \to \Z$ (for all $|U| \le k$) that is compatible under marginalization---meaning $\lambda_V(v) = \sum_{u \in S(U),\, u|_V = v} \lambda_U(u)$ whenever $V \subseteq U$---and satisfies $\lambda_T = \delta_s$ (the Kronecker delta at~$s$).
+\end{enumerate}
+Compatibility down to $V = \varnothing$ (where $S(\varnothing)$ consists of the unique empty assignment) forces every table $\lambda_U$ to have total mass $\sum_{u\in S(U)} \lambda_U(u) = 1$. The algorithm $\Coh_k$ \emph{accepts}~$I$ if and only if $I$ admits a stable family of width~$k$; this is the greatest-fixed-point characterization of \'O~Conghaile's free-abelian-presheaf test \cite[Definition~4 and Section~4.2]{oc} (see \cite[Section~2]{groups} for the explicit equivalence).
+\end{definition}
+
+Restricting a stable family of width~$k$ to contexts of size at most $k' \le k$ yields a stable family of width~$k'$. Any global solution $a \in \prod_{x\in X} A_x$ of~$I$ produces a stable family of every width~$k$ by taking $S(U) = \{a|_U\}$ and Dirac point-mass tables $\lambda_U = \delta_{a|_U}$.
+
+For integers $N \ge 1$ and $r \ge 1$, let $K(N, r) \ge r$ denote a completeness width of $\Coh$ for all finite-group coset CSP instances of primitive arity at most~$r$ in which every variable group has order at most~$N$, as guaranteed by \cite[Theorem~1]{groups}. Here a coset constraint on scope~$C$ is a left coset of an arbitrary subgroup of $\prod_{x\in C} G_x$.
 
 \begin{theorem}[Central lifting]\label{th:lift}
-Suppose \(k_Q\ge r\) decides the quotient catalogue of all compatible relations through arity \(r\), with singleton pins, and \(|A_x|\le n\). Then
+Fix $n, r \ge 1$ and a finite catalogue of finite sorts $(A; m)$ of size at most~$n$ sharing a Mal'tsev operation symbol~$m$, each equipped with a central congruence~$\eta_A$. Suppose that $k_Q \ge r$ is a completeness width of $\Coh$ for the corresponding quotient catalogue $\{A/\eta_A\}$ equipped with all compatible relations of arity at most~$r$, including all singleton unary pins. Then
 \[
-             k=\max\{\,k_Q+r,\ K(n!,r)\,\}
+  k = \max\{\, k_Q + r,\; K(n!, r) \,\}
 \]
-decides all the indicated central extensions. The finite catalogue may contain different algebras and different central congruences.
+is a completeness width of $\Coh$ for all compatible instances of primitive arity at most~$r$ over the upstairs catalogue (writing $(A_x; m_x)$, $\eta_x$, and $Q_x = A_x/\eta_x$ for the sort assigned to variable $x \in X$).
 \end{theorem}
 
-We recall precisely what can be transferred between instances. At width \(k\) a stable family assigns to every \(U\subseteq X\) of size at most \(k\) a nonempty set \(S(U)\) of legal sections. Its restrictions to smaller contexts are well-defined and onto. For every \(s\in S(T)\) there are integer tables \(\lambda_U\) on \(S(U)\), compatible under marginalization, with \(\lambda_T=\delta_s\). These tables have mass one. Existence of a stable family is the fixed-point characterization of acceptance \cite{oc}. Restricting an accepted family to a smaller width preserves these conditions. A solution supplies Dirac witnesses.
+The same conclusion holds for any particular instance if the quotient test is complete on its projected constraints with at most $r$ variables pinned to specified values. The proof invokes the quotient hypothesis only on those instances. This form lets us use a surviving WNU polymorphism in the final induction.
 
-\begin{lemma}\label{lem:support}
-Suppose the instance upstairs has such a family at width \(k\ge k_Q+r\). Let \(\Omega\) be the solutions of the instance with primitive relations \(\pi R_C\) on \(Q_x\). Then \(\Omega\ne\varnothing\), and every section of \(S(C)\) projects into the true projection \(\Omega_C=\pr_C\Omega\). The same holds on singletons. If coordinate maps from \(S(\{x\})\) to new domains send the restriction of each surviving section on a primitive scope to a legal tuple of a new instance on those scopes, their images form a stable family at the original width.
+We first record the two elementary witness-transport properties needed for Theorem~\ref{th:lift}: slicing a stable family onto a local assignment to obtain true quotient projections, and pushing a stable family forward along coordinate maps.
+
+\begin{lemma}[True-projection support and coordinatewise pushforward]\label{lem:support}
+Let $I$ be an instance over the catalogue of Theorem~\ref{th:lift} admitting a stable family~$S$ of width $k \ge k_Q + r$, and let $\Omega$ be the set of global solutions of the projected quotient instance with primitive relations $\pi R_C$ on~$Q_x$.
+\begin{enumerate}
+  \item $\Omega \neq \varnothing$, and for every context~$T$ of size at most~$r$ (in particular every primitive scope~$C$ and every singleton $\{x\}$), every section $s \in S(T)$ satisfies $\pi s \in \Omega_T := \pr_T \Omega$.
+  \item Suppose that for each $x \in X$ we are given a map $\varphi_x \colon S(\{x\}) \to \widetilde{A}_x$ into a new domain such that for every primitive scope~$C$ and every $s \in S(C)$, the tuple $(\varphi_x(s(x)))_{x\in C}$ belongs to a constraint relation $\widetilde{R}_C \subseteq \prod_{x\in C} \widetilde{A}_x$. Then the pointwise images $\widetilde{S}(U) = \{\varphi_U(s) : s \in S(U)\}$ ($|U| \le k$) form a stable family of width~$k$ for the target instance $(\widetilde{A}_x, \widetilde{R}_C)$.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-For \(s\in S(T)\), \(|T|\le r\), keep extensions of \(s\) on \(T\cup U\) and restrict them to \(U\), where \(|U|\le k-|T|\). Restrictions remain onto by extending the enlarged sections. For a pin \(t\) of the new family, choose the corresponding joint section on \(T\cup\operatorname{dom}(t)\) and its pinned witnesses. In each table on \(T\cup U\) retain the summands with restriction \(s\) on \(T\), then marginalize to \(U\). This commutes with restriction. The joint pin gives mass one on the event and the point mass at \(t\). Project these sections and tables to the quotient with \(T\) pinned to \(\pi s\). Its solver gives one quotient solution through this pin. The empty pin gives nonemptiness. Different pins can use different quotient solutions.
-
-For the final assertion take the pointwise images of the sections. For an image pin choose a preimage pin and push its entire system of tables through the coordinate maps by summation over inverse images. All restrictions commute with this pushforward and the pinned table stays a point mass.
-\end{proof}
-
-\section{Fibre equations and translations}\label{sec:rows}
-Choose an origin in each block of each \(\eta_x\). There is a finite abelian group \(V_x\) such that the sort is written as all \((a,z)\in Q_x\times V_x\), and its Mal'tsev operation has the form
-\begin{equation}\label{eq:chart}
- m_x((a,z),(b,t),(c,w))=
- (m_x(a,b,c),\,z-t+w+\tau_x(a,b,c)).
-\end{equation}
-We use \(m_x\) for the induced operation on labels as well. For this standard central coordinate description, take Willard's difference algebra \(A_x(\eta_x)/\Delta_{\eta_x,1}\) \cite[Corollary~4.8 and Lemma~5.2]{willard}. Its diagonal is one point, and the induced abelian congruence is total since its quotient is \(A_x/1\). Its pointed abelian heap gives \(V_x\). The map \(z(t)=[(t,o)]\) at a block origin \(o\) is a group isomorphism by Lemma~5.2(2) there, since a Mal'tsev term is a difference term. Pairwise differences are \(z(t)-z(u)\) in the same block. Apply \(m_x\) to the three pairs of inputs and origins in the difference algebra. The induced operation is the abelian heap, and the coordinate of the output on the three origins supplies \(\tau_x\). This gives \eqref{eq:chart}, also for the equality congruence with \(V_x=0\).
-
-For a primitive scope write \(V_C=\prod_{x\in C}V_x\). Above any \(a\in\pi R_C\), the allowed vectors form a nonempty affine coset in \(V_C\), since the ternary operation on a fixed fibre is the heap. Its direction \(U_C\) is independent of \(a\). Indeed for \(a,b\in\pi R_C\) fix lifts at \(a,b\) and vary a third lift at \(b\) by one fibre difference. Applying \(m\) gives a pair over \(a=m(a,b,b)\) with exactly that difference by \eqref{eq:chart}. The reverse inclusion follows by interchanging \(a,b\). Thus there are a group \(W_C=V_C/U_C\), its quotient map \(p_C\), and a function \(b_C:\pi R_C\to W_C\) such that
-\begin{equation}\label{eq:row}
-       (a,z)\in R_C \quad\Longleftrightarrow\quad
-       a\in\pi R_C\ \text{ and }\ p_C z=b_C(a).
-\end{equation}
-Different occurrences on the same scope have their own rows. Applying \(m\) to arbitrary lifts of three labels in \(\pi R_C\) gives
-\begin{equation}\label{eq:law}
- b_C(m(u,a,b))= b_C(u)-b_C(a)+b_C(b)+p_C\tau_C(u,a,b),
-\end{equation}
-where \(\tau_C\) collects the coordinate twists. In particular this identity holds on the true projections \(\Omega_C\), which are closed under \(m\).
-
-For \(a,b\in\Omega\) let \(T_{a,b}(u)=m(u,a,b)\) coordinatewise. Each \(T_{a,b}\) maps \(\Omega\) into \(\Omega\). Take a word \(e\) in these translations, allowing the empty word. It acts coordinatewise, with maps \(e_x\) on unary projections. The following calculation distinguishes a genuine quotient solution from a lift of that solution.
-
-\begin{lemma}[Cancellation at a reference solution]\label{lem:anchor}
-For every such word there are unary functions \(t_x\) and constants \(c_C\in W_C\) with
-\begin{equation}\label{eq:word}
- b_C(eu)=b_C(u)+c_C+p_C t_C(u)\qquad (u\in\Omega_C),
- \quad t_C(u)=(t_x(u_x))_{x\in C}.
-\end{equation}
-Choose any \(v\in\Omega\) and set \(j=e(v)\). For a label \(q_x\) and a running label \(u_x\) put
+For~(1), fix any context~$T$ with $|T| \le r$ and any section $s \in S(T)$. For each $U \subseteq X$ with $|U| \le k - |T|$, define the sliced family
 \[
- d_x=m_x(u_x,j_x,q_x),\qquad
- h_{x,q_x}(u_x)=\tau_x(u_x,j_x,q_x)+t_x(d_x)-t_x(v_x).
+  S_s(U) = \{\, u|_U : u \in S(T \cup U),\; u|_T = s \,\}.
 \]
-Then for \(u,q\in\Omega_C\),
+Because $|T \cup U| \le k$, every $s \in S(T)$ extends to $S(T \cup U)$, so $S_s(U)$ is nonempty and restriction $S_s(U) \to S_s(V)$ ($V \subseteq U$) is well-defined and surjective. For any context $V$ with $|V| \le k - |T|$ and any $t \in S_s(V)$, the sections $s$ and $t$ agree on $T \cap V$ and hence define a unique joint section $s \cup t \in S(T \cup V)$. Let $(\lambda_W)_{|W| \le k}$ be a system of compatible integer tables for~$S$ pinned at $s \cup t$. For every $|U| \le k - |T|$ and $v \in S_s(U)$, set
+\[
+  \mu_U(v) = \sum_{\substack{u \in S(T \cup U) \\ u|_T = s,\; u|_U = v}} \lambda_{T \cup U}(u).
+\]
+For $W \subseteq U$, marginalizing $\mu_U$ to~$W$ sums $\lambda_{T\cup U}(u)$ over all $u \in S(T\cup U)$ with $u|_T = s$ and $u|_W = w$, which equals $\mu_W(w)$ because $\lambda$ marginalizes from $T \cup U$ to $T \cup W$. At $U = V$, the table $\lambda_{T\cup V} = \delta_{s \cup t}$ gives $\mu_V = \delta_t$. Every section in $S_s(U)$ satisfies all constraints internal to~$U$ as well as $x \mapsto s(x)$ for $x \in U \cap T$. Projecting $S_s$ and its witnesses coordinatewise via~$\pi$ produces a stable family of width $k - |T| \ge k_Q$ for the quotient instance pinned by the singleton constraints $x = \pi s(x)$ ($x \in T$). By the hypothesis on~$k_Q$, this pinned quotient instance has a global solution $q \in \Omega$ with $q|_T = \pi s$. Taking $T = \varnothing$ gives $\Omega \neq \varnothing$; taking $T = C$ or $T = \{x\}$ gives $\pi s \in \Omega_T$.
+
+For~(2), each $\widetilde{S}(U)$ is nonempty and consists of legal sections by hypothesis, and surjectivity of restrictions transfers immediately from~$S$. Given a pin $\tilde{s} \in \widetilde{S}(T)$ ($|T| \le k$), select a preimage $s \in S(T)$ with $\varphi_T(s) = \tilde{s}$ and a witness system $(\lambda_U)_{|U| \le k}$ pinned at~$s$. Pushing forward each table by summing over preimages,
+\[
+  \tilde{\lambda}_U(\tilde{u}) = \sum_{\substack{u \in S(U) \\ \varphi_U(u) = \tilde{u}}} \lambda_U(u),
+\]
+commutes with restrictions because $\varphi_V(u|_V) = (\varphi_U(u))|_V$ for $V \subseteq U$, and sends $\lambda_T = \delta_s$ to $\tilde{\lambda}_T = \delta_{\tilde{s}}$.
+\end{proof}
+
+\section{Central fibre coordinates and reference-point cancellation}\label{sec:rows}
+
+We now pass to abelian coordinates on each central congruence and establish the cancellation identity that eliminates constraint-dependent constants across all primitive scopes simultaneously.
+
+Fix a sort and suppress its subscript. Choose an origin $o_a$ in each $\eta$-class $a$ and a base point $o\in A$. The common coordinate group will be the single class $V=[o]_\eta$. We give the construction because the argument below must compare translations in different classes. Central coordinates in more general settings are discussed in \cite{fm,willard}.
+
+Write $T_{uv}(x)=m(x,u,v)$ for $u\mathrel{\eta}v$. Every term matrix
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ for $C(1,\eta;0)$ satisfies $d=m(c,a,b)$. Indeed, apply $m$ entrywise to this matrix, the column matrix with both rows $(a,b)$, and the constant matrix at $b$. The top row becomes $(b,b)$ and the bottom row becomes $(m(c,a,b),d)$. Centrality gives the identity. Applying it to the term $m(x,u,v)$ and then to that term in each of the three positions of $m$ gives
+\[
+\begin{aligned}
+ m(x,y,T_{uv}y)&=T_{uv}x,\\
+ m(T_{uv}x,y,z)=m(x,y,T_{uv}z)&=T_{uv}m(x,y,z),\\
+ m(x,T_{uv}y,z)&=T_{vu}m(x,y,z).
+\end{aligned}
+\]
+Thus $V$ is an abelian group under $h+h'=m(h,o,h')$, with zero $o$ and inverse $-h=m(o,h,o)$. For example, shifting the last argument gives associativity, and shifting the first argument from $o$ to $h$ gives $m(h,o,h')=m(h',o,h)$. Each $x\in a$ has coordinate $z=m(o,o_a,x)$, with inverse $z\mapsto m(o_a,o,z)$. The first identity above verifies the inverse; the remaining identities move the three coordinates to the output, with a minus sign in the middle. Restoring subscripts, we obtain
+\begin{equation}\label{eq:chart}
+  m_x\bigl((a,z),(b,t),(c,h)\bigr)
+     =\bigl(m_x(a,b,c),\,z-t+h+\tau_x(a,b,c)\bigr),
+\end{equation}
+where $\tau_x(a,b,c)$ is the coordinate of $m_x(o_a,o_b,o_c)$. In particular $\tau_x(a,b,b)=\tau_x(a,a,b)=0$. Equality congruences give the trivial coordinate group.
+
+For a primitive scope~$C$, write $V_C = \prod_{x\in C} V_x$. Above any quotient tuple $a \in \pi R_C$, the fibre $\{z \in V_C : (a, z) \in R_C\}$ is nonempty and closed under the abelian heap $(z, t, w) \mapsto z - t + w$ by~\eqref{eq:chart} with $a = b = c$, so it is a coset of a subgroup $U_a \le V_C$. This direction subgroup is independent of~$a$: for any $a, b \in \pi R_C$, pick lifts $(a, z_a), (b, z_b) \in R_C$ and any $u \in U_b$, so that $(b, z_b + u) \in R_C$; applying~$m$ to $((a, z_a), (b, z_b), (b, z_b + u))$ and using $\tau_x(a, b, b) = 0$ yields $(a, z_a + u) \in R_C$, hence $u \in U_a$. Interchanging~$a$ and~$b$ gives $U_a = U_b =: U_C$. Putting $W_C = V_C / U_C$ with canonical projection $p_C \colon V_C \to W_C$, there is a well-defined map $b_C \colon \pi R_C \to W_C$ such that
+\begin{equation}\label{eq:row}
+  (a, z) \in R_C \quad\Longleftrightarrow\quad a \in \pi R_C \;\text{ and }\; p_C z = b_C(a).
+\end{equation}
+Notice that this applies equally to unary constraints ($|C| = 1$) and that distinct constraint occurrences on the same scope carry their own subgroups $U_C$ and maps~$b_C$. Applying~$m$ to arbitrary lifts of any $u, a, b \in \pi R_C$ and projecting by~$p_C$ yields the fundamental affine law
+\begin{equation}\label{eq:law}
+  b_C\bigl(m(u, a, b)\bigr) = b_C(u) - b_C(a) + b_C(b) + p_C \tau_C(u, a, b),
+\end{equation}
+where $\tau_C(u, a, b) = (\tau_x(u_x, a_x, b_x))_{x\in C} \in V_C$. In particular,~\eqref{eq:law} holds for all $u, a, b \in \Omega_C$, since $\Omega$ and its projections $\Omega_C$ are closed under~$m$.
+
+For any two quotient solutions $a, b \in \Omega$, define the global translation $T_{a, b} \colon \Omega \to \Omega$ coordinatewise by $T_{a, b}(u)_x = m_x(u_x, a_x, b_x)$. Let~$e$ be any finite word (composition, allowing the empty word $\mathrm{id}_\Omega$) in the generators $\{T_{a, b} : a, b \in \Omega\}$. Then~$e$ acts coordinatewise on~$\Omega$, with coordinate maps $e_x \colon \Omega_{\{x\}} \to \Omega_{\{x\}}$. The next lemma shows that the scope-dependent constant introduced by~$e$ cancels cleanly when anchored at a single global quotient solution $v \in \Omega$.
+
+\begin{lemma}[Reference-point cancellation]\label{lem:anchor}
+For every word~$e$ in $\{T_{a, b} : a, b \in \Omega\}$, there exist unary functions $t_x \colon \Omega_{\{x\}} \to V_x$ (depending only on~$e$ and~$x$, not on any scope~$C$) and constants $c_C \in W_C$ such that, setting $t_C(u) = (t_x(u_x))_{x\in C}$,
+\begin{equation}\label{eq:word}
+  b_C(eu) = b_C(u) + c_C + p_C t_C(u) \qquad (u \in \Omega_C).
+\end{equation}
+Moreover, fix any reference solution $v \in \Omega$ and put $j = e(v) \in \Omega$. For each variable $x \in X$ and labels $q_x, u_x \in \Omega_{\{x\}}$, define
+\begin{equation}\label{eq:corr}
+  d_x = m_x(u_x, j_x, q_x), \qquad
+  h_{x, q_x}(u_x) = \tau_x(u_x, j_x, q_x) + t_x(d_x) - t_x(v_x) \in V_x,
+\end{equation}
+and set $h_{C, q}(u) = (h_{x, q_x}(u_x))_{x\in C}$. Then for all $u, q \in \Omega_C$,
 \begin{equation}\label{eq:anchor}
- b_C(e\,m(u,j_C,q))=b_C(u)-b_C(v_C)+b_C(q)+p_C h_{C,q}(u).
+  b_C\bigl(e\,m(u, j_C, q)\bigr) = b_C(u) - b_C(v_C) + b_C(q) + p_C h_{C, q}(u).
 \end{equation}
 \end{lemma}
 \begin{proof}
-Start with all functions and constants zero. Upon appending \(T_{\alpha,\beta}\) to a word \(f\), add \(b_C(\pr_C\beta)-b_C(\pr_C\alpha)\) to the constant and add \(\tau_x(f_x(u_x),\alpha_x,\beta_x)\) to the running unary function. Equation~\eqref{eq:law} proves \eqref{eq:word} by induction. At \(v_C\) the constant equals \(b_C(j_C)-b_C(v_C)-p_Ct_C(v_C)\). Substitute this value into \eqref{eq:word} evaluated on \(m(u,j_C,q)\), then use \eqref{eq:law}. All quantities \(h_{x,q_x}(u_x)\) are read at one variable. The parameters of the word are solutions only of the quotient.
+We prove~\eqref{eq:word} by induction on the length of~$e$. For the empty word, take $t_x \equiv 0$ and $c_C = 0$. Suppose~\eqref{eq:word} holds for a word~$f$ with unary functions~$t_x$ and constants~$c_C$, and compose on the left with $T_{\alpha, \beta}$ ($\alpha, \beta \in \Omega$). For $u \in \Omega_C$, equation~\eqref{eq:law} gives
+\[
+  b_C\bigl(m(f(u), \alpha_C, \beta_C)\bigr)
+  = b_C(u) + \bigl(c_C + b_C(\beta_C) - b_C(\alpha_C)\bigr)
+    + p_C\Bigl(t_x(u_x) + \tau_x\bigl(f_x(u_x), \alpha_x, \beta_x\bigr)\Bigr)_{x\in C},
+\]
+which preserves the form~\eqref{eq:word} with unary functions $t'_x(u_x) = t_x(u_x) + \tau_x(f_x(u_x), \alpha_x, \beta_x)$ depending only on~$x$ and~$u_x$.
+
+For~\eqref{eq:anchor}, evaluate~\eqref{eq:word} at $u = v_C$ (so $ev_C = j_C$) to solve for the scope constant:
+\[
+  c_C = b_C(j_C) - b_C(v_C) - p_C t_C(v_C).
+\]
+Now let $u, q \in \Omega_C$, so $d_C := m(u, j_C, q) \in \Omega_C$. Applying~\eqref{eq:word} at~$d_C$, substituting~\eqref{eq:law} for $b_C(d_C)$ and the formula for~$c_C$, the two terms $\pm b_C(j_C)$ cancel identically:
+\begin{align*}
+  b_C\bigl(e\,m(u, j_C, q)\bigr)
+  &= \bigl(b_C(u) - b_C(j_C) + b_C(q) + p_C\tau_C(u, j_C, q)\bigr) \\
+  &\quad + \bigl(b_C(j_C) - b_C(v_C) - p_C t_C(v_C)\bigr) + p_C t_C(d_C) \\
+  &= b_C(u) - b_C(v_C) + b_C(q) + p_C h_{C, q}(u).\qedhere
+\end{align*}
 \end{proof}
 
-\section{From local assignments to group cosets}\label{sec:transport}
-Choose \(e\) to have minimum image cardinality on the nonempty finite set \(\Omega\). Put \(E=e(\Omega)\), \(D_x=\pr_x E\), \(E_C=\pr_C E\), and choose \(v\in E\). As before \(j=e(v)\). The domain of the new permutation group at \(x\) will be \(Y_x=D_x\times V_x\).
+Note that the cancellation in~\eqref{eq:anchor} does not require~$e$ to fix~$v$: the identity holds equally when $j = e(v) \neq v$, precisely because the unary shift $-t_x(v_x)$ in~\eqref{eq:corr} compensates for $c_C$.
+
+\section{From local assignments to permutation transporters}\label{sec:transport}
+
+Suppose now that an instance~$I$ of Theorem~\ref{th:lift} admits a stable family~$S$ of width $k \ge \max\{k_Q + r,\, K(n!, r)\}$. By Lemma~\ref{lem:support}(1), the finite quotient solution set~$\Omega$ is nonempty, and every surviving section $s \in S(C)$ or $y_x \in S(\{x\})$ projects into $\Omega_C$ or $\Omega_{\{x\}}$, respectively.
+
+Choose a word~$e$ in $\{T_{a, b} : a, b \in \Omega\}$ whose image $E = e(\Omega) \subseteq \Omega$ has \emph{minimum cardinality} among all words in this translation monoid. Since $\Omega$ is finite and nonempty, such a word~$e$ exists and $E \neq \varnothing$. Set $D_x = \pr_x E \subseteq \Omega_{\{x\}}$ and $E_C = \pr_C E \subseteq \Omega_C$. Fix once and for all a single reference solution $v \in E$, and let $j = e(v) \in E$. Define the coordinate carrier $Y_x = D_x \times V_x \subseteq A_x$ for each $x \in X$.
 
 \begin{lemma}[Permutations on the minimum image]\label{lem:min}
-For every \(q\in\Omega\), the coordinate map \(u\mapsto e\,m(u,j,q)\) sends \(E\) bijectively to itself. In particular
+For every $q \in \Omega$, the map $u \mapsto e(m(u, j, q))$ sends~$E$ bijectively onto itself. Consequently, for every $x \in X$ and every $q_x \in \Omega_{\{x\}}$, the coordinate map
 \[
-       g_{x,q_x}:D_x\longrightarrow D_x,\qquad
-       g_{x,q_x}(u_x)=e_x(m_x(u_x,j_x,q_x))
+  g_{x, q_x} \colon D_x \longrightarrow D_x, \qquad
+  g_{x, q_x}(u_x) = e_x\bigl(m_x(u_x, j_x, q_x)\bigr)
 \]
-is a permutation for each \(q_x\in\Omega_{\{x\}}\). For \(q_C\in\Omega_C\) the product of these permutations preserves \(E_C\) in both directions.
+is a permutation of~$D_x$. Moreover, for every scope~$C$ and every $q \in \Omega_C$, the product permutation $g_q = (g_{x, q_x})_{x\in C}$ satisfies $g_q(E_C) = E_C$.
 \end{lemma}
 \begin{proof}
-The word \(eT_{j,q}e\) has image contained in \(E\). Its rank is at least \(|E|\) by minimality, so its image is all of \(E\). But that image is \(eT_{j,q}(E)\). Project the resulting surjection to each unary set and each scope. The unary sets are finite. For a given \(q_x\) or \(q_C\), complete it to one member of \(\Omega\) to justify surjectivity. The displayed formulas depend just on the prescribed coordinates, irrespective of the completion.
+Because $j, q \in \Omega$, the composite word $e' = e \circ T_{j, q} \circ e$ belongs to the translation monoid of~$\Omega$. Its image $e'(\Omega) = e(T_{j, q}(E))$ is contained in $e(\Omega) = E$, yet has cardinality at least~$|E|$ by minimality of~$|E|$. Since~$E$ is finite, $e(T_{j, q}(E)) = E$, so $u \mapsto e(m(u, j, q))$ is a bijection $E \to E$.
+
+For any $q_x \in \Omega_{\{x\}}$, choose any completion $q \in \Omega$ with $x$-coordinate~$q_x$. Projecting the surjection $e(T_{j, q}(E)) = E$ to coordinate~$x$ shows that $g_{x, q_x}$ maps~$D_x$ onto~$D_x$; since $D_x$ is finite, $g_{x, q_x} \in \Sym(D_x)$. The formula for $g_{x, q_x}$ depends only on~$q_x$, not on the chosen completion. Similarly, for any $q_C \in \Omega_C$, extending $q_C$ to some $q \in \Omega$ and projecting $e(T_{j, q}(E)) = E$ to~$C$ gives $g_{q_C}(E_C) = E_C$; since $g_{q_C}$ is already a bijection on $\prod_{x\in C} D_x$, it preserves~$E_C$ in both directions.
 \end{proof}
 
-For each occurrence \(C\) define two subsets of \(\prod_{x\in C}Y_x\) by
+For each primitive constraint occurrence~$C$, define two subsets of $\prod_{x\in C} Y_x$ by
 \begin{align}
- L_C&=\{(u,w):u\in E_C,\ p_Cw=b_C(u)-b_C(v_C)\},\label{eq:source}\\
- H_C&=\{(u,w):u\in E_C,\ p_Cw=b_C(u)\}.\label{eq:target}
+  L_C &= \bigl\{\,(u, w) \in E_C \times V_C : p_C w = b_C(u) - b_C(v_C)\,\bigr\}, \label{eq:source}\\
+  H_C &= \bigl\{\,(u, w) \in E_C \times V_C : p_C w = b_C(u)\,\bigr\}. \label{eq:target}
 \end{align}
-They have equal finite cardinalities. Every \(L_C\) contains the restriction of the \emph{same} point \(\xi=((v_x,0))_x\). Every \(H_C\) consists of tuples of the original relation in the chosen coordinates. The group variable at \(x\) ranges over \(\Sym(Y_x)\). Its constraint at \(C\) is the transporter
+Observe two crucial properties of~\eqref{eq:source}--\eqref{eq:target}:
+\begin{itemize}
+  \item Every source set $L_C$ contains the restriction $\xi_C$ of the \emph{same} global reference point $\xi = ((v_x, 0))_{x\in X} \in \prod_{x\in X} Y_x$, since $v_C \in E_C$ and $p_C(0) = 0 = b_C(v_C) - b_C(v_C)$.
+  \item Every target set $H_C$ is contained in~$R_C$ by~\eqref{eq:row}, since $E_C \subseteq \Omega_C \subseteq \pi R_C$.
+\end{itemize}
+Now form a finite-group coset CSP instance on the same variable set~$X$, where variable~$x$ takes values in the symmetric group $\Sym(Y_x)$ acting naturally on~$Y_x$, and constraint occurrence~$C$ imposes the \emph{transporter}
 \begin{equation}\label{eq:trans}
-    \mathcal T_C=\{g\in\textstyle\prod_{x\in C}\Sym(Y_x):gL_C=H_C\}.
+  \mathcal{T}_C = \Bigl\{\, g \in \prod_{x\in C} \Sym(Y_x) : g L_C = H_C \,\Bigr\}.
 \end{equation}
-If \(g_0L_C=H_C\), then \(\mathcal T_C=g_0\Stab(L_C)\), with the stabilizer taken in this same product of groups.
+Whenever $\mathcal{T}_C$ is nonempty, choosing any $g_0 \in \mathcal{T}_C$ identifies $\mathcal{T}_C = g_0 \Stab(L_C)$ as a single left coset of the setwise stabilizer of~$L_C$ inside $\prod_{x\in C} \Sym(Y_x)$.
 
-\begin{prop}\label{prop:encoding}
-Every surviving unary value \(y_x=(q_x,z_x)\) determines one permutation \(F_{x,y_x}\in\Sym(Y_x)\). For every \(s\in S(C)\), the tuple of its permutations belongs to \(\mathcal T_C\).
-\end{prop}
-\begin{proof}
-Define
+\begin{proposition}[Transporter encoding of local sections]\label{prop:encoding}
+Every surviving unary value $y_x = (q_x, z_x) \in S(\{x\})$ defines a permutation $F_{x, y_x} \in \Sym(Y_x)$ by
 \begin{equation}\label{eq:perm}
- F_{x,(q_x,z_x)}(u_x,w_x)=
- \bigl(g_{x,q_x}(u_x),\ w_x+z_x+h_{x,q_x}(u_x)\bigr).
+  F_{x, (q_x, z_x)}(u_x, w_x)
+  = \bigl(\, g_{x, q_x}(u_x),\; w_x + z_x + h_{x, q_x}(u_x) \,\bigr).
 \end{equation}
-Lemma~\ref{lem:support} gives \(q_x\in\Omega_{\{x\}}\); Lemma~\ref{lem:min} makes the label map a permutation. Translation in \(V_x\) is bijective over every label.
+For every primitive scope~$C$ and every surviving section $s = (q, z) \in S(C)$, the tuple $F_{C, s} = (F_{x, s(x)})_{x\in C}$ belongs to $\mathcal{T}_C$. In particular, every transporter $\mathcal{T}_C$ is nonempty.
+\end{proposition}
+\begin{proof}
+For any $(q_x, z_x) \in S(\{x\})$, Lemma~\ref{lem:support}(1) gives $q_x \in \Omega_{\{x\}}$, so $g_{x, q_x} \in \Sym(D_x)$ by Lemma~\ref{lem:min}. For each fixed $u_x \in D_x$, the fibre map $w_x \mapsto w_x + z_x + h_{x, q_x}(u_x)$ is a translation of the abelian group~$V_x$, hence bijective. Thus $F_{x, (q_x, z_x)}$ is a bijection on $Y_x = D_x \times V_x$, with explicit inverse $(u'_x, w'_x) \mapsto (g_{x, q_x}^{-1}(u'_x),\, w'_x - z_x - h_{x, q_x}(g_{x, q_x}^{-1}(u'_x)))$.
 
-Write \(s=(q,z)\) at \(C\). Legality gives \(p_Cz=b_C(q)\), and Lemma~\ref{lem:support} gives \(q\in\Omega_C\). Write \(g_q\) for the product of the label permutations. By \eqref{eq:anchor}, for every \(u\in E_C\),
-\[
- p_C(w+z+h_{C,q}(u))=b_C(g_q u)
-       \quad\Longleftrightarrow\quad p_Cw=b_C(u)-b_C(v_C).
-\]
-Lemma~\ref{lem:min} gives \(g_q E_C=E_C\). Thus \eqref{eq:perm} sends \(L_C\) exactly onto \(H_C\). In particular every transporter in \eqref{eq:trans} is nonempty, because \(S(C)\) is nonempty.
+Now let $s = (q, z) \in S(C)$. Legality of~$s$ gives $p_C z = b_C(q)$ by~\eqref{eq:row}, and Lemma~\ref{lem:support}(1) gives $q \in \Omega_C$. By Lemma~\ref{lem:min}, the label bijection~$g_q$ satisfies $g_q u \in E_C \iff u \in E_C$ for all $u \in \prod_{x\in C} D_x$. Moreover, for every $u \in E_C \subseteq \Omega_C$ and $w \in V_C$, substituting $p_C z = b_C(q)$ and equation~\eqref{eq:anchor} gives
+\begin{align*}
+  &p_C\bigl(w + z + h_{C, q}(u)\bigr) = b_C(g_q u) \\*
+  &\quad\Longleftrightarrow\; p_C w + b_C(q) + p_C h_{C, q}(u)
+                           = b_C(u) - b_C(v_C) + b_C(q) + p_C h_{C, q}(u) \\*
+  &\quad\Longleftrightarrow\; p_C w = b_C(u) - b_C(v_C).
+\end{align*}
+Thus $F_{C, s}(u, w) \in H_C \iff (u, w) \in L_C$ for every $(u, w) \in \prod_{x\in C} Y_x$. Because $F_{C, s}$ is a bijection, $F_{C, s}(L_C) = H_C$, so $F_{C, s} \in \mathcal{T}_C$. Since $S(C)$ is nonempty, $\mathcal{T}_C \neq \varnothing$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:lift}]
-Suppose \(\Coh_k\) accepts upstairs. Proposition~\ref{prop:encoding} and the pushforward in Lemma~\ref{lem:support} give a stable family on the coset instance at the same width, with a point-mass witness for every one of its retained pins. We have \(|Y_x|=|D_x||V_x|\le |Q_x||V_x|=|A_x|\le n\). The cosets have arity at most \(r\), so the finite-group theorem yields a single tuple \(G=(G_x)_x\) satisfying every transporter. Evaluate \(G\) at \(\xi\). For each \(C\), since \(\xi_C\in L_C\), we have \(G_C\xi_C\in H_C\subseteq R_C\). These tuples agree on intersections since \(G_x(\xi_x)\) is chosen once. The decoded coordinates give an upstairs solution. The reverse direction follows from a solution's Dirac witnesses.
-\end{proof}
-The choice of \(\Omega\), the word of minimum rank and the transporters is used to prove an implication about the decision of \(\Coh_k\). The algorithm itself only runs on the input instance. The length of the word and the cardinality of \(\Omega\) have no effect on \(k\).
+Necessity of acceptance is immediate from Dirac witnesses of a global solution. Conversely, suppose $\Coh_k$ accepts the upstairs instance~$I$ with $k = \max\{k_Q + r,\, K(n!, r)\}$, witnessed by a stable family~$S$ of width~$k$. By Proposition~\ref{prop:encoding}, every $\mathcal{T}_C$ is a nonempty left coset in $\prod_{x\in C} \Sym(Y_x)$, and the coordinate maps $y_x \mapsto F_{x, y_x}$ carry every section of $S(C)$ into $\mathcal{T}_C$. Lemma~\ref{lem:support}(2) therefore produces a stable family of width~$k$ for the finite-group coset instance $(\Sym(Y_x), \mathcal{T}_C)$.
 
-\section{Closing the induction}\label{sec:induct}
-We specify the interface with the earlier WNU reduction. Its proof of Corollary~7.1 \cite[companion]{reduction} isolates a terminal problem with \emph{smaller quotient sorts}. This size decrease matters: invoking the bare equivalence between the two universal decision assertions would not justify an induction involving the same maximum sort size.
+Each variable group satisfies $|\Sym(Y_x)| = (|D_x|\,|V_x|)! \le (|Q_x|\,|V_x|)! = |A_x|! \le n!$, and every scope has arity at most~$r$. Since $k \ge K(n!, r)$, our finite-group coset decision theorem \cite[Theorem~1]{groups} guarantees a global solution $G = (G_x)_{x\in X} \in \prod_{x\in X} \Sym(Y_x)$ satisfying $G_C \in \mathcal{T}_C$ for every constraint occurrence~$C$. Define $a_x = G_x(\xi_x) \in Y_x \subseteq A_x$ for each $x \in X$. For every constraint~$C$, since $\xi_C \in L_C$, we obtain
+\[
+  a_C = G_C(\xi_C) \in G_C(L_C) = H_C \subseteq R_C.
+\]
+Because $a_x = G_x(v_x, 0)$ is evaluated once at each variable~$x$, these local tuples agree across all overlapping scopes and form a genuine global solution of~$I$.
+\end{proof}
+
+\begin{remark}[Algorithmic versus proof-theoretic objects]
+The quotient solution set~$\Omega$, the minimum-rank word~$e$, the reference solution~$v$, and the transporter cosets $\mathcal{T}_C$ are used purely in the soundness proof of Theorem~\ref{th:lift}; the algorithm $\Coh_k$ itself runs solely on the input instance~$I$. In particular, neither the length of~$e$ nor the cardinality of~$\Omega$ influences the completeness width~$k$. Likewise, because the construction restricts to $E = e(\Omega)$ and discards labels outside~$E$, it establishes existence of a global solution directly without needing a simultaneous global measure representing arbitrary prescribed marginals on all of~$\Omega$.
+\end{remark}
+
+\section{Closing the induction for all finite WNU templates}\label{sec:induct}
+
+We now connect Theorem~\ref{th:lift} to the noncentral descent and central retraction machinery of \cite[companion]{reduction} to prove Theorem~\ref{th:main}. A subtle point deserves explicit attention: invoking only the bare equivalence between the universal WNU and Mal'tsev assertions \cite[companion, Theorem~1.1]{reduction} would leave the maximum sort size unchanged. Instead, as in the proof of \cite[companion, Corollary~7.1]{reduction}, we track the central congruences of the still-full sorts through the retraction step so that every terminal quotient sort has strictly smaller size, enabling a clean induction on maximum sort size~$n$.
+
+We also handle non-idempotent WNU polymorphisms explicitly via homomorphic equivalence to the core.
+
+\begin{lemma}[Core reduction and idempotence]\label{lem:core}
+Let $B$ and $B'$ be homomorphically equivalent finite relational templates of the same finite signature. If $\Coh_k$ decides homomorphism to~$B'$ on all finite inputs, then $\Coh_k$ also decides homomorphism to~$B$. In particular, if a finite template~$B$ admits any WNU polymorphism, then its core~$B'$ admits an \emph{idempotent} WNU polymorphism and inherits the same completeness width.
+\end{lemma}
+\begin{proof}
+Fix homomorphisms $f \colon B \to B'$ and $g \colon B' \to B$. If $\Coh_k$ accepts $(A, B)$, pushing the stable family and its pinned integer witnesses forward coordinatewise by~$f$ (Lemma~\ref{lem:support}(2)) shows that $\Coh_k$ accepts $(A, B')$, whence $A$ admits a homomorphism $h \colon A \to B'$, and $g \circ h \colon A \to B$ is a homomorphism to~$B$.
+
+Now let $B'$ be the core of a finite template~$B$ with a WNU polymorphism~$w$ of arity $s \ge 3$. The composition $\tilde{w} = f \circ w \circ g^s$ is a WNU polymorphism of~$B'$. The unary diagonal map $u(x) = \tilde{w}(x, \dots, x)$ is an endomorphism of the finite core~$B'$, hence a bijection of finite order $d \ge 1$. Therefore $w'(x_1, \dots, x_s) = u^{d-1}(\tilde{w}(x_1, \dots, x_s))$ is a polymorphism of~$B'$ satisfying $w'(x, \dots, x) = u^d(x) = x$ and the WNU identities, so~$w'$ is an idempotent WNU polymorphism of~$B'$.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:main}]
-Prove the assertion simultaneously for every fixed finite catalogue with a common WNU term, every fixed bound on primitive arity, and singleton pins. Induct on maximum sort size \(n\), the one-element case being immediate. As in \cite[companion, proof of Theorem~1.1]{reduction}, take a common special WNU term and work in its designated single-operation signature. Encode a non-subdirectly-irreducible size-\(n\) sort by a separating family of proper subdirectly irreducible quotients, retaining a domain-image constraint and the joint image of each primitive atom. A variable of a new sort reads one old variable. This transfers stability, solutions decode, and arity increases to at most \(r'=r b(n)\), where \(b(n)\) bounds the number of congruences on an \(n\)-element set. On tightening the supports, all surviving size-\(n\) sorts are subdirectly irreducible.
+By Lemma~\ref{lem:core}, we may assume that~$B$ has an idempotent WNU polymorphism. Every finite input structure $(A, B)$ of finite signature translates directly to a single-sorted CSP instance over~$B$ with primitive arity bounded by the maximum relation arity of the signature (identifying repeated variables in an atom by diagonal restriction and checking nullary relations directly).
 
-For clarity, follow a hypothetical accepted unsatisfiable input. The greatest stable family is closed under the common operations by the tensor-product proof of \cite[companion, Lemma~2.1]{reduction}. A reducible instance yields, after one pin, an accepted unsatisfiable instance on proper subalgebras of every participating sort, contradicting induction \cite[companion, Lemma~3.3]{reduction}. In the irreducible case choose the monolith at full sorts with noncentral monolith and equality elsewhere. Proposition~3.2 of the companion gives a missing unary quotient value. A slice at an actual value over this block projects to an accepted unsatisfiable instance at width at least \(k-1\). Its remaining full sorts have central monolith. This descent uses the special-WNU signature in which the centralizers were tested. Its external structural inputs are Zhuk's crucial covering theorem and Willard's bridge centralizer theorem \cite[Theorem~41 and Lemma~34]{zhuk}, \cite[Lemma~6.2]{bridges}.
+We prove by induction on $n \ge 1$ the following stronger many-sorted statement $P(n)$: for every fixed finite catalogue~$\mathcal{C}$ of finite sorts of size at most~$n$ sharing a common idempotent WNU operation symbol and every fixed primitive arity bound $r \ge 1$, there exists a completeness width $k(\mathcal{C}, r)$ of $\Coh$ deciding all compatible instances of primitive arity at most~$r$ over~$\mathcal{C}$, including all singleton unary pins. The base case $n = 1$ is immediate (at width $k = \max\{1, r\}$).
 
-Tighten again. At a full sort take its central monolith and at smaller sorts take equality. The initial central quotients now have size \(<n\). Induction with singleton pins ensures a genuine quotient solution through each surviving unary label. By the central retraction lemma \cite[companion, Lemma~4.1]{reduction}, the instance has a restriction carrying common Mal'tsev operations, retaining this stable width and unsatisfiability. In that lemma a retraction which leaves a full size-\(n\) sort is an idempotent surjection there, hence the identity. On each still-full sort the resulting Mal'tsev operation is therefore a term of its original algebra. Its original central monolith remains a nonzero central congruence for this term. On all smaller terminal sorts now choose equality. These are central congruences on the \emph{actual terminal} Mal'tsev algebras. Every corresponding quotient has size \(<n\).
+Assume $n \ge 2$ and that $P(n-1)$ holds. Fix a finite catalogue~$\mathcal{C}$ of maximum sort size~$n$, a common idempotent WNU operation, and an arity bound $r \ge 1$. Passing to a common \emph{special} idempotent WNU term~$w$ (of some finite arity~$s \ge 3$) on the finite direct product of the sorts in~$\mathcal{C}$ \cite[Lemma~26]{zhuk}, we work in the designated single-operation signature $(A_x; w)$ as in \cite[companion, proof of Theorem~1.1]{reduction}.
 
-These final quotients have a common Mal'tsev symbol. Their finite product has a WNU term, giving one common word on the factors \cite{terms}. Induction supplies a width \(k_Q\) on their compatible relations, including constants. We can now apply Theorem~\ref{th:lift} at the terminal instance, contradicting unsatisfiability. This replaces the invocation of a general moment property in the companion. It does not require the quotient to retain the original special WNU as a basic operation.
+\medskip
+\noindent\emph{Step 1 (Splitting non-subdirectly-irreducible sorts).}
+Encode every size-$n$ sort in~$\mathcal{C}$ that is not subdirectly irreducible (SI) by its diagonal injection into a separating product of proper SI quotients (each of size at most $n - 1$). Introduce one quotient variable per factor, a diagonal-image constraint per original variable, and the joint image of each primitive atom. By \cite[companion, Lemma~2.1]{reduction}, this transfers any stable family at the original width without changing satisfiability, and increases primitive arity to at most $r' = r b(n)$, where $b(n)$ bounds the number of congruences on an $n$-element set. After tightening primitive relations and unary domains to the supports of the greatest stable family~$S$ (which is closed under~$w$ by \cite[companion, Lemma~2.1]{reduction}), every surviving sort of size~$n$ is SI in the special-WNU signature.
 
-To see uniformity, at fixed \(n,r'\) and original operation arity, the smaller signatures needed in the initial descent form finitely many labelled catalogues. Bound their widths by \(k_<\). The possible terminal ternary tables on sets of size at most \(n\) are also finite in number, independently of the instance and the retraction sequence. Take \(k_Q\) to bound the smaller terminal quotient catalogues. An initial width at least
+\medskip
+\noindent\emph{Step 2 (Eliminating reducibility and noncentral monoliths).}
+Suppose for contradiction that an unsatisfiable instance~$I$ after Step~1 admits a greatest stable family~$S$ of width~$k$. Let $\mathcal{C}_{<n}$ be a finite catalogue containing one representative of every isomorphism type of algebra of size at most $n - 1$ equipped with an idempotent $s$-ary WNU operation, and let $k_< = k(\mathcal{C}_{<n}, r')$ be the completeness width supplied by $P(n-1)$ for~$\mathcal{C}_{<n}$ at arity bound~$r'$ (with singleton pins).
+
+If $I$ is reducible in Zhuk's sense, then whenever $k \ge \max\{3, r' + 1\}$, pinning a single actual value yields an accepted unsatisfiable instance of width $k - 1$ whose participating domains are all proper subalgebras (hence of size at most $n - 1$) \cite[companion, Lemma~3.3]{reduction}, contradicting $P(n-1)$ once $k - 1 \ge k_<$.
+
+Thus $I$ is cycle-consistent and irreducible. On each size-$n$ sort with a noncentral monolith select that monolith, and on every other sort select equality. Suppose at least one noncentral monolith is selected. A crucial unsatisfiable weakening and Zhuk's covering theorem furnish a linked, connected subsystem of an expanded cover missing a unary value \cite[Remark~2, Lemma~30 and Theorem~41]{zhuk}; see \cite[companion, Proposition~3.2]{reduction} for the folding argument. We give the centralizer calculation used at each rectangular incidence.
+
+Let $\delta$ be the fork congruence at that incidence. By \cite[Lemma~34(p)]{zhuk} it is perfect linear. Thus a compatible label relation $\zeta(a,b,t)$ projects onto $\delta^*\supsetneq\delta$, the least strictly larger $\delta$-stable binary subalgebra, and $t=0$ holds on a labelled pair precisely when $a\mathrel{\delta}b$. Saturate the first two coordinates of $\zeta$ by $\delta$. This preserves compatibility, the projection $\delta^*$ and the zero test. Pair two entries of the saturated relation with the same label:
 \[
-  \max\{3,\ r'+2,\ k_<+2,\ k_Q+r'+1,\ K(n!,r')+1\}
+ T(a,b,c,d)\quad\Longleftrightarrow\quad
+    \exists t\;\bigl(\zeta(a,b,t)\land\zeta(c,d,t)\bigr).
 \]
-pays for both preliminary slices when needed and leaves the width of Theorem~\ref{th:lift} on the terminal family. Thus an accepted unsatisfiable instance cannot occur. One-sorted templates are a special case.
+Both projections onto a pair are $\delta^*$. The relation is a self-bridge, since it is compatible and saturated, and it reflects membership in $\delta$ between its two pairs. Its trace is full: the pairs $(a,a)$ and $(b,b)$ always share label $0$. Since $\delta$ is proper and irreducible, \cite[Lemma~7]{zhuk} gives that it is linear; in particular $\delta^*$ is a congruence.
+
+For a term matrix with columns in $\delta^*$, its top and bottom rows both lie in $T$ with a common right pair. For a row generator $(x,x;y,y)$ use $(x,x)$ as that pair; for a column generator $(a,b;a,b)$ use $(a,b)$. Compatibility preserves this witness under term composition. If the top row lies in $\delta$, reflection through the common pair puts the bottom row in $\delta$ as well. Hence $C(1,\delta^*;\delta)$. This proves the direction used here directly; a general centralizer characterization is given in \cite[Lemma~6.2]{bridges}.
+
+Every selected noncentral monolith $\theta$ is contained in $\delta$. Otherwise minimality forces $\delta=0$ and $\theta\leq\delta^*$, so the preceding term condition makes $\theta$ central. Rectangularity now lets us replace a value in an incident tuple by any representative of its selected class. Folding the subsystem to its parent variables shows that the original projected instance misses a quotient value. Pin a surviving actual value above it and project. The result $I_1$ is unsatisfiable, is accepted at width $k-1$, and has strictly smaller domains on all selected sorts. Every domain still of size $n$ has a central monolith. If all maximal sorts already have a central monolith, take $I_1=I$ and lower the width to $k-1$. If every domain is smaller, apply $P(n-1)$ directly.
+
+\medskip
+\noindent\emph{Step 3 (Central retraction to terminal Mal'tsev operations).}
+Tighten~$I_1$ to the supports of its greatest stable family of width $k - 1$. If no size-$n$ domain remains, $P(n-1)$ already contradicts unsatisfiability once $k - 1 \ge k_<$. Otherwise, on each still-full size-$n$ sort take its central monolith~$\eta_x$, and on each smaller sort take equality $\eta_x = 0$. Every initial quotient sort $D_x/\eta_x$ has size at most $n - 1$ and carries the quotient special-WNU operation~$w$. Slicing the width-$(k-1)$ family at any surviving unary value and projecting costs one further unit of width; since $k - 2 \ge k_<$, the induction hypothesis $P(n-1)$ guarantees a genuine quotient solution through every surviving unary quotient label.
+
+The retraction needs a common ternary term acting as a Mal'tsev operation inside each central class. Write $f_a(b)=w(b,a,\ldots,a)$, with the exceptional argument in any position. If $u\mathrel{\eta_x}v$ and $f_a(u)=f_a(v)$, then centrality propagates this equality to a change $u\leftrightarrow v$ in any one position with arbitrary surrounding arguments. Indeed, use the WNU identity to move the exception to that position and apply the term condition to $w$. Replacing the entries of the constant $u$-tuple one at a time by $v$ and using idempotence gives $u=v$. For $a\mathrel{\eta_x}b$, compatibility gives $f_a(b)\mathrel{\eta_x}b$, and specialness gives $f_a(f_a(b))=f_a(b)$. The injectivity just proved yields $f_a(b)=b$. Consequently the same minor $d(x,y,z)=w(x,z,y,\ldots,y)$ on every sort satisfies $d(a,a,b)=b$ and $d(a,b,b)=a$ whenever $a\mathrel{\eta_x}b$. This is precisely the pair of identities needed for the central retraction.
+
+Applying the central retraction lemma \cite[companion, Lemma~4.1]{reduction} at width $k - 1$ (using $k - 1 \ge r'$) restricts~$I_1$ to an unsatisfiable terminal instance~$I_2$ accepted at width $k - 1$, whose variable domains~$D_x$ ($|D_x| \le n$) carry a common Mal'tsev operation symbol~$m$ preserving all remaining constraints. Crucially, whenever a variable~$x$ retains its full initial size-$n$ domain $D_x = A_x$ throughout the retraction sequence, every idempotent retraction map~$F_x$ applied at~$x$ is an idempotent surjection on a finite set, hence the identity. Consequently, on every still-full size-$n$ sort, the terminal Mal'tsev operation~$m_x$ is a genuine term of the original special-WNU algebra $(A_x; w)$. Its original central monolith~$\eta_x$ is therefore preserved by~$m_x$ and remains a nonzero central congruence of $(A_x; m_x)$ (passing to a reduct weakens the term condition). On every terminal sort of size strictly less than~$n$, set $\eta_x = 0$, which is trivially central.
+
+\medskip
+\noindent\emph{Step 4 (Closing the central layer via permutation transporters).}
+On the terminal domain retain the input WNU operation as well. If $e$ is the simultaneous idempotent retraction onto this domain, set $w'(u_1,\ldots,u_s)=e(w(u_1,\ldots,u_s))$ coordinatewise. The induced constraints are preserved, and $e$ fixes its image, so $w'$ has the same arity and WNU identities. On every terminal sort of size $n$, the retraction is the identity and $w'$ respects the original central monolith; on each smaller sort the chosen congruence is equality. Thus $w'$ descends to every quotient $Q_x=D_x/\eta_x$ and preserves each projected constraint and each singleton pin. All quotient sorts have size less than $n$. There are finitely many operations of the fixed arity on sets of this bounded size, so $P(n-1)$ supplies one width $k_Q=k_<$ for the pinned terminal quotient instances. This uses the instance form of Theorem~\ref{th:lift} stated after the theorem. The more general finite Mal'tsev term result \cite{terms} gives an alternative catalogue argument.
+
+Applying Theorem~\ref{th:lift} to the terminal instance~$I_2$ shows that width $\max\{k_Q + r',\, K(n!, r')\}$ decides~$I_2$, contradicting the unsatisfiability of~$I_2$ whenever $k - 1 \ge \max\{k_Q + r',\, K(n!, r')\}$.
+
+\medskip
+\noindent\emph{Uniform width accounting.}
+Collecting all width requirements across Steps~1--4, any initial width satisfying
+\[
+  k \ge \max\bigl\{\, 3,\; r' + 2,\; k_< + 2,\; k_Q + r' + 1,\; K(n!, r') + 1 \,\bigr\}
+\]
+depends only on the finite catalogue~$\mathcal{C}$ and the arity bound~$r$, pays for both preliminary slices when needed (keeping $k - 1 \ge r' + 1$ for cycle consistency, $k - 2 \ge k_<$ for initial quotient support, and $k - 1 \ge \max\{k_Q + r', K(n!, r')\}$ on~$I_2$), and precludes any accepted unsatisfiable instance. This establishes $P(n)$ and completes the proof of Theorem~\ref{th:main}.
 \end{proof}
 
-A template homomorphically equivalent to a finite WNU template inherits the same decision width. Compose each surviving section and its integer witnesses with a homomorphism to the WNU template, apply Theorem~\ref{th:main}, and compose the resulting solution with the homomorphism back. In particular the statement applies when the core of a finite template has a WNU polymorphism.
+\section{Finite checks, formal verification, and scope}\label{sec:checks}
 
-\section{Checks and scope}
-A direct finite test uses \(Q=\{0,1,2\}\times\mathbb F_2\) with \(m\) the discriminator \(d(a,b,c)=c\) if \(a=b\), and \(a\) otherwise, on the first factor and the affine heap on the second. The discriminator factor has no group heap term: all its terms are conservative, whereas the heap of a group of order three takes \(xy^{-1}x\) outside \(\{x,y\}\) for distinct inputs. The local chart on each fibre is translated by a label-dependent function, so the twists in \eqref{eq:chart} enter the calculation. The test enumerates all 44 elements of the coordinate translation monoid and uses a minimum-rank word of rank two that exchanges its two image points. Thus the calculation at \(j=e(v)\) is tested with \(j\ne v\).
+\paragraph{Independent finite enumerations.}
+Two Python standard-library scripts in the accompanying supplement test the transporter construction on explicit non-group Mal'tsev quotients with non-trivial fibre twists and non-idempotent minimum-rank words ($j = e(v) \neq v$):
+\begin{enumerate}
+  \item \emph{Binary triangle systems with a discriminator quotient.} Take $Q = \{0, 1, 2\} \times \F_2$ equipped with the ternary discriminator $d(a, b, c) = c$ if $a = b$ and $a$ otherwise on $\{0, 1, 2\}$, and the affine heap on~$\F_2$. The discriminator factor admits no group-heap term: every term is conservative, whereas $xy^{-1}x$ leaves $\{x, y\}$ for distinct elements of $\Z/3\Z$. A label-dependent gauge introduces non-trivial twists $\tau_x$ in~\eqref{eq:chart}. Full enumeration of the coordinate translation monoid yields $44$ maps with minimum image rank~$2$, and the test uses a minimum-rank word~$e$ that swaps its two image points (so $j \neq v$). On a triangle with equal quotient labels and untwisted fibre equations $z_x + z_y = \alpha u + \beta$ ($\alpha, \beta \in \F_2$), across all $64$ edge assignments exactly $16$ are unsatisfiable, $32$ lift on half the quotient labels, and $16$ lift on all labels. Exhaustive enumeration of the transporter systems in $\Sym(4)^3$ reproduces all $64$ satisfiability outcomes identically and decodes all $512$ global transporter solutions to valid upstairs solutions.
+  \item \emph{Odd-characteristic test with strict true projections.} Over~$\F_3$, a second test uses four overlapping scopes, two free quotient-field coordinates, and a shared discriminator coordinate. On the last scope, $729$ primitive quotient tuples are locally allowed while only $27$ lie in the true projection $\Omega_C$, of which exactly $9$ lift globally. Every one of the $810$ local fibre assignments over the true projections satisfies the exact set transport $F_{C, s}(L_C) = H_C$. Omitting the reference-point correction $-t_x(v_x)$ from~\eqref{eq:corr} breaks $486$ of these $810$ equalities, confirming that the term is genuinely required when $j \neq v$.
+\end{enumerate}
 
-On each edge of a triangle set the quotient labels equal and impose, in untwisted fibre coordinates, \(z_x+z_y=\alpha u+\beta\), with \(\alpha,\beta\in\mathbb F_2\). Among the 64 possible edge assignments, 16 are unsatisfiable, 32 admit exactly half the quotient labels, and 16 admit all labels. Independent enumeration of the transporter systems in three copies of \(\Sym(4)\) gives precisely the same satisfiability outcomes. Each of their 512 global solutions was decoded and checked against the original equations. An independent check over \(\mathbb F_3\) uses four overlapping scopes, two free quotient-field coordinates and a common discriminator coordinate. On the last scope 729 primitive quotient tuples are locally allowed, while only 27 belong to the true projection. Exactly nine of the 27 global quotient solutions lift. All 810 local fibre assignments over the true projections give the required equality of transported sets. Removing the term \(-t_x(v_x)\) from \eqref{eq:perm} makes 486 of these equalities fail. The supplement gives both enumerations and their outputs.
+\paragraph{Lean~4 verification and formal scope.}
+The supplement builds the finite-group decision theorem \cite{groups} and the central lifting theorem in one Lean~4.35.0 environment. The declaration for Theorem~\ref{th:lift} imports the proof of the finite-group decision theorem directly. Its remaining decision hypothesis is completeness on the pinned quotient instances, as in the mathematical statement. The standalone export contains the linked proof terms and their transitive dependencies. The accompanying receipt gives the kernel and independent \texttt{nanoda} results and the digest of the checked file.
 
-The accompanying Lean files check minimum-rank selection and its sandwich image, coordinate bijectivity, the word and reference-point identities, exact transport of a primitive relation on a dependent product of fibres, the coset identity, decoding at a common reference point, and the pushforward of every pinned integer witness along a natural family of maps. The algebraic chart theorem, the decision inputs, their application to the indexed constraint families, and the outer induction are used in the mathematical proof. The supplement identifies the declarations and their axioms.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.66\linewidth}@{}}
+\toprule
+Part of proof & Statement checked by Lean \\
+\midrule
+Central coordinates & The term condition gives the common abelian coordinate group, equation~\eqref{eq:chart}, and the primitive row equations.\\[3pt]
+Central lifting & Slicing and pushing signed tables, encoding transporter cosets, invoking the finite-group theorem, and decoding give Theorem~\ref{th:lift}.\\[3pt]
+Central retraction & The special WNU minor is Mal'tsev on each central class. The terminal core retains a WNU of the original arity, and each terminal quotient is smaller.\\[3pt]
+Noncentral descent & Compatible labels give the required term centrality. Rectangular cover data with a missing value give an unsatisfiable quotient pin at cost one in width.\\[3pt]
+Outer induction & The structural reduction stated below implies the finite-template conclusion of Theorem~\ref{th:main}.\\
+\bottomrule
+\end{tabular}
+\caption{Scope of the linked certificate. Its axiom footprint is contained in \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.}\label{tab:lean}
+\end{table}
 
-The conclusion concerns decision at a template-dependent width. The group solution chooses one assignment. The construction can discard quotient labels outside \(e(\Omega)\), so it gives no simultaneous marginal representation on the full original set \(\Omega\) for arbitrary prescribed tables. That stronger moment statement and the least possible width are separate questions.
+The final Lean theorem takes one explicit input, \texttt{WNUStructuralReduction}. Given an accepted unsatisfiable special-WNU instance, this statement supplies either a smaller-domain obstruction or one having a nonzero central congruence on every maximal sort, with the stated uniform width bounds. Section~\ref{sec:induct} derives this input using the crucial weakening, expanded cover and incidence properties from Zhuk's results. Constructing those data for arbitrary instances and assembling them with the splitting and normalization steps remain outside the machine certificate. The export checks this conditional outer theorem and checks Theorem~\ref{th:lift} with the group proof included.
+
+\paragraph{Open directions.}
+Theorem~\ref{th:main} establishes template-dependent bounded cohomological width for every finite WNU template, answering Question~13 in the affirmative. Two quantitative and structural questions remain open: determining sharp (or explicit elementary) upper bounds on the minimum sufficient width $k(B)$, and deciding whether every finite Mal'tsev template satisfies the stronger local-to-global modular moment property studied in \cite{reduction}.
 
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng directed the investigation of the general central lifting step and asked whether one could enforce a common lift across all primitive scopes. Codex developed the minimum-rank and transporter arguments, compared their hypotheses with the preceding reductions, drafted the manuscript, and prepared the accompanying formal and finite checks.
+Peiwei Wu and Qian Peng chose to investigate \'O~Conghaile's Question~13 and developed the research strategy through joint discussion. They proposed organizing the induction around the central congruence left after the noncentral descent. At the central lifting step, they asked whether a single choice of lift could satisfy all primitive constraints simultaneously. This question led to the search for a common transporter. They also chose to verify central lifting by connecting it directly to the finite-group coset theorem in Lean. In the authors' assessment, their combined contribution accounts for at least half of the conceptual work.
 
-\begin{thebibliography}{99}\small\raggedright
-\bibitem{bd} A.~Bulatov and V.~Dalmau, A simple algorithm for Mal'tsev constraints, \emph{SIAM J. Comput.} \textbf{36} (2006), 16--27. \href{https://doi.org/10.1137/050628957}{doi:10.1137/050628957}.
-\bibitem{terms} M.~Kozik, A.~Krokhin, M.~Valeriote and R.~Willard, Characterizations of several Maltsev conditions, \emph{Algebra Universalis} \textbf{73} (2015), 205--224. \href{https://doi.org/10.1007/s00012-015-0327-2}{doi:10.1007/s00012-015-0327-2}.
-\bibitem{lp} M.~Lichter and B.~Pago, Limitations of affine integer relaxations for solving constraint satisfaction problems, \emph{52nd International Colloquium on Automata, Languages, and Programming}, LIPIcs \textbf{334} (2025), 166:1--166:17. \href{https://doi.org/10.4230/LIPIcs.ICALP.2025.166}{doi:10.4230/LIPIcs.ICALP.2025.166}.
-\bibitem{oc} A.~\'O~Conghaile, Cohomology in constraint satisfaction and structure isomorphism, \emph{47th International Symposium on Mathematical Foundations of Computer Science}, LIPIcs \textbf{241} (2022), 75:1--75:16. \href{https://doi.org/10.4230/LIPIcs.MFCS.2022.75}{doi:10.4230/LIPIcs.MFCS.2022.75}.
-\bibitem{willard} R.~Willard, Abelian congruences and similarity in varieties with a weak difference term, 2026 revision. \href{https://arxiv.org/abs/2502.20517v4}{arXiv:2502.20517v4}.
-\bibitem{bridges} R.~Willard, Zhuk's bridges, centralizers, and similarity, 2026 revision. \href{https://arxiv.org/abs/2503.03551v2}{arXiv:2503.03551v2}.
-\bibitem{groups} P.~Wu and Q.~Peng, Cohomological consistency on cosets of arbitrary finite groups, version 1.0.0 (2026), Theorem~1. \href{https://doi.org/10.5281/zenodo.24773877}{doi:10.5281/zenodo.24773877}.
-\bibitem{reduction} P.~Wu and Q.~Peng, Local moments and central lifting in cohomological consistency, version 1.0.0 (2026), with companion \emph{Cohomological consistency reduces to Mal'tsev templates}. \href{https://doi.org/10.5281/zenodo.24788160}{doi:10.5281/zenodo.24788160}.
-\bibitem{zhuk} D.~Zhuk, A simplified proof of the CSP Dichotomy Conjecture and XY-symmetric operations, \href{https://arxiv.org/abs/2404.01080v2}{arXiv:2404.01080v2}.
+Codex helped develop the minimum-image argument, the cancellation at a common reference point, and the permutation-transporter formulation. It traced the descent to the cited structural results, drafted and revised the manuscript, and implemented the Lean proofs and finite computations.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{bulatov} A.~A.~Bulatov, A dichotomy theorem for nonuniform CSPs, in \emph{58th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2017)}, 319--330. \doiref{10.1109/FOCS.2017.37}.
+\bibitem{bd} A.~Bulatov and V.~Dalmau, A simple algorithm for Mal'tsev constraints, \emph{SIAM J. Comput.} \textbf{36} (2006), 16--27. \doiref{10.1137/050628957}.
+\bibitem{fm} R.~Freese and R.~McKenzie, \emph{Commutator Theory for Congruence Modular Varieties}, London Mathematical Society Lecture Note Series \textbf{125}, Cambridge University Press, Cambridge, 1987.
+\bibitem{gk} A.~Gkantzounis, Affine hierarchies: exact coefficient heights and algebraic completeness, preprint (2026). \doiref{10.5281/zenodo.24368757}.
+\bibitem{gk14} A.~Gkantzounis, Cohomological $k$-equivalence does not capture graph isomorphism: a negative answer to Question~14 of \'O~Conghaile (2026). \arxivref{2611.26672}.
+\bibitem{goel} D.~Goel, Expanded version of ``Cohomological $k$-Consistency Decides Coset CSPs over All Finite Solvable Groups'', version~2.00 (2026), \href{https://hexagonmath.org/2611.01494v3}{hexagon:2611.01494v3}, \doiref{10.5281/zenodo.24761279} (focused solvable-group version at \href{https://hexagonmath.org/2612.00186v2}{hexagon:2612.00186v2}).
+\bibitem{terms} M.~Kozik, A.~Krokhin, M.~Valeriote and R.~Willard, Characterizations of several Maltsev conditions, \emph{Algebra Universalis} \textbf{73} (2015), 205--224. \doiref{10.1007/s00012-015-0327-2}.
+\bibitem{lp} M.~Lichter and B.~Pago, Limitations of affine integer relaxations for solving constraint satisfaction problems, in \emph{52nd International Colloquium on Automata, Languages, and Programming (ICALP 2025)}, LIPIcs \textbf{334} (2025), 166:1--166:17. \doiref{10.4230/LIPIcs.ICALP.2025.166}.
+\bibitem{oc} A.~\'O~Conghaile, Cohomology in constraint satisfaction and structure isomorphism, in \emph{47th International Symposium on Mathematical Foundations of Computer Science (MFCS 2022)}, LIPIcs \textbf{241} (2022), 75:1--75:16. \doiref{10.4230/LIPIcs.MFCS.2022.75}.
+\bibitem{willard} R.~Willard, Abelian congruences and similarity in varieties with a weak difference term, 2026 revision. \arxivref{2502.20517v4}.
+\bibitem{bridges} R.~Willard, Zhuk's bridges, centralizers, and similarity, 2026 revision. \arxivref{2503.03551v2}.
+\bibitem{groups} P.~Wu and Q.~Peng, Cohomological consistency on cosets of arbitrary finite groups, version~1.0.0 (2026). \doiref{10.5281/zenodo.24773877}. Also available at \href{https://hexagonmath.org/2612.00299v1}{hexagon:2612.00299v1}.
+\bibitem{reduction} P.~Wu and Q.~Peng, Local moments and central lifting in cohomological consistency, version~1.0.0 (2026), with companion \emph{Cohomological consistency reduces to Mal'tsev templates}. \doiref{10.5281/zenodo.24788160}.
+\bibitem{zhuk} D.~Zhuk, A simplified proof of the CSP Dichotomy Conjecture and XY-symmetric operations. \arxivref{2404.01080v2}.
 \end{thebibliography}
 \end{document}
