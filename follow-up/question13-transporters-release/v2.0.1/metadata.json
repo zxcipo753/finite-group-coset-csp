@@ -1,0 +1,118 @@
+{
+  "title": "Permutation transporters and bounded cohomological width",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-05",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      }
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "<p>We resolve Adam Ó Conghaile's Question 13 in full generality: every finite relational template B of finite signature admitting a weak near-unanimity (WNU) polymorphism of any arity s &ge; 2&mdash;without assuming idempotence&mdash;has a constant width k(B) at which cohomological k(B)-consistency (Coh<sub>k(B)</sub>, defined via the greatest fixed point or iterative deletion rounds of Ó Conghaile's Definition 4) decides homomorphism from every finite input structure A to B.</p><p>The proof combines two mechanisms inside a sort-size induction. For central congruences of finite Mal'tsev algebras, a minimum-rank word in the translation monoid of the quotient solution set converts translations into coordinate permutations, and anchoring at a single reference solution cancels all scope-dependent fibre constants simultaneously; surviving local assignments and their integer witnesses then push forward at the same width into a coset instance over symmetric groups of order at most n!, solved by the unrestricted finite-group coset theorem. For noncentral descent, carried-divisor class boxes and cycle-consistent synchronization of root-path bridges establish the required missing-value cover directly.</p><p><strong>Companion formalization and checks (v2.0.1).</strong> The complete proof (<code>Question13.Relational.mfcs2022Question13</code> and <code>decidesByDeletionRounds</code>) is formally verified with zero external structural hypotheses in Lean 4.35.0 across a 294-file transitive local import closure (extending and incorporating 62 verbatim Apache-2.0 files from Dave Goel's pinned v2.00 library; the archive also includes one standalone earlier note <code>PinnedTransport.lean</code>, for 295 <code>.lean</code> files total). The self-contained proof export <code>question13-mfcs.ndjson.gz</code> (compressed SHA-256 <code>0de32c15450da0900bf11a91a6c860e4da171d3ce1c8d1f1de694654bf0e9c93</code>) is independently checked with zero errors by both the Lean 4.35.0 default kernel and <code>nanoda</code> across 35,041 declarations (headline theorems depend only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>; core definitions depend on no axioms). Version 2.0.1 refines the manuscript exposition, aligns Proposition 5.2 and Step 2 directly with the verified missing-value cover and synchronized root-path induction, updates repository documentation, and leaves the verified Lean proof object unchanged.</p><p><strong>Author contributions and use of AI.</strong> Both authors conceived the project, directed the research strategy and verification workflow, reviewed the mathematical arguments, verified the theorem statements and formal audit boundaries, and take full responsibility for the paper. Under the authors' direction, OpenAI Codex assisted with algebraic calculations, proof exploration, finite verification scripts, and the Lean 4 formalization (extending and integrating Goel's upstream Lean library); Google Gemini assisted with independent auditing of definitions and manuscripts, bibliographic checks, and LaTeX typesetting.</p><p>Manuscript license: CC BY 4.0; vendored upstream Lean files in <code>sources/upstream-v2.00</code> retain their Apache-2.0 license. <a href=\"https://github.com/zxcipo753/finite-group-coset-csp/tree/main/follow-up/question13-transporters\">GitHub manuscript and enumerations</a> &middot; <a href=\"https://github.com/zxcipo753/finite-group-coset-csp/tree/main/follow-up/question13-formal\">Lean 4.35.0 sources and verification guide</a>. Correspondence: qianpeng@student.unimelb.edu.au.</p>",
+  "publisher": "Zenodo",
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "version": "2.0.1",
+  "subjects": [
+    {
+      "subject": "constraint satisfaction"
+    },
+    {
+      "subject": "cohomological consistency"
+    },
+    {
+      "subject": "weak near-unanimity polymorphism"
+    },
+    {
+      "subject": "Mal'tsev polymorphism"
+    },
+    {
+      "subject": "central congruence"
+    },
+    {
+      "subject": "permutation groups"
+    },
+    {
+      "subject": "group cosets"
+    },
+    {
+      "subject": "Lean 4"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.4230/LIPIcs.MFCS.2022.75",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.24773877",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.24788160",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.48550/arXiv.2502.20517",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1145/3402029",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.48550/arXiv.2404.01080",
+      "relation_type": {
+        "id": "references"
+      }
+    }
+  ]
+}
