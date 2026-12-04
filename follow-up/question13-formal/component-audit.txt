@@ -1,0 +1,116 @@
+Question13.Geometry.ForkComponents.remainingCover41_iff_componentCases : Question13.Geometry.RemainingCover41 ↔
+  Question13.Geometry.ForkComponents.RemainingComponentCases
+Question13.Geometry.ForkComponents.question13General_of_componentCases : Question13.Geometry.ForkComponents.RemainingComponentCases →
+  Question13.Relational.Question13General
+Question13.Geometry.ForkComponents.relativeZeroForkAlternative {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [DecidableEq X] [Finite X]
+  [∀ (x : X), Finite (D x)] (inh : ∀ (x : X), Nonempty (D x)) (poly : Question13.Coh.Preserves P w)
+  (sd : Question13.Geometry.SubdirectAtoms P) (cc : Question13.Geometry.ClosedPaths P)
+  (irr : ¬Nonempty (Question13.Geometry.ProjectedFailure P)) (zero : Question13.Geometry.ZeroForks P)
+  {U : Question13.Descent.AbsorbingTrace.Restriction D} (dead : ¬Question13.Geometry.TrialSol P U)
+  (each : ∀ (c : P.C), Question13.Descent.AbsorbingTrace.CriticalIn P w c U) :
+  Nonempty (Question13.Geometry.MissingCover P w) ∨ Question13.Geometry.SolutionSubdirect P
+Question13.Geometry.ForkComponents.expansionOfComponentForest {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [Finite X] [DecidableEq X]
+  [∀ (x : X), Finite (D x)] (inh : ∀ (x : X), Nonempty (D x)) (poly : Question13.Coh.Preserves P w)
+  (cr : Question13.Geometry.Crucial P w) (ne : ∀ (c : P.C), (P.rel c).Nonempty)
+  (sd : Question13.Geometry.SubdirectAtoms P) (cc : Question13.Geometry.ClosedPaths P)
+  (irr : ¬Nonempty (Question13.Geometry.ProjectedFailure P)) (rect : Question13.Geometry.RectangularAtoms P)
+  (forest : (Question13.Geometry.ComponentAssembly.incidenceGraph P fun S => ↑S).IsAcyclic) :
+  Nonempty (Question13.Geometry.CrucialExpansion P w)
+Question13.Geometry.ForkComponents.incidentPieceBound {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [Finite X] [DecidableEq X]
+  [∀ (x : X), Finite (D x)] (poly : Question13.Coh.Preserves P w) (sd : Question13.Geometry.SubdirectAtoms P)
+  (cr : Question13.Geometry.Crucial P w) (rect : Question13.Geometry.RectangularAtoms P) (x : X) :
+  Nat.card (Question13.Geometry.ForkComponents.IncidentPieces P (Question13.Geometry.relativeFork P w poly sd rect) x) ≤
+    2 ^ (Nat.card (D x) * Nat.card (D x))
+Question13.Geometry.ForkComponents.liftComponentQuotients {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [DecidableEq X]
+  (poly : Question13.Coh.Preserves P w) (sd : Question13.Geometry.SubdirectAtoms P)
+  (rect : Question13.Geometry.RectangularAtoms P)
+  (essential : ∀ (c : P.C), Question13.Geometry.EssentialTuple (P.rel c))
+  (θ : (x : X) → Question13.Descent.Congruence (w x))
+  (chosen : ∀ (x : X), (θ x).toSetoid = ⊥ ∨ Question13.Descent.Monolith (θ x)) (q : (x : X) → Quotient (θ x).toSetoid) :
+  (∃ f ∈ P.Sol, ∀ (x : X), (θ x).label (f x) = q x) ↔
+    ∀ (S : Question13.Geometry.ForkComponents.Pieces (Question13.Geometry.relativeFork P w poly sd rect)),
+      ∃ g ∈ (Question13.Geometry.subsystem P ↑S).Sol,
+        ∀ (x : X), Question13.Geometry.ComponentAssembly.Active P (↑S) x → (θ x).label (g x) = q x
+Question13.Geometry.ForkComponents.monolithQuotientShrinks {s : ℕ} {A : Type} [Finite A] {op : (Fin s → A) → A}
+  (θ : Question13.Descent.Congruence op) (m : Question13.Descent.Monolith θ) :
+  Nat.card (Quotient θ.toSetoid) < Nat.card A
+Question13.Geometry.ForkComponents.liftSharedBoundary {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [Finite X] [DecidableEq X]
+  (poly : Question13.Coh.Preserves P w) (sd : Question13.Geometry.SubdirectAtoms P)
+  (rect : Question13.Geometry.RectangularAtoms P)
+  (essential : ∀ (c : P.C), Question13.Geometry.EssentialTuple (P.rel c))
+  (θ : (x : X) → Question13.Descent.Congruence (w x))
+  (chosen : ∀ (x : X), (θ x).toSetoid = ⊥ ∨ Question13.Descent.Monolith (θ x)) (q : (x : X) → Quotient (θ x).toSetoid)
+  (legal :
+    q ∈
+      (Question13.Geometry.ForkComponents.quotientProblem (Question13.Geometry.relativeFork P w poly sd rect) θ).Sol) :
+  ∃ f ∈ P.Sol,
+    ∀ (x : X),
+      Question13.Geometry.ForkComponents.Shared (Question13.Geometry.relativeFork P w poly sd rect) x →
+        (θ x).label (f x) = q x
+Question13.Geometry.ForkComponents.quotientProblemEquisatisfiable {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [Finite X] [DecidableEq X]
+  (poly : Question13.Coh.Preserves P w) (sd : Question13.Geometry.SubdirectAtoms P)
+  (rect : Question13.Geometry.RectangularAtoms P)
+  (essential : ∀ (c : P.C), Question13.Geometry.EssentialTuple (P.rel c))
+  (θ : (x : X) → Question13.Descent.Congruence (w x))
+  (chosen : ∀ (x : X), (θ x).toSetoid = ⊥ ∨ Question13.Descent.Monolith (θ x)) :
+  (Question13.Geometry.ForkComponents.quotientProblem (Question13.Geometry.relativeFork P w poly sd rect)
+          θ).Sol.Nonempty ↔
+    P.Sol.Nonempty
+'Question13.Geometry.zeroForkGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.adjacentSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.pieceConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.adjacentOfEqualFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.relativeRowsConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.uniformPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.fullOrMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.nonemptySortOfUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.expansionOfUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.relativeUniformAlternative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.ForkComponents.relativeZeroForkAlternative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.ForkComponents.samePiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.distinguishForks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentAssembly.synchronizedMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentAssembly.synchronizedAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentAssembly.minimalConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentAssembly.MinimalConflict.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentAssembly.MinimalConflict.obstructsForest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.ForkComponents.expansionOrConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.boundaryForkDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.primeChildrenWithDifferentForks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.ForkComponents.remainingCover41_iff_componentCases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.ForkComponents.question13General_of_componentCases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.ForkComponents.expansionOfComponentForest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.ForkComponents.incidentPieceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.failedSimultaneousRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.commonValueClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.interfaceFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.uniqueTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.replaceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.liftComponentQuotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.monolithQuotientShrinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.quotientScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.quotientPreserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.liftSharedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.quotientProblemEquisatisfiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

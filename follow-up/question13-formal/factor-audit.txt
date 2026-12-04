@@ -1,0 +1,86 @@
+Question13.Geometry.commonNoncentralFactor {I : Type} {s : ℕ} {D : I → Type} {v : Question13.Coh.Operation D (Fin s)}
+  {R : Set (Question13.Geometry.Assign D)} [∀ (n : I), Finite (D n)] (m : Question13.Geometry.MalcevOnRelation R)
+  (closed : Question13.Geometry.GloballyClosed v R) (ess : Question13.Geometry.EssentialTuple R) (i j k : I)
+  (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (sd : ∀ (n : I) (a : D n), ∃ r ∈ R, r n = a)
+  (θ : Question13.Descent.Congruence (v i)) (mono : Question13.Descent.Monolith θ)
+  (nc : ¬Question13.Descent.CentralMod (v i) θ.toSetoid ⊥)
+  (zeroFork : ∀ (a b : D i), Question13.Descent.Fork R i a b → a = b) :
+  have C := Question13.Geometry.termCentralizer θ;
+  ⊥ < C.toSetoid ∧
+    C.toSetoid < ⊤ ∧
+      ∃ f,
+        Function.Surjective f ∧
+          (∀ (a : Fin s → D j), f (v j a) = C.onQuotient fun n => f (a n)) ∧ ∀ r ∈ R, f (r j) = C.label (r i)
+Question13.Geometry.centralizerQuotientIso {I : Type} {D : I → Type} {s : ℕ} {w : Question13.Coh.Operation D (Fin s)}
+  {R : Set (Question13.Geometry.Assign D)} (m : Question13.Geometry.MalcevOnRelation R)
+  (closed : Question13.Geometry.GloballyClosed w R) (ess : Question13.Geometry.EssentialTuple R) (i j : I) (ne : i ≠ j)
+  (sd : ∀ (n : I) (a : D n), ∃ r ∈ R, r n = a) (α : Question13.Descent.Congruence (w i))
+  (β : Question13.Descent.Congruence (w j)) (ma : Question13.Descent.Monolith α) (mb : Question13.Descent.Monolith β)
+  (stableI : Question13.Geometry.RespectsTernary (m.op i) α.toSetoid)
+  (stableJ : Question13.Geometry.RespectsTernary (m.op j) β.toSetoid)
+  (zi : ∀ (a b : D i), Question13.Descent.Fork R i a b → a = b)
+  (zj : ∀ (a b : D j), Question13.Descent.Fork R j a b → a = b) :
+  have C := Question13.Geometry.termCentralizer α;
+  have E := Question13.Geometry.termCentralizer β;
+  ∃ e,
+    (∀ r ∈ R, e (C.label (r i)) = E.label (r j)) ∧
+      ∀ (a : Fin s → Quotient C.toSetoid), e (C.onQuotient a) = E.onQuotient fun n => e (a n)
+Question13.Geometry.subdirectOfZeroForks {X Y : Type} {D : X → Type} {s : ℕ} {P : Question13.Coh.Instance X D}
+  {w : Question13.Coh.Operation D (Fin s)} [Finite X] [DecidableEq X] [Finite Y] [DecidableEq Y]
+  [∀ (x : X), Finite (D x)] {parent : Y → X} {J : Question13.Coh.Instance Y (D ∘ parent)}
+  (exp : Question13.Geometry.ExpandedAtoms P parent J) (inh : ∀ (x : X), Nonempty (D x))
+  (cc : Question13.Geometry.ClosedPaths P) (irr : ¬Nonempty (Question13.Geometry.ProjectedFailure P))
+  (connected : ∀ (x y : Y), Question13.Paths.Path J x y) (stableJ : Question13.Coh.Preserves J fun y => w (parent y))
+  (sd : Question13.Geometry.SubdirectAtoms P) (ess : ∀ (c : J.C), Question13.Geometry.EssentialTuple (J.rel c))
+  (θ : (y : Y) → Question13.Descent.Congruence (w (parent y))) (mono : ∀ (y : Y), Question13.Descent.Monolith (θ y))
+  (m : (c : J.C) → Question13.Geometry.MalcevOnRelation (J.rel c))
+  (stable : ∀ (c : J.C) (i : ↥(J.scope c)), Question13.Geometry.RespectsTernary ((m c).op i) (θ ↑i).toSetoid)
+  (zero : ∀ (c : J.C) (i : ↥(J.scope c)) (a b : (D ∘ parent) ↑i), Question13.Descent.Fork (J.rel c) i a b → a = b)
+  (nc : ∃ z, ¬Question13.Descent.CentralMod (w (parent z)) (θ z).toSetoid ⊥) : Question13.Geometry.SolutionSubdirect J
+Question13.Geometry.missingCoverOfPrimePathChildren {X : Type} {D : X → Type} {s p : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [Finite X] [DecidableEq X]
+  [∀ (x : X), Finite (D x)] [Fact (Nat.Prime p)] (z : X) (label : D z → ZMod p) (arity : ↑s = 1)
+  (linear : ∀ (u : Fin s → D z), label (w z u) = ∑ n, label (u n)) (inh : ∀ (x : X), Nonempty (D x))
+  (hw : ∀ (x : X), Question13.Relational.WNU (w x)) (poly : Question13.Coh.Preserves P w)
+  (cr : Question13.Geometry.Crucial P w) (sd : Question13.Geometry.SubdirectAtoms P)
+  (cc : Question13.Geometry.ClosedPaths P) (irr : ¬Nonempty (Question13.Geometry.ProjectedFailure P))
+  (rect : Question13.Geometry.RectangularAtoms P)
+  (child :
+    ∀ (F : Question13.Coh.Instance X D),
+      Question13.Paths.Weaker P id F →
+        Question13.Coh.Preserves F w →
+          ∀ (b : ZMod p),
+            have U := Question13.Geometry.TreeReduction.Hull P (Question13.Geometry.rootFiber z label b);
+            (∀ (x : X), (U x).Nonempty) →
+              ¬Question13.Geometry.TrialSol F U →
+                (∀ (c : F.C), Question13.Descent.AbsorbingTrace.CriticalIn F w c U) →
+                  Nonempty (Question13.Geometry.MissingCover F w) ∨
+                    (∀ (x y : X), Question13.Paths.Path F x y) ∧
+                      ∃ K q, Question13.Geometry.DeterministicLabels F q ∧ ∃ y a b, q y a ≠ q y b) :
+  Nonempty (Question13.Geometry.MissingCover P w)
+Question13.Geometry.MixedProjectionTrial.noCommonMalcev :
+  ¬Nonempty (Question13.Geometry.MalcevOnRelation {u | Question13.Geometry.MixedProjectionTrial.row u})
+'Question13.Geometry.AxisMatrix.mono' does not depend on any axioms
+'Question13.Geometry.complementCorner' depends on axioms: [Classical.choice, Quot.sound]
+'Question13.Geometry.twoSupportCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.twoSupportNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.nonabelianMonolithInFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.noncentralNeighborFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.noncentralNeighborRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.termCentralizer_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.termCentralizer_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.commonNoncentralFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.liftMonolithPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.centralizerTransfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.centralizerQuotientIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.labelsOnPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.subdirectOfLabelPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.centralizerLabelsOnAtoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.nonconstantCentralizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.subdirectOfZeroForks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.missingCoverOfPrimePathChildren' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.MixedProjectionTrial.specialWNU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.MixedProjectionTrial.complete' depends on axioms: [propext]
+'Question13.Geometry.MixedProjectionTrial.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.MixedProjectionTrial.binarySupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.MixedProjectionTrial.noCommonMalcev' depends on axioms: [propext, Classical.choice, Quot.sound]

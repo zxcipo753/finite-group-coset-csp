@@ -1,0 +1,153 @@
+Question13.Geometry.CriticalRectangles.binaryRootRectangle {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [Fintype X] [DecidableEq X]
+  [∀ (x : X), Finite (D x)] (inh : ∀ (x : X), Nonempty (D x)) (hw : ∀ (x : X), Question13.Relational.WNU (w x))
+  (sp : ∀ (x : X), Question13.Special.IsSpecial (w x)) (poly : Question13.Coh.Preserves P w)
+  (cr : Question13.Geometry.Crucial P w) (sd : Question13.Geometry.SubdirectAtoms P)
+  (cc : Question13.Geometry.ClosedPaths P) (irr : ¬Nonempty (Question13.Geometry.ProjectedFailure P)) (z : X)
+  (B : Set (D z)) (ne : B.Nonempty) (proper : ∃ a, a ∉ B)
+  (closed : ∀ (v : Fin s → D z), (∀ (i : Fin s), v i ∈ B) → w z v ∈ B)
+  (word : Question13.Descent.AbsorbingTrace.WTerm s (Fin 2))
+  (fromB : Question13.Descent.AbsorbingTrace.UnaryAbsorbs (w z) word B Set.univ)
+  (smaller :
+    have V := Question13.Geometry.TreeReduction.Hull P (Question13.Geometry.TreeReduction.PairTrials.rootBox z B);
+    ∑ x, Nat.card ↑(V x) < ∑ x, Nat.card (D x) →
+      ∀ (J : Question13.Coh.Instance X D),
+        Question13.Paths.Weaker P id J →
+          Question13.Coh.Preserves J w →
+            Question13.Geometry.ClosedPaths J →
+              ¬Nonempty (Question13.Geometry.ProjectedFailure J) →
+                Question13.Geometry.TreeReduction.OneConsistent J V →
+                  ¬Question13.Geometry.TrialSol J V →
+                    (∀ (d : J.C), Question13.Descent.AbsorbingTrace.CriticalIn J w d V) →
+                      Question13.Geometry.RectangularAtoms J ∧
+                        (Question13.Geometry.SolutionSubdirect J ∨
+                          Nonempty (Question13.Geometry.CriticalRectangles.RelativeLinkedExpansion J w V))) :
+  Question13.Geometry.RectangularAtoms P
+Question13.Geometry.CriticalRectangles.ternaryRootRepair {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)} [Fintype X] [DecidableEq X]
+  [∀ (x : X), Finite (D x)] (inh : ∀ (x : X), Nonempty (D x)) (sd : Question13.Geometry.SubdirectAtoms P)
+  (cc : Question13.Geometry.ClosedPaths P) (poly : Question13.Coh.Preserves P w) (cr : Question13.Geometry.Crucial P w)
+  (z : X) (B : Set (D z)) (ne : B.Nonempty) (proper : ∃ a, a ∉ B)
+  (word : Question13.Descent.AbsorbingTrace.WTerm s (Fin 3))
+  (absorb : Question13.Descent.AbsorbingTrace.UnaryAbsorbs (w z) word B Set.univ) :
+  have V := Question13.Geometry.TreeReduction.Hull P (Question13.Geometry.TreeReduction.PairTrials.rootBox z B);
+  ∑ x, Nat.card ↑(V x) < ∑ x, Nat.card (D x) ∧
+    Question13.Geometry.TreeReduction.OneConsistent P V ∧
+      (∀ (x : X), (V x).Nonempty) ∧
+        ∀ (c : P.C),
+          Question13.Descent.AbsorbingTrace.CriticalIn P w c V ↔
+            ∀ (x y : X), ∃ a ∈ (Question13.Geometry.CriticalRectangles.marked P w c).Sol, a x ∈ V x ∧ a y ∈ V y
+Question13.Geometry.CriticalRectangles.uniformCriticalRepair (n s : ℕ) (hs : 0 < s) :
+  ∃ m,
+    0 < m ∧
+      ∀ {X : Type} [Finite X] [inst : DecidableEq X] {D : X → Type} [∀ (x : X), Finite (D x)]
+        (P : Question13.Coh.Instance X D) (w : Question13.Coh.Operation D (Fin s))
+        (U V : Question13.Descent.AbsorbingTrace.Restriction D) (c : P.C),
+        (∀ (x : X), Nat.card (D x) ≤ n) →
+          Question13.Coh.Preserves P w →
+            Question13.Descent.AbsorbingTrace.CriticalIn P w c U →
+              V ≤ U →
+                ¬Question13.Geometry.TrialSol P V →
+                  (∀ (x : X) (v : Fin s → D x), (∀ (i : Fin s), v i ∈ V x) → w x v ∈ V x) →
+                    (∀ (x : X) (v : Fin s → D x), (∀ (i : Fin s), v i ∈ U x) → w x v ∈ U x) →
+                      (∀ (x : X), ∃ a u, Question13.Descent.AbsorbingTrace.UnaryAbsorbs (w x) u (V x) (U x)) →
+                        (Question13.Descent.AbsorbingTrace.CriticalIn P w c V ↔
+                          ∀ (T : Finset X),
+                            T.card < m →
+                              ∃ g ∈ (Question13.Geometry.CriticalRectangles.marked P w c).Sol,
+                                (∀ (x : X), g x ∈ U x) ∧ ∀ x ∈ T, g x ∈ V x)
+Question13.Geometry.BoundaryArity.unboundedSharedArity (n : ℕ) :
+  have Q :=
+    Question13.Geometry.ForkComponents.quotientProblem (Question13.Geometry.BoundaryArity.δ✝ n) fun x =>
+      Question13.Geometry.BoundaryArity.kernel false;
+  ¬Q.Arity n
+Question13.Geometry.ForkComponents.acceptsWindows {X : Type} {D E : X → Type} {s : ℕ} {P : Question13.Coh.Instance X D}
+  {w : Question13.Coh.Operation D (Fin s)}
+  (δ : (v : Question13.Geometry.Node P) → Question13.Descent.Congruence (w v.fst)) [Finite X] [DecidableEq X]
+  [∀ (x : X), Finite (D x)] {k l b q n r : ℕ} (width : Question13.Induction.Width n s r l)
+  (hw : ∀ (x : X), Question13.Relational.WNU (w x)) (poly : Question13.Coh.Preserves P w)
+  (size : ∀ (x : X), Nat.card (D x) ≤ n + 1) (hr : 1 ≤ r) (rl : r ≤ l) (ar : P.Arity r)
+  (full :
+    ∀ (S : Question13.Geometry.ForkComponents.Pieces δ),
+      Question13.Geometry.SolutionSubdirect (Question13.Geometry.subsystem P ↑S))
+  (f : (x : X) → D x → E x) (budget : max q (b + l) ≤ k) (ok : Question13.Coh.accepts P k) :
+  Question13.Coh.accepts (Question13.Geometry.ForkComponents.windowProblem δ f b) q
+Question13.Geometry.CriticalRectangles.nonrectangularTrial {X : Type} {D : X → Type} {s : ℕ}
+  {P : Question13.Coh.Instance X D} {w : Question13.Coh.Operation D (Fin s)}
+  {V : Question13.Descent.AbsorbingTrace.Restriction D} [Finite X] [DecidableEq X] [∀ (x : X), Finite (D x)]
+  (inh : ∀ (x : X), Nonempty (D x)) (poly : Question13.Coh.Preserves P w) (dead : ¬Question13.Geometry.TrialSol P V)
+  {c : P.C} (critical : Question13.Descent.AbsorbingTrace.CriticalIn P w c V) (i : ↥(P.scope c))
+  (bad : ¬Question13.Descent.Rectangular (P.rel c) i) :
+  ∃ a,
+    (∀ (x : X), a x ∈ V x) ∧
+      a ∉ Question13.Geometry.cylinder P c ∧
+        ∀ U ≤ V,
+          (∀ (x : X), a x ∈ U x) →
+            ∃ J,
+              Question13.Paths.Weaker P id J ∧
+                Question13.Coh.Preserves J w ∧
+                  ¬Question13.Geometry.TrialSol J U ∧
+                    (∀ (d : J.C), Question13.Descent.AbsorbingTrace.CriticalIn J w d U) ∧
+                      ∃ d j, ↑j = ↑i ∧ ¬Question13.Descent.Rectangular (J.rel d) j
+'Question13.Geometry.CriticalRectangles.subsetCorners' does not depend on any axioms
+'Question13.Geometry.CriticalRectangles.cornersClosed' depends on axioms: [Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.cornersSingleton' depends on axioms: [Quot.sound]
+'Question13.Geometry.CriticalRectangles.commonCorners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.cornersMap' does not depend on any axioms
+'Question13.Geometry.CriticalRectangles.commonImageSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.rectangularFromImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.fullRectangularFromImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.CriticalRectangles.primeImageCorners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.retainedNonrectangular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.CriticalRectangles.nonrectangularTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.upperRowStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.markedWeaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.markedPreserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.markedSol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.criticalInIffMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.absorbingIntersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.CriticalRectangles.criticalInOfBoundedRepairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.CriticalRectangles.uniformAbsorber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.uniformCriticalRepair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.CriticalRectangles.linkedAlternativeImpossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.CriticalRectangles.binaryRepairFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.binaryRepairFromSmaller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.TreeReduction.PairTrials.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.PairTrials.pathToMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.PairTrials.pairOfMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.PairTrials.profileRealizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.TreeReduction.PairTrials.profileMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.PairTrials.ternaryTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.PairTrials.ternaryHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.rootHullStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.binaryRootRectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CriticalRectangles.ternaryRootRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentPins.widthOnActive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentPins.separateAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentPins.pinnedProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentPins.linkedOrSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ComponentPins.linkedRowsSaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.BoundaryArity.specialWNU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.BoundaryArity.subdirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.BoundaryArity.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.BoundaryArity.actualFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.BoundaryArity.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.BoundaryArity.unboundedSharedArity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.windowArity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ForkComponents.acceptsWindows' depends on axioms: [propext, Classical.choice, Quot.sound]

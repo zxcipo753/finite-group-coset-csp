@@ -289,3 +289,94 @@ theorem fullTreeRoot [DecidableEq X] (P : Instance X D) (sd : SubdirectAtoms P)
 
 end
 end Question13.Geometry.TreeReduction
+
+namespace Question13.Geometry.TreeReduction.Query
+open Coh
+noncomputable section
+variable {X : Type} {D : X → Type} {P : Instance X D} {x : X}
+
+private def AllPorts (A : Query P x) : Prop :=
+  ∀ {y} (v : Port x A.V y) (b : D y), ∃ a f, A.fits a f ∧ readPort a f v = b
+
+private theorem AllPorts.rootRows {A : Query P x} (all : AllPorts A) (a : D x) :
+    ∃ f, A.fits a f := by
+  obtain ⟨a',f,h,e⟩ := all (.inl ⟨rfl⟩) a
+  exact (show a' = a from e) ▸ ⟨f,h⟩
+
+private theorem graftAllPorts (A : Query P x) {I : Type} [Finite I] {z : I → X}
+    (B : (i : I) → Query P (z i)) (joint : (i : I) → Port x A.V (z i))
+    (ha : AllPorts A) (hb : ∀ i, AllPorts (B i)) : AllPorts (graft A B joint) := by
+  classical
+  let combine (f : (y : X) → A.V y → D y) (g : (i : I) → (y : X) → (B i).V y → D y)
+      (y : X) : A.V y ⊕ ((i : I) × (B i).V y) → D y
+    | .inl v => f y v
+    | .inr ⟨i,v⟩ => g i y v
+  have rows {a : D x} {f : (y : X) → A.V y → D y} (base : A.fits a f)
+      {g : (i : I) → (y : X) → (B i).V y → D y}
+      (child : ∀ i, (B i).fits (readPort a f (joint i)) (g i)) :
+      (graft A B joint).fits a (combine f g) :=
+    (fits_graft A B joint _ _).mpr ⟨base,child⟩
+  have extend (a : D x) (f : (y : X) → A.V y → D y) :
+      ∃ g : (i : I) → (y : X) → (B i).V y → D y,
+        ∀ i, (B i).fits (readPort a f (joint i)) (g i) :=
+    Classical.axiomOfChoice fun i => AllPorts.rootRows (A := B i) (hb i) _
+  rintro y (e | v) b
+  · obtain ⟨rfl⟩ := e
+    obtain ⟨f,base⟩ := AllPorts.rootRows (A := A) ha b
+    obtain ⟨g,child⟩ := extend b f
+    exact ⟨b,combine f g,rows base child,rfl⟩
+  · rcases v with v | ⟨i,v⟩
+    · obtain ⟨a,f,base,hit⟩ := ha (.inr v) b
+      obtain ⟨g,child⟩ := extend a f
+      exact ⟨a,combine f g,rows base child,hit⟩
+    · obtain ⟨r,t,localRows,hit⟩ := hb i (.inr v) b
+      obtain ⟨a,f,base,atJoint⟩ := ha (joint i) r
+      obtain ⟨g,child⟩ := extend a f
+      let u := Function.update g i t
+      have good (j : I) : (B j).fits (readPort a f (joint j)) (u j) := by
+        by_cases e : j = i
+        · subst j; simpa [u,atJoint] using localRows
+        · simpa [u,Function.update_of_ne e] using child j
+      exact ⟨a,combine f u,rows base good,by simpa [combine,u,readPort] using hit⟩
+
+private theorem singleAllPorts [DecidableEq X] (sd : SubdirectAtoms P) (c : P.C) (i : P.scope c) :
+    AllPorts (single c i) := by
+  have rows (t : Local D (P.scope c)) (ht : t ∈ P.rel c) :
+      (single c i).fits (t i) (fun y v => t ⟨y,v.down.1⟩) := by
+    intro _
+    change (fun j => readPort (t i) (fun y v => t ⟨y,v.down.1⟩) (position c i j)) ∈ P.rel c
+    simpa only [read_position] using ht
+  rintro y (h | v) b
+  · obtain ⟨rfl⟩ := h
+    obtain ⟨t,ht,e⟩ := sd c i b
+    exact ⟨_,_,rows t ht,e⟩
+  · obtain ⟨t,ht,e⟩ := sd c ⟨y,v.down.1⟩ b
+    exact ⟨_,_,rows t ht,e⟩
+
+/-- Every vertex, including a private vertex deep in a grafted branch,
+has every value in a global solution of the unrestricted tree. -/
+theorem fullTreeVertex [DecidableEq X] (sd : SubdirectAtoms P) (T : Tree P x)
+    (v : (compile T).Vertex) (b : D v.1) :
+    ∃ f ∈ (compile T).toInstance.Sol, f v = b := by
+  have h : AllPorts (compile T) := by
+    clear b v
+    induction T with
+    | leaf x =>
+      rintro y (e | u) b
+      · obtain ⟨rfl⟩ := e
+        exact ⟨b,fun _ => Empty.elim,fun c => c.elim,rfl⟩
+      · exact u.elim
+    | glue l r hl hr => exact graftAllPorts _ _ _ hl (fun _ => hr)
+    | atom c i branch ih => exact graftAllPorts _ _ _ (singleAllPorts sd c i) ih
+  obtain ⟨a,g,rows,e⟩ := h v.2 b
+  exact ⟨fun j => readPort a g j.2,rows,e⟩
+
+theorem distinctParents (A : Query P x) (c : A.toInstance.C) :
+    Function.Injective (fun j : A.toInstance.scope c => A.parent j.1) := by
+  intro u v e
+  obtain ⟨i,rfl⟩ := A.slot_surjective c u
+  obtain ⟨j,rfl⟩ := A.slot_surjective c v
+  exact congrArg (A.slot c) (Subtype.ext e)
+
+end
+end Question13.Geometry.TreeReduction.Query

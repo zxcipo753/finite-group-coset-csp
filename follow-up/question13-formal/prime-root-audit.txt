@@ -1,0 +1,73 @@
+Question13.Geometry.remainingCover41_iff_outsidePrimeRoot :
+  Question13.Geometry.RemainingCover41 ↔ Question13.Geometry.RemainingOutsidePrimeRoot
+Question13.Geometry.question13General_of_outsidePrimeRoot : Question13.Geometry.RemainingOutsidePrimeRoot →
+  Question13.Relational.Question13General
+Question13.Geometry.missingCoverOfPrimeChildren {X : Type} {D : X → Type} {s p : ℕ} {P : Question13.Coh.Instance X D}
+  {w : Question13.Coh.Operation D (Fin s)} [Finite X] [DecidableEq X] [∀ (x : X), Finite (D x)] [Fact (Nat.Prime p)]
+  (z : X) (label : D z → ZMod p) (arity : ↑s = 1) (linear : ∀ (u : Fin s → D z), label (w z u) = ∑ n, label (u n))
+  (inh : ∀ (x : X), Nonempty (D x)) (hw : ∀ (x : X), Question13.Relational.WNU (w x))
+  (poly : Question13.Coh.Preserves P w) (cr : Question13.Geometry.Crucial P w)
+  (sd : Question13.Geometry.SubdirectAtoms P) (cc : Question13.Geometry.ClosedPaths P)
+  (irr : ¬Nonempty (Question13.Geometry.ProjectedFailure P)) (rect : Question13.Geometry.RectangularAtoms P)
+  (child :
+    ∀ (F : Question13.Coh.Instance X D),
+      Question13.Paths.Weaker P id F →
+        Question13.Coh.Preserves F w →
+          ∀ (b : ZMod p),
+            have U := Question13.Geometry.TreeReduction.Hull P (Question13.Geometry.rootFiber z label b);
+            (∀ (x : X), (U x).Nonempty) →
+              ¬Question13.Geometry.TrialSol F U →
+                (∀ (c : F.C), Question13.Descent.AbsorbingTrace.CriticalIn F w c U) →
+                  Nonempty (Question13.Geometry.MissingCover F w) ∨ Question13.Geometry.SolutionSubdirect F) :
+  Nonempty (Question13.Geometry.MissingCover P w)
+Question13.Geometry.mixedProjectionExact {I : Type} {D : I → Type} {s : ℕ} {w : Question13.Coh.Operation D (Fin s)}
+  {R : Set (Question13.Geometry.Assign D)} [Finite I] (m : Question13.Geometry.MalcevOnRelation R)
+  (closed : Question13.Geometry.GloballyClosed w R) (pcSort : I → Prop)
+  (complete : ∀ (i : I), pcSort i → Question13.Geometry.BinaryPolynomialComplete (w i))
+  (onto : ∀ (i : I), pcSort i → ∀ (a : D i), ∃ r ∈ R, r i = a) (t : Question13.Geometry.Assign D) :
+  t ∈ R ↔ (∃ r ∈ R, ∀ (i : I), ¬pcSort i → r i = t i) ∧ ∀ (i : I), pcSort i → ∀ (j : I), ∃ r ∈ R, r i = t i ∧ r j = t j
+Question13.Geometry.criticalRowBinaryAtPC {s : ℕ} {X : Type} [Finite X] [DecidableEq X] {E : X → Type}
+  {P : Question13.Coh.Instance X E} {v : Question13.Coh.Operation E (Fin s)}
+  (mal : Question13.Retraction.MalcevCompatible P) (poly : Question13.Coh.Preserves P v)
+  (critical : Question13.Geometry.Crucial P v) (sd : Question13.Geometry.SubdirectAtoms P) (c : P.C) (i : ↥(P.scope c))
+  (pc : Question13.Geometry.BinaryPolynomialComplete (v ↑i)) : (P.scope c).card ≤ 2
+'Question13.Geometry.ClassGluing.hullMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ClassGluing.classClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ClassGluing.sameClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ClassGluing.primeAffineSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ClassGluing.affineClassShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.ClassGluing.affineClassConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.SplitLabels.uniqueOfReverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.SplitLabels.faithfulOfSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.FaithfulLabels.bridgeOfCommonLabel' depends on axioms: [Classical.choice]
+'Question13.Geometry.commonCriticalSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.faithfulLabelsOfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.sumTwoExceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.primeObservationScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.labelsOfPrimeObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.AffineRoot.incidenceLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.AffineRoot.labelRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.AffineRoot.expansionOfLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.PrimeRootObstruction.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.remainingCover41_iff_outsidePrimeRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.question13General_of_outsidePrimeRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.Query.fullTreeVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.Query.distinctParents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.Attachment.subdirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.TreeReduction.Attachment.distinctParents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.primeRootOfTrials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.primeRootOfEmptyHulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.rectangularAtoms_of_malcev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.primeHullStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.CrucialExpansion.missingCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.missingCoverOfPrimeChildren' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.noPolynomiallyCompleteAffineQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.primeSubdirectGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.pcPrimeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.liftBinaryPolynomial' depends on axioms: [Classical.choice, Quot.sound]
+'Question13.Geometry.mergeThreeRepairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.mixedProjectionExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.criticalRowBinaryAtPC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.pcSynchronizedCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
