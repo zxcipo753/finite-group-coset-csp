@@ -1,0 +1,81 @@
+Question13.Coh.Paper.deletion_mono {X : Type} [DecidableEq X] {D : X → Type} {k : ℕ} (P : Coh.Instance X D) :
+  Monotone (Coh.Paper.deletion P)
+Question13.Coh.Paper.greatest_fixed {X : Type} [DecidableEq X] {D : X → Type} {k : ℕ} (P : Coh.Instance X D) :
+  Coh.Paper.deletion P (Coh.Paper.greatest P k) = Coh.Paper.greatest P k
+Question13.Coh.Paper.greatest_of_fixed {X : Type} [DecidableEq X] {D : X → Type} {k : ℕ} (P : Coh.Instance X D)
+  {S : Coh.Kept D k} (fixed : Coh.Paper.deletion P S = S) : S ≤ Coh.Paper.greatest P k
+Question13.Coh.Paper.rounds_stabilize {X : Type} [DecidableEq X] {D : X → Type} {k : ℕ} [Finite X]
+  [∀ (x : X), Finite (D x)] (P : Coh.Instance X D) : ∃ n, ∀ m ≥ n, Coh.Paper.rounds P k m = Coh.Paper.greatest P k
+Question13.Coh.Paper.family_postfixed {X : Type} [DecidableEq X] {D : X → Type} {k : ℕ} {P : Coh.Instance X D}
+  (F : Coh.Family P k) : F.kept ≤ Coh.Paper.deletion P F.kept
+Question13.Coh.Paper.acceptsDefinition4_iff {X : Type} [DecidableEq X] {D : X → Type} {k : ℕ} (P : Coh.Instance X D) :
+  Coh.Paper.acceptsDefinition4 P k ↔ Coh.accepts P k
+Question13.Relational.legal_iff_partialHom {σ : Signature} {X A : Type} [Finite X] [DecidableEq X] (I : Structure σ X)
+  (B : Structure σ A) {U : Finset X} (t : Coh.Local (fun x => A) U) :
+  (toInstance I B).Legal t ↔
+    ∀ (r : σ.Symbol), ∀ a ∈ I r, ∀ (ha : ∀ (j : Fin (σ.arity r)), a j ∈ U), (fun j => t ⟨a j, ⋯⟩) ∈ B r
+Question13.Geometry.LinearDescent.Fibres.privateClassPropagation :
+  Geometry.LinearDescent.Fibres.RemainingPrivateClassPropagation
+Question13.Geometry.LinearDescent.Fibres.crucialCoverExistence : Geometry.CrucialCoverExistence
+Question13.Geometry.LinearDescent.Fibres.question13General : Question13General
+Question13.Relational.question13 (σ : Signature) (A : Type) [Finite A] (B : Structure σ A)
+  (poly : ∃ s w, OneException w ∧ PreservesTemplate B w) :
+  ∃ k,
+    1 ≤ k ∧
+      bound σ ≤ k ∧
+        ∀ (X : Type) [inst : Finite X] [inst_1 : DecidableEq X] (I : Structure σ X),
+          (∃ f, Hom I B f) ↔ Coh.Paper.acceptsDefinition4 (toInstance I B) k
+Question13.Relational.mfcs2022Question13 : MFCSQuestion13
+Question13.Relational.decidesByDeletionRounds (σ : Signature) (A : Type) [Finite A] (B : Structure σ A)
+  (poly : ∃ s w, OneException w ∧ PreservesTemplate B w) :
+  ∃ k,
+    ∀ (X : Type) [inst : Finite X] [inst_1 : DecidableEq X] (I : Structure σ X),
+      ∃ n, ∀ m ≥ n, (∃ C, (Coh.Paper.rounds (toInstance I B) k m C).Nonempty) ↔ ∃ f, Hom I B f
+Question13.Coh.Paper.Forth {X : Type} [DecidableEq X] {D : X → Type} {k : ℕ} (S : Coh.Kept D k) (U : Coh.Ctx X k)
+  (s : Coh.Local D ↑U) : Prop
+Question13.Coh.Paper.ZExt {X : Type} {D : X → Type} {k : ℕ} (S : Coh.Kept D k) (U : Coh.Ctx X k) (s : Coh.Local D ↑U) :
+  Prop
+Question13.Coh.Paper.deletion {X : Type} [DecidableEq X] {D : X → Type} {k : ℕ} (P : Coh.Instance X D)
+  (S : Coh.Kept D k) : Coh.Kept D k
+Question13.Coh.Paper.greatest {X : Type} [DecidableEq X] {D : X → Type} (P : Coh.Instance X D) (k : ℕ) : Coh.Kept D k
+Question13.Coh.Paper.rounds {X : Type} [DecidableEq X] {D : X → Type} (P : Coh.Instance X D) (k a✝ : ℕ) : Coh.Kept D k
+Question13.Coh.Paper.acceptsDefinition4 {X : Type} [DecidableEq X] {D : X → Type} (P : Coh.Instance X D) (k : ℕ) : Prop
+Question13.Relational.MFCSQuestion13 : Prop
+Question13.Relational.OneException {s : ℕ} {A : Type} (w : (Fin s → A) → A) : Prop
+Question13.Relational.PreservesTemplate {σ : Signature} {A : Type} (B : Structure σ A) {s : ℕ} (w : (Fin s → A) → A) :
+  Prop
+Question13.Relational.Hom {σ : Signature} {X A : Type} (I : Structure σ X) (B : Structure σ A) (f : X → A) : Prop
+Question13.Relational.toInstance {σ : Signature} {X A : Type} [Finite X] [DecidableEq X] (I : Structure σ X)
+  (B : Structure σ A) : Coh.Instance X fun x => A
+Question13.Relational.Question13General : Prop
+Question13.Coh.accepts {X : Type} {D : X → Type} (P : Coh.Instance X D) (k : ℕ) : Prop
+'Question13.Coh.Paper.deletion_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.greatest_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.greatest_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.rounds_stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.family_postfixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.acceptsDefinition4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.legal_iff_partialHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Geometry.LinearDescent.Fibres.privateClassPropagation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.LinearDescent.Fibres.crucialCoverExistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Question13.Geometry.LinearDescent.Fibres.question13General' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.question13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.mfcs2022Question13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.decidesByDeletionRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.Forth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.ZExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.Paper.acceptsDefinition4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.MFCSQuestion13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.OneException' does not depend on any axioms
+'Question13.Relational.PreservesTemplate' does not depend on any axioms
+'Question13.Relational.Hom' does not depend on any axioms
+'Question13.Relational.toInstance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Relational.Question13General' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question13.Coh.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]

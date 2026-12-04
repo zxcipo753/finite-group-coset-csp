@@ -1,0 +1,118 @@
+{
+  "title": "Permutation transporters and bounded cohomological width",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-04",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      }
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "<p>We resolve Adam Ó Conghaile's Question 13 unconditionally in full generality: every finite relational template B admitting a weak near-unanimity (WNU) polymorphism of any arity s &ge; 2&mdash;without assuming idempotence&mdash;has a constant width k(B) at which cohomological k(B)-consistency (Coh<sub>k(B)</sub>, defined by the greatest fixed point and finite iterative deletion rounds of Ó Conghaile's MFCS 2022 Definition 4) decides homomorphism from every finite input structure A to B.</p><p><strong>Proof mechanisms and unconditional dual-kernel verification (v2.0.0).</strong> Central lifting uses a minimum-rank word in the Mal'tsev translation monoid of the quotient solution set together with reference-point cancellation to push surviving local assignments and their integer witnesses at the same width into a finite-group coset instance over symmetric groups of order at most n!, solved via the unrestricted finite-group coset theorem. For noncentral descent, constructing common-root bridges for every marked constraint position via carried-divisor class boxes and synchronizing conflicting bridges through cycle consistency at a shared variable (<code>RootBridge.commonValue</code>) proves <code>CrucialCoverExistence</code> unconditionally, bypassing the stronger standalone <code>RemainingCover41</code> formulation. The complete proof&mdash;including the MFCS 2022 Definition 4 deletion algorithm and finite stabilization (<code>Question13.Relational.mfcs2022Question13</code> and <code>Question13.Relational.decidesByDeletionRounds</code>)&mdash;is formally verified with <em>zero external structural hypotheses</em> across 294 Lean 4.35.0 source files in a single self-contained export (<code>question13-mfcs.ndjson.gz</code>, compressed SHA-256 <code>0de32c15450da0900bf11a91a6c860e4da171d3ce1c8d1f1de694654bf0e9c93</code>), checked with zero errors by both the Lean 4.35.0 default kernel and the independent checker <code>nanoda</code> across 35,041 declarations using only the standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. Independent Python enumerations also test the transporter construction over fields of characteristics two and three.</p><p><strong>Author contributions and use of AI.</strong> Qian Peng and Peiwei Wu conceived this investigation of Ó Conghaile's Question 13, formulated the overall mathematical strategy through joint discussion, and supplied the decisive conceptual turns at each bottleneck of the proof: organizing the outer sort-size induction around the central congruence remaining after noncentral descent, posing the simultaneous-lift question behind the permutation transporter construction, linking central lifting end-to-end with the unrestricted finite-group coset theorem, and&mdash;after the three-element trial refuted central predecessor descent&mdash;directing the pivot to carried-divisor boxes and cycle-consistent synchronized root-path bridges together with direct formal alignment to Ó Conghaile's Definition 4. The authors audited the mathematical architecture, verified the formal theorem statements and axiom boundaries against the MFCS 2022 definitions, relied on Lean 4.35.0, <code>nanoda</code>, and finite enumerations to verify all proof details, and take full responsibility for the paper. Under the authors' direction, OpenAI Codex carried out algebraic calculations, constructed the counterexample and synchronized-path lemmas, implemented the 294-file Lean 4.35.0 formalization, proof exports, and Python checks, and drafted intermediate proof notes; Google Gemini audited the formal definitions and verification logs, designed Figure 1, and assisted with manuscript revision and LaTeX typesetting.</p><p><a href=\"https://github.com/zxcipo753/finite-group-coset-csp/tree/main/follow-up/question13-transporters\">GitHub manuscript and enumerations</a> &middot; <a href=\"https://github.com/zxcipo753/finite-group-coset-csp/tree/main/follow-up/question13-formal\">Lean 4.35.0 sources and unconditional verification certificate</a>. Correspondence: qianpeng@student.unimelb.edu.au.</p>",
+  "publisher": "Zenodo",
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "version": "2.0.0",
+  "subjects": [
+    {
+      "subject": "constraint satisfaction"
+    },
+    {
+      "subject": "cohomological consistency"
+    },
+    {
+      "subject": "weak near-unanimity polymorphisms"
+    },
+    {
+      "subject": "Mal'tsev algebras"
+    },
+    {
+      "subject": "central congruences"
+    },
+    {
+      "subject": "permutation groups"
+    },
+    {
+      "subject": "group cosets"
+    },
+    {
+      "subject": "Lean 4"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.4230/LIPIcs.MFCS.2022.75",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.24773877",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.24788160",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.48550/arXiv.2502.20517",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1145/3402029",
+      "relation_type": {
+        "id": "references"
+      }
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.48550/arXiv.2404.01080",
+      "relation_type": {
+        "id": "references"
+      }
+    }
+  ]
+}
