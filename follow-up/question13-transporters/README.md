@@ -10,6 +10,4 @@ The two original Python enumerations check examples over fields of characteristi
 
 ## Author contributions and use of AI
 
-Peiwei Wu and Qian Peng chose to investigate Ó Conghaile's Question 13 and developed the research strategy through joint discussion. They proposed organizing the induction around the central congruence left after the noncentral descent. At the central lifting step, they asked whether a single choice of lift could satisfy all primitive constraints simultaneously. This question led to the search for a common transporter. They also chose to verify central lifting by connecting it directly to the finite-group coset theorem in Lean. In the authors' assessment, their combined contribution accounts for at least half of the conceptual work.
-
-Codex helped develop the minimum-image argument, the cancellation at a common reference point, and the permutation-transporter formulation. It traced the descent to the cited structural results, drafted and revised the manuscript, and implemented the Lean proofs and finite computations.
+Peiwei Wu and Qian Peng developed the research strategy. Their contributions and the role of Codex are detailed on [page 13 of the paper](question13-transporters.pdf#page=13).
